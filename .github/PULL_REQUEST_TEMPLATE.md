@@ -4,7 +4,8 @@
 
 - Task ID: PXX-TXXX
 - GitHub Issue: #NUMBER
-- Phase and branch:
+- Phase and source branch: `feature/pXX-phase-name` (one branch for the phase)
+- Target branch: `dev`
 - Related requirements: FR-...
 - Specifications and ADRs:
 

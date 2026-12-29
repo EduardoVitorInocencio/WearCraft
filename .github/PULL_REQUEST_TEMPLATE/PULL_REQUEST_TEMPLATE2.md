@@ -7,7 +7,8 @@ Use this template for tasks touching Three.js rendering, design actions, AI prop
 - Task ID: PXX-TXXX
 - GitHub Issue: #NUMBER
 - Related requirements, specifications and ADRs:
-- Proposed branch:
+- Source branch: `feature/pXX-phase-name` (one branch for the phase)
+- Target branch: `dev`
 - Local task file: `tasks/phases/PXX_PHASE_NAME/PXX-TXXX.md`
 
 ## Behavior and boundaries

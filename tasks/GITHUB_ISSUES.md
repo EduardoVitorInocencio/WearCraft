@@ -4,6 +4,41 @@ Status: IN_REVIEW | Updated: 2026-12-29
 
 Repository: `EduardoVitorInocencio/WearCraft`. Use existing `.github/ISSUE_TEMPLATE/tech-task.yml`, `feature.yml`, and `documentation.yml` fields. Correlate by task ID before create; never reopen a closed Issue. This mapping is updated only from actual connector responses. Planning files are local and unpushed, so issue bodies use repository-relative paths rather than claiming live remote document links. Labels/milestones are applied only when verified. Issue descriptions remain in English.
 
+## Phase renumbering mapping (old task → new task, same GitHub issue)
+
+| Old task | Old phase | New task | New phase | Issue | Note |
+| --- | --- | --- | --- | --- | --- |
+| P02-T001 | P02 Design System | P02-T001 | P02 Frontend Setup | #8 | Split: setup extracted |
+| P02-T002 | P02 Design System | P03-T001 | P03 Design System & Playground | #9 | Renumbered |
+| P02-T003 | P02 Design System | P03-T003 / P04-T001 | P03/P04 | #10 | Split: controls + primitives |
+| P02-T004 | P02 Design System | P03-T004 | P03 Design System & Playground | #11 | Renumbered |
+| P03-T001 | P03 Shell | P05-T001 | P05 Application Shell | #12 | Renumbered |
+| P03-T002 | P03 Shell | P05-T002 | P05 Application Shell | #13 | Renumbered |
+| P03-T003 | P03 Shell | P05-T003 | P05 Application Shell | #14 | Renumbered |
+| P03-T004 | P03 Shell | P05-T004 | P05 Application Shell | #15 | Renumbered |
+| P04-T001 | P04 Rendering | P06-T001 | P06 3D Rendering | #16 | Renumbered |
+| P04-T002 | P04 Rendering | P06-T002 / P06-T003 | P06 3D Rendering | #17 | Split: deps + scene/loader |
+| P04-T003 | P04 Rendering | P06-T004 / P06-T005 | P06 3D Rendering | #18 | Split: camera/views + lighting |
+| P04-T004 | P04 Rendering | P06-T006 / P06-T007 | P06 3D Rendering | #19 | Split: error/disposal + mobile |
+| P05-T001 | P05 Material | P07-T008 | P07 Garment Customization | #20 | Renumbered to executor |
+| P05-T002 | P05 Material | P07-T002 | P07 Garment Customization | #21 | Renumbered |
+| P05-T003 | P05 Material | P07-T003 | P07 Garment Customization | #22 | Renumbered |
+| P05-T004 | P05 Material | P07-T004 | P07 Garment Customization | #23 | Renumbered |
+| P06-T001 | P06 Print | P07-T006 | P07 Garment Customization | #24 | Renumbered |
+| P06-T002 | P06 Print | P07-T006 | P07 Garment Customization | #25 | Renumbered |
+| P06-T003 | P06 Print | P07-T007 | P07 Garment Customization | #26 | Renumbered |
+| P06-T004 | P06 Print | P07-T006 / P07-T007 | P07 Garment Customization | #27 | Split: removal/lifecycle |
+| P07-T001 | P07 AI Mock | P08-T001 | P08 Mock AI | #28 | Renumbered |
+| P07-T002 | P07 AI Mock | P08-T002 | P08 Mock AI | #29 | Renumbered |
+| P07-T003 | P07 AI Mock | P08-T004 | P08 Mock AI | #30 | Renumbered |
+| P07-T004 | P07 AI Mock | P08-T001 / P08-T004 | P08 Mock AI | #31 | Split: UI + confirmation |
+| P08-T001 | P08 Designs | P08-T006 | P08 Mock AI + Persistence | #32 | Merged into P08 |
+| P08-T002 | P08 Designs | P08-T007 | P08 Mock AI + Persistence | #33 | Merged into P08 |
+| P08-T003 | P08 Designs | P08-T008 | P08 Mock AI + Persistence | #34 | Merged into P08 |
+| P08-T004 | P08 Designs | P08-T008 | P08 Mock AI + Persistence | #35 | Merged into P08 |
+
+## Current task-to-issue mapping
+
 | Task | Issue | URL | Task status |
 | --- | --- | --- | --- |
 | P00-T001 | #1 | https://github.com/EduardoVitorInocencio/WearCraft/issues/1 | IN_REVIEW |
@@ -17,30 +52,45 @@ Repository: `EduardoVitorInocencio/WearCraft`. Use existing `.github/ISSUE_TEMPL
 | P02-T002 | #9 | https://github.com/EduardoVitorInocencio/WearCraft/issues/9 | TODO |
 | P02-T003 | #10 | https://github.com/EduardoVitorInocencio/WearCraft/issues/10 | TODO |
 | P02-T004 | #11 | https://github.com/EduardoVitorInocencio/WearCraft/issues/11 | TODO |
-| P03-T001 | #12 | https://github.com/EduardoVitorInocencio/WearCraft/issues/12 | TODO |
-| P03-T002 | #13 | https://github.com/EduardoVitorInocencio/WearCraft/issues/13 | TODO |
-| P03-T003 | #14 | https://github.com/EduardoVitorInocencio/WearCraft/issues/14 | TODO |
-| P03-T004 | #15 | https://github.com/EduardoVitorInocencio/WearCraft/issues/15 | TODO |
-| P04-T001 | #16 | https://github.com/EduardoVitorInocencio/WearCraft/issues/16 | BLOCKED |
-| P04-T002 | #17 | https://github.com/EduardoVitorInocencio/WearCraft/issues/17 | TODO |
-| P04-T003 | #18 | https://github.com/EduardoVitorInocencio/WearCraft/issues/18 | TODO |
-| P04-T004 | #19 | https://github.com/EduardoVitorInocencio/WearCraft/issues/19 | TODO |
-| P05-T001 | #20 | https://github.com/EduardoVitorInocencio/WearCraft/issues/20 | TODO |
-| P05-T002 | #21 | https://github.com/EduardoVitorInocencio/WearCraft/issues/21 | TODO |
-| P05-T003 | #22 | https://github.com/EduardoVitorInocencio/WearCraft/issues/22 | TODO |
-| P05-T004 | #23 | https://github.com/EduardoVitorInocencio/WearCraft/issues/23 | TODO |
-| P06-T001 | #24 | https://github.com/EduardoVitorInocencio/WearCraft/issues/24 | TODO |
-| P06-T002 | #25 | https://github.com/EduardoVitorInocencio/WearCraft/issues/25 | TODO |
-| P06-T003 | #26 | https://github.com/EduardoVitorInocencio/WearCraft/issues/26 | TODO |
-| P06-T004 | #27 | https://github.com/EduardoVitorInocencio/WearCraft/issues/27 | TODO |
-| P07-T001 | #28 | https://github.com/EduardoVitorInocencio/WearCraft/issues/28 | TODO |
-| P07-T002 | #29 | https://github.com/EduardoVitorInocencio/WearCraft/issues/29 | TODO |
-| P07-T003 | #30 | https://github.com/EduardoVitorInocencio/WearCraft/issues/30 | TODO |
-| P07-T004 | #31 | https://github.com/EduardoVitorInocencio/WearCraft/issues/31 | TODO |
-| P08-T001 | #32 | https://github.com/EduardoVitorInocencio/WearCraft/issues/32 | TODO |
-| P08-T002 | #33 | https://github.com/EduardoVitorInocencio/WearCraft/issues/33 | TODO |
-| P08-T003 | #34 | https://github.com/EduardoVitorInocencio/WearCraft/issues/34 | TODO |
-| P08-T004 | #35 | https://github.com/EduardoVitorInocencio/WearCraft/issues/35 | TODO |
+| P03-T001 | #9 | https://github.com/EduardoVitorInocencio/WearCraft/issues/9 | TODO |
+| P03-T002 | #10 | https://github.com/EduardoVitorInocencio/WearCraft/issues/10 | TODO |
+| P03-T003 | #10 | https://github.com/EduardoVitorInocencio/WearCraft/issues/10 | TODO |
+| P03-T004 | #11 | https://github.com/EduardoVitorInocencio/WearCraft/issues/11 | TODO |
+| P04-T001 | #10 | https://github.com/EduardoVitorInocencio/WearCraft/issues/10 | TODO |
+| P04-T002 | #10 | https://github.com/EduardoVitorInocencio/WearCraft/issues/10 | TODO |
+| P04-T003 | #10 | https://github.com/EduardoVitorInocencio/WearCraft/issues/10 | TODO |
+| P04-T004 | #10 | https://github.com/EduardoVitorInocencio/WearCraft/issues/10 | TODO |
+| P05-T001 | #12 | https://github.com/EduardoVitorInocencio/WearCraft/issues/12 | TODO |
+| P05-T002 | #13 | https://github.com/EduardoVitorInocencio/WearCraft/issues/13 | TODO |
+| P05-T003 | #14 | https://github.com/EduardoVitorInocencio/WearCraft/issues/14 | TODO |
+| P05-T004 | #15 | https://github.com/EduardoVitorInocencio/WearCraft/issues/15 | TODO |
+| P06-T001 | #16 | https://github.com/EduardoVitorInocencio/WearCraft/issues/16 | BLOCKED |
+| P06-T002 | #17 | https://github.com/EduardoVitorInocencio/WearCraft/issues/17 | TODO |
+| P06-T003 | #17 | https://github.com/EduardoVitorInocencio/WearCraft/issues/17 | TODO |
+| P06-T004 | #18 | https://github.com/EduardoVitorInocencio/WearCraft/issues/18 | TODO |
+| P06-T005 | #18 | https://github.com/EduardoVitorInocencio/WearCraft/issues/18 | TODO |
+| P06-T006 | #19 | https://github.com/EduardoVitorInocencio/WearCraft/issues/19 | TODO |
+| P06-T007 | #19 | https://github.com/EduardoVitorInocencio/WearCraft/issues/19 | TODO |
+| P06-T008 | #17 | https://github.com/EduardoVitorInocencio/WearCraft/issues/17 | TODO |
+| P07-T001 | #16 | https://github.com/EduardoVitorInocencio/WearCraft/issues/16 | TODO |
+| P07-T002 | #21 | https://github.com/EduardoVitorInocencio/WearCraft/issues/21 | TODO |
+| P07-T003 | #22 | https://github.com/EduardoVitorInocencio/WearCraft/issues/22 | TODO |
+| P07-T004 | #23 | https://github.com/EduardoVitorInocencio/WearCraft/issues/23 | TODO |
+| P07-T005 | #22 | https://github.com/EduardoVitorInocencio/WearCraft/issues/22 | TODO |
+| P07-T006 | #24 | https://github.com/EduardoVitorInocencio/WearCraft/issues/24 | TODO |
+| P07-T007 | #26 | https://github.com/EduardoVitorInocencio/WearCraft/issues/26 | TODO |
+| P07-T008 | #20 | https://github.com/EduardoVitorInocencio/WearCraft/issues/20 | TODO |
+| P07-T009 | #20 | https://github.com/EduardoVitorInocencio/WearCraft/issues/20 | TODO |
+| P07-T010 | #14 | https://github.com/EduardoVitorInocencio/WearCraft/issues/14 | TODO |
+| P07-T011 | #20 | https://github.com/EduardoVitorInocencio/WearCraft/issues/20 | TODO |
+| P08-T001 | #28 | https://github.com/EduardoVitorInocencio/WearCraft/issues/28 | TODO |
+| P08-T002 | #29 | https://github.com/EduardoVitorInocencio/WearCraft/issues/29 | TODO |
+| P08-T003 | #28 | https://github.com/EduardoVitorInocencio/WearCraft/issues/28 | TODO |
+| P08-T004 | #30 | https://github.com/EduardoVitorInocencio/WearCraft/issues/30 | TODO |
+| P08-T005 | #20 | https://github.com/EduardoVitorInocencio/WearCraft/issues/20 | TODO |
+| P08-T006 | #32 | https://github.com/EduardoVitorInocencio/WearCraft/issues/32 | TODO |
+| P08-T007 | #33 | https://github.com/EduardoVitorInocencio/WearCraft/issues/33 | TODO |
+| P08-T008 | #34 | https://github.com/EduardoVitorInocencio/WearCraft/issues/34 | TODO |
 | P09-T001 | #36 | https://github.com/EduardoVitorInocencio/WearCraft/issues/36 | TODO |
 | P09-T002 | #37 | https://github.com/EduardoVitorInocencio/WearCraft/issues/37 | TODO |
 | P09-T003 | #38 | https://github.com/EduardoVitorInocencio/WearCraft/issues/38 | TODO |
@@ -82,4 +132,4 @@ Repository: `EduardoVitorInocencio/WearCraft`. Use existing `.github/ISSUE_TEMPL
 | P18-T003 | #74 | https://github.com/EduardoVitorInocencio/WearCraft/issues/74 | TODO |
 | P18-T004 | #75 | https://github.com/EduardoVitorInocencio/WearCraft/issues/75 | TODO |
 
-All 75 issue creations were confirmed by GitHub connector responses. All are open. All 75 issue bodies were updated to reference the named phase directory, phase branch, and five planned commit slices. No issue was reused or closed. Labels and milestones were not applied because their existing repository inventory could not be verified through the available connector. The local Markdown files remain unpushed; issue bodies use repository-relative paths.
+All 75 issue creations were confirmed by GitHub connector responses. All are open. Issue bodies reference the named phase directory, phase branch, and five planned commit slices. No issue was reused or closed. Labels and milestones were not applied because their existing repository inventory could not be verified through the available connector. The local Markdown files remain unpushed; issue bodies use repository-relative paths. New tasks (P03-T002 Component Playground, P04-T001/T002/T003/T004, P06-T002 through P06-T008, P07-T001/T005/T009/T010/T011, P08-T005) reference existing issues where the work is the same; no new issues are created for these since they represent scope refinement of already-tracked work.

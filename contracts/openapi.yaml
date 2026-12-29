@@ -93,15 +93,130 @@ components:
         id: {$ref: '#/components/schemas/Id'}
         mime: {type: string}
         sizeBytes: {type: integer, minimum: 1}
+    DesignAction:
+      type: object
+      required: [type]
+      properties:
+        type:
+          type: string
+          enum: [set_color, reset_color, set_material, reset_material, set_material_properties, set_texture, set_texture_scale, set_texture_repeat, set_normal_scale, remove_texture, add_print, replace_print, set_print_position, set_print_scale, set_print_rotation, set_print_visibility, remove_print, set_pattern, set_pattern_repeat, set_pattern_scale, set_pattern_rotation, remove_pattern, reset_design, reset_region, reset_property]
+        region:
+          type: string
+          enum: [body, collar, sleeves, all]
+        color:
+          type: string
+          pattern: '^#[0-9A-Fa-f]{6}$'
+        materialId:
+          type: string
+        assetId:
+          type: string
+        printId:
+          type: string
+        position:
+          type: string
+          enum: [front_center, back_center]
+        scale:
+          type: number
+          exclusiveMinimum: 0
+        rotation:
+          type: number
+        visible:
+          type: boolean
+        properties:
+          type: object
+          properties:
+            roughness:
+              type: number
+              minimum: 0
+              maximum: 1
+            metalness:
+              type: number
+              minimum: 0
+              maximum: 1
+            normalScale:
+              type: number
+              minimum: 0
+            opacity:
+              type: number
+              minimum: 0
+              maximum: 1
+            transmission:
+              type: number
+              minimum: 0
+              maximum: 1
+        repeat:
+          type: object
+          properties:
+            u:
+              type: number
+              exclusiveMinimum: 0
+            v:
+              type: number
+              exclusiveMinimum: 0
+        requiresConfirmation:
+          type: boolean
+      additionalProperties: false
+    Capability:
+      type: object
+      required: [id, action, description, availableToAi]
+      properties:
+        id:
+          type: string
+        action:
+          type: string
+        description:
+          type: string
+        supportedRegions:
+          type: array
+          items:
+            type: string
+            enum: [body, collar, sleeves, all]
+        parameters:
+          type: object
+          additionalProperties: true
+        validationRules:
+          type: object
+          additionalProperties: true
+        allowedValues:
+          type: object
+          additionalProperties: true
+        requiredAssets:
+          type: array
+          items:
+            type: string
+        preconditions:
+          type: array
+          items:
+            type: string
+        expectedStateChanges:
+          type: string
+        sideEffects:
+          type: string
+        errorResponses:
+          type: array
+          items:
+            type: object
+        requiresConfirmation:
+          type: boolean
+        availableToAi:
+          type: boolean
+        relatedTask:
+          type: string
+        relatedTests:
+          type: string
     Proposal:
       type: object
-      required: [id, designId, baseRevision, status, actions]
+      required: [id, designId, baseRevision, status, actions, requiresConfirmation]
       properties:
         id: {$ref: '#/components/schemas/Id'}
         designId: {$ref: '#/components/schemas/Id'}
         baseRevision: {type: integer, minimum: 1}
         status: {type: string, enum: [pending, confirmed, rejected, stale]}
-        actions: {type: array, items: {type: object, additionalProperties: true}}
+        actions:
+          type: array
+          items: {$ref: '#/components/schemas/DesignAction'}
+        requiresConfirmation:
+          type: boolean
   responses:
     BadRequest: {description: Invalid request, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
     Unauthorized: {description: Authentication required, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}

@@ -1,0 +1,7 @@
+# Development Workflow
+
+Status: IN_REVIEW | Updated: 2026-12-29
+
+Use Spec-Driven and Contract-First development. P00 creates documentation/scaffold, P01 refines API and mocks, P02–P09 deliver the complete mocked frontend, and backend P10+ begins only after human P09 approval. The active task must reference requirements and acceptance tests. Any change to approved contracts requires documented impact review and ADR amendment when architectural.
+
+Gitflow uses permanent `main` and `dev` branches. Start an authorized phase from `dev` on a branch named `feature/<phase-id>-<phase-name>`, such as `feature/p04-3d-rendering-engine`. Release and hotfix branches are created only when needed. Tasks within a phase share its branch; task IDs appear in commits and Issues. Plan at least five meaningful, granular English Conventional Commits per task, each referencing its task ID and actual Issue number. Group changes by independently reviewable behavior, contract, tests, or documentation; never create empty commits to satisfy a count. A blocked task has no implementation commits. Do not push remote branches, open PRs, or close Issues without required human approval. Local task status progresses TODO → IN_PROGRESS → IN_REVIEW → DONE only after human validation; BLOCKED records unresolved dependencies. Run configured lint, typecheck, tests and build for the affected workspace. Report checks that cannot yet run because no application/tool configuration exists.

@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-All records are PROPOSED until human approval. An approved decision can be superseded only by a new ADR. Each record contains context, decision, alternatives, consequences, and status.
+ADR-001 through ADR-017 remain PROPOSED pending human approval. ADR-018 is APPROVED by the user's explicit decision on permanent `main` and `dev`, one branch per phase, and at least five meaningful commits per task. An approved decision can be superseded only by a new ADR. Each record contains context, decision, alternatives, consequences, and status.
 
 | ADR | Decision |
 | --- | --- |

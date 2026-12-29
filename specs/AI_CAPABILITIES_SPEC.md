@@ -1,6 +1,6 @@
 # AI Capability Specification
 
-ID: WC-AI-CAP-001 | Version: 0.1.0 | Status: PROPOSED | Updated: 2026-12-29
+ID: WC-AI-CAP-001 | Version: 0.2.0 | Status: APPROVED | Updated: 2026-12-29
 
 Related requirements: FR-AI-001–003, FR-COLOR-001, FR-MATERIAL-001–002, FR-PRINT-001, FR-PATTERN-001, FR-DESIGN-001 | ADRs: ADR-013, ADR-014, ADR-015 | Tasks: P01-T001, P07-T009, P08-T003, P14-T001 | Change: initial capability registry and action contract specification.
 

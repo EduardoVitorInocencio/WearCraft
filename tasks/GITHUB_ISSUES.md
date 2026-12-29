@@ -1,6 +1,6 @@
 # GitHub Issue Synchronization
 
-Status: IN_REVIEW | Updated: 2026-12-29
+Status: APPROVED | Updated: 2026-12-29
 
 Repository: `EduardoVitorInocencio/WearCraft`. Use existing `.github/ISSUE_TEMPLATE/tech-task.yml`, `feature.yml`, and `documentation.yml` fields. Correlate by task ID before create; never reopen a closed Issue. This mapping is updated only from actual connector responses. Planning files are local and unpushed, so issue bodies use repository-relative paths rather than claiming live remote document links. Labels/milestones are applied only when verified. Issue descriptions remain in English.
 

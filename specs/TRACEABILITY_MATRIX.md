@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-ID: WC-TRACE-001 | Version: 0.3.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-TRACE-001 | Version: 0.4.0 | Status: APPROVED | Updated: 2026-12-29
 
 All 20 MVP functional requirements map to planned tasks, candidate acceptance checks and tests. Specs and ADRs remain IN_REVIEW/PROPOSED. GitHub issue numbers come from confirmed creation/reuse; actual commits and PRs are empty until implementation. Phase renumbering mapping is in `tasks/ROADMAP.md` (P01 unchanged; P02 = Frontend Setup; P03 = Design System & Component Playground; P04 = Reusable UI & Domain Components; P05 = Application Shell; P06 = 3D Rendering; P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G; P08 = Mock AI Assistant, Design Persistence & Export; P09 = Frontend Integration & Quality).
 

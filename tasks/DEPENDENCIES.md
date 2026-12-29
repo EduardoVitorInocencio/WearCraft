@@ -1,6 +1,6 @@
 # Backlog Dependencies
 
-Status: IN_REVIEW | Updated: 2026-12-29
+Status: APPROVED | Updated: 2026-12-29
 
 P00 approval gates P01. P01 contracts precede frontend work. P02–P09 complete and receive human acceptance before P10 backend implementation. P14–P16 depend on real backend capabilities; P17 integrates both sides, and P18 validates the release candidate. Within each phase, task N depends on task N−1 unless its file states an additional dependency. No cycle exists in this ordering.
 

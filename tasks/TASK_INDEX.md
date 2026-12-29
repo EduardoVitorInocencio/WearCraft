@@ -1,6 +1,6 @@
 # Task Index
 
-Status: IN_REVIEW | Updated: 2026-12-29
+Status: APPROVED | Updated: 2026-12-29
 
 Task IDs are stable correlation keys. Issue numbers are filled only after a successful GitHub creation or reuse. All 20 MVP functional requirements have planned task coverage; statuses do not indicate implementation completion.
 

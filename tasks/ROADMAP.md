@@ -1,8 +1,8 @@
 # WearCraft Roadmap
 
-ID: WC-ROADMAP-001 | Version: 0.2.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-ROADMAP-001 | Version: 0.3.0 | Status: APPROVED | Updated: 2026-12-29
 
-Every phase is TODO except P00, which is IN_REVIEW. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Tests below are plans; no suite exists yet.
+Every phase is TODO except P00, which is APPROVED. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Tests below are plans; no suite exists yet.
 
 ## Mandatory dependency order
 

@@ -1,7 +1,7 @@
 # Frontend Architecture
 
 ID: WC-FE-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
-Related requirements: FR-STUDIO-001–FR-UX-001 | ADRs: ADR-002, ADR-004–ADR-007, ADR-016–ADR-017 | Tasks: P01–P09/P17
+Related requirements: FR-STUDIO-001–FR-UX-001 | ADRs: ADR-002, ADR-004–ADR-007, ADR-016–ADR-017 | Tasks: P01–P09/P17 (P07 milestone P07-F owns the design action executor)
 Change: initial architecture and state contract.
 
 Use React, TypeScript, Vite, Tailwind CSS, Radix UI, Zustand, Three.js, React Three Fiber/Drei, MSW, and IndexedDB. Evaluate Axios (HTTP adapter), TanStack Query (remote cache), i18next (localization), Lucide React (icons), Vitest/Testing Library, and Playwright; avoid two owners for the same state. `app/` composes routing/providers; `components/ui/` holds visual primitives; `components/layout/` holds shell; `components/shared/` holds cross-feature composites; `features/` contains feature UI and use cases; `rendering/` handles Three.js; `services/` handles API and persistence; `store/` holds editor/UI stores; `hooks/`, `types/`, `i18n/`, `styles/`, `config/`, `utils/` have narrow support roles; `mocks/` owns handlers and JSON fixtures. Features may depend on shared UI/services/contracts, not on another feature's private components. Rendering does not import feature UI.

@@ -1,7 +1,7 @@
 # AI Design Engine
 
 ID: WC-AI-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
-Related requirements: FR-AI-001–003 | ADRs: ADR-013–ADR-015 | Tasks: P07/P14–P16
+Related requirements: FR-AI-001–003 | ADRs: ADR-013–ADR-015 | Tasks: P08/P14–P16
 Change: initial interpreter and evaluation contract.
 
 OpenAI is the sole MVP provider behind an application port. Prompt templates receive current versioned design, catalog of supported regions/materials/actions, bounded conversation history, and user prompt. Structured output is a discriminated action union: `set_color`, `set_material`, `set_material_properties`, `set_print_transform`, `generate_print`, `generate_pattern`, `remove_print`, `remove_pattern`, and `reset_design`. Each action has only fields relevant to its type. Validate schema, ranges, region support, material membership, asset ownership, and effect on unrelated properties before proposal creation. Function calling may request image generation but may not execute code or access arbitrary files. AI never mutates Three.js objects.

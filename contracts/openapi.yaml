@@ -1,0 +1,270 @@
+openapi: 3.1.0
+info:
+  title: WearCraft API
+  version: 0.1.0
+  description: Proposed P01 contract. Schemas and examples require review before implementation.
+servers:
+  - url: /api/v1
+security:
+  - sessionCookie: []
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: wearcraft_session
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string, example: REVISION_CONFLICT}
+            message: {type: string}
+            requestId: {type: string}
+            details: {type: object, additionalProperties: true}
+    Id:
+      type: string
+      minLength: 1
+    User:
+      type: object
+      required: [id, email]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        email: {type: string, format: email}
+    Credentials:
+      type: object
+      required: [email, password]
+      properties:
+        email: {type: string, format: email}
+        password: {type: string, minLength: 8}
+    Garment:
+      type: object
+      required: [id, type, availableRegions]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        type: {type: string, enum: [tshirt]}
+        availableRegions:
+          type: array
+          items: {type: string, enum: [body, collar, sleeves]}
+    Material:
+      type: object
+      required: [id, name]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        name: {type: string}
+    DesignConfiguration:
+      type: object
+      required: [schemaVersion, garmentId, regions, prints]
+      properties:
+        schemaVersion: {type: string, const: '1.0'}
+        garmentId: {$ref: '#/components/schemas/Id'}
+        regions:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              color: {type: string, pattern: '^#[0-9A-Fa-f]{6}$'}
+              materialId: {type: string}
+        pattern: {type: [object, 'null'], additionalProperties: true}
+        prints: {type: array, items: {type: object, additionalProperties: true}}
+    Design:
+      type: object
+      required: [id, name, revision, configuration]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        name: {type: string, minLength: 1, maxLength: 120}
+        revision: {type: integer, minimum: 1}
+        configuration: {$ref: '#/components/schemas/DesignConfiguration'}
+    DesignInput:
+      type: object
+      required: [name, configuration]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 120}
+        expectedRevision: {type: integer, minimum: 1}
+        configuration: {$ref: '#/components/schemas/DesignConfiguration'}
+    Asset:
+      type: object
+      required: [id, mime, sizeBytes]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        mime: {type: string}
+        sizeBytes: {type: integer, minimum: 1}
+    Proposal:
+      type: object
+      required: [id, designId, baseRevision, status, actions]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        designId: {$ref: '#/components/schemas/Id'}
+        baseRevision: {type: integer, minimum: 1}
+        status: {type: string, enum: [pending, confirmed, rejected, stale]}
+        actions: {type: array, items: {type: object, additionalProperties: true}}
+  responses:
+    BadRequest: {description: Invalid request, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Unauthorized: {description: Authentication required, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    NotFound: {description: Resource not found, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Conflict: {description: Revision conflict, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Health check
+      security: []
+      responses:
+        '200': {description: Healthy, content: {application/json: {schema: {type: object, properties: {status: {type: string, const: ok}}}}}}
+  /auth/register:
+    post:
+      operationId: register
+      summary: Register a user
+      security: []
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Credentials'}}}}
+      responses:
+        '201': {description: Registered, content: {application/json: {schema: {$ref: '#/components/schemas/User'}}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+  /auth/login:
+    post:
+      operationId: login
+      summary: Establish session
+      security: []
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Credentials'}}}}
+      responses:
+        '200': {description: Logged in, content: {application/json: {schema: {$ref: '#/components/schemas/User'}}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /auth/logout:
+    post:
+      operationId: logout
+      summary: Revoke session
+      responses:
+        '204': {description: Logged out}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      summary: Current user
+      responses:
+        '200': {description: Current user, content: {application/json: {schema: {$ref: '#/components/schemas/User'}}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /garments:
+    get:
+      operationId: listGarments
+      summary: Available garment catalog
+      security: []
+      responses:
+        '200': {description: Catalog, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Garment'}}}}}
+  /materials:
+    get:
+      operationId: listMaterials
+      summary: Fabric catalog
+      security: []
+      responses:
+        '200': {description: Catalog, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Material'}}}}}
+  /designs:
+    get:
+      operationId: listDesigns
+      summary: List owned designs
+      parameters:
+        - {in: query, name: limit, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200': {description: Owned designs, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Design'}}}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+    post:
+      operationId: createDesign
+      summary: Save owned design
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/DesignInput'}}}}
+      responses:
+        '201': {description: Created, content: {application/json: {schema: {$ref: '#/components/schemas/Design'}}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /designs/{id}:
+    parameters:
+      - {in: path, name: id, required: true, schema: {$ref: '#/components/schemas/Id'}}
+    get:
+      operationId: getDesign
+      summary: Get owned design
+      responses:
+        '200': {description: Design, content: {application/json: {schema: {$ref: '#/components/schemas/Design'}}}}
+        '404': {$ref: '#/components/responses/NotFound'}
+    put:
+      operationId: updateDesign
+      summary: Update owned design at expected revision
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/DesignInput'}}}}
+      responses:
+        '200': {description: Updated, content: {application/json: {schema: {$ref: '#/components/schemas/Design'}}}}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+    delete:
+      operationId: deleteDesign
+      summary: Delete owned design
+      responses:
+        '204': {description: Deleted}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /assets:
+    post:
+      operationId: uploadAsset
+      summary: Upload owned image asset
+      requestBody: {required: true, content: {multipart/form-data: {schema: {type: object, required: [file], properties: {file: {type: string, format: binary}}}}}}
+      responses:
+        '201': {description: Created, content: {application/json: {schema: {$ref: '#/components/schemas/Asset'}}}}
+  /assets/{id}:
+    parameters:
+      - {in: path, name: id, required: true, schema: {$ref: '#/components/schemas/Id'}}
+    get:
+      operationId: getAsset
+      summary: Read owned asset
+      responses:
+        '200': {description: Image bytes, content: {image/png: {schema: {type: string, format: binary}}, image/jpeg: {schema: {type: string, format: binary}}, image/webp: {schema: {type: string, format: binary}}}}
+        '404': {$ref: '#/components/responses/NotFound'}
+    delete:
+      operationId: deleteAsset
+      summary: Delete unreferenced owned asset
+      responses:
+        '204': {description: Deleted}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /ai/sessions:
+    post:
+      operationId: createAiSession
+      summary: Create design conversation
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [designId], properties: {designId: {$ref: '#/components/schemas/Id'}}}}}}
+      responses:
+        '201': {description: Created, content: {application/json: {schema: {type: object, properties: {id: {$ref: '#/components/schemas/Id'}}}}}}
+  /ai/sessions/{id}/messages:
+    post:
+      operationId: sendAiMessage
+      summary: Interpret design request
+      parameters: [{in: path, name: id, required: true, schema: {$ref: '#/components/schemas/Id'}}]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [message, baseRevision], properties: {message: {type: string, minLength: 1}, baseRevision: {type: integer, minimum: 1}}}}}}
+      responses:
+        '200': {description: Pending proposal, content: {application/json: {schema: {$ref: '#/components/schemas/Proposal'}}}}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /ai/proposals/{id}/confirm:
+    post:
+      operationId: confirmProposal
+      summary: Apply approved actions
+      parameters: [{in: path, name: id, required: true, schema: {$ref: '#/components/schemas/Id'}}]
+      responses:
+        '200': {description: Updated design, content: {application/json: {schema: {$ref: '#/components/schemas/Design'}}}}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /ai/proposals/{id}/reject:
+    post:
+      operationId: rejectProposal
+      summary: Reject proposal
+      parameters: [{in: path, name: id, required: true, schema: {$ref: '#/components/schemas/Id'}}]
+      responses:
+        '204': {description: Rejected}
+  /images/prints:
+    post:
+      operationId: generatePrint
+      summary: Generate localized print asset
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [prompt], properties: {prompt: {type: string, minLength: 1}}}}}}
+      responses:
+        '201': {description: Generated asset, content: {application/json: {schema: {$ref: '#/components/schemas/Asset'}}}}
+  /images/patterns:
+    post:
+      operationId: generatePattern
+      summary: Generate surface pattern asset
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [prompt], properties: {prompt: {type: string, minLength: 1}, seamless: {type: boolean}}}}}}
+      responses:
+        '201': {description: Generated asset, content: {application/json: {schema: {$ref: '#/components/schemas/Asset'}}}}

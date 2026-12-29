@@ -1,0 +1,11 @@
+# Frontend Architecture
+
+ID: WC-FE-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+Related requirements: FR-STUDIO-001–FR-UX-001 | ADRs: ADR-002, ADR-004–ADR-007, ADR-016–ADR-017 | Tasks: P01–P09/P17
+Change: initial architecture and state contract.
+
+Use React, TypeScript, Vite, Tailwind CSS, Radix UI, Zustand, Three.js, React Three Fiber/Drei, MSW, and IndexedDB. Evaluate Axios (HTTP adapter), TanStack Query (remote cache), i18next (localization), Lucide React (icons), Vitest/Testing Library, and Playwright; avoid two owners for the same state. `app/` composes routing/providers; `components/ui/` holds visual primitives; `components/layout/` holds shell; `components/shared/` holds cross-feature composites; `features/` contains feature UI and use cases; `rendering/` handles Three.js; `services/` handles API and persistence; `store/` holds editor/UI stores; `hooks/`, `types/`, `i18n/`, `styles/`, `config/`, `utils/` have narrow support roles; `mocks/` owns handlers and JSON fixtures. Features may depend on shared UI/services/contracts, not on another feature's private components. Rendering does not import feature UI.
+
+State ownership: serializable design configuration and revision in an editor Zustand store; temporary panel/dialog/camera selection in UI state; remote responses in a query cache if selected; IndexedDB for persistent local records and binaries. Three.js meshes/materials never enter saved state. A discriminated action executor validates action, computes next design, increments revision, and records history. Undo/redo applies only committed changes. Pending AI proposal is a separate preview with base revision; confirmation fails on revision mismatch. Unsaved state compares current revision/content with last saved snapshot. Selectors avoid subscribing the whole viewport to every UI change.
+
+The frontend first milestone is a fully navigable app with working 3D rendering, local design management, all export formats, and mocked HTTP/AI. `MOCK_API_SPEC.md` defines simulation. `VITE_API_MODE=mock|real` is explicit; production build rejects `mock`. Locale namespaces cover `pt-BR` and `en`. All user strings are translated and checked for missing keys. API adapters return typed results and standardized errors so component behavior does not change during P17 integration.

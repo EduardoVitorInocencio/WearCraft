@@ -13,6 +13,20 @@
     "rotateRight": "Girar à direita",
     "zoomIn": "Aproximar",
     "zoomOut": "Afastar",
+    "retryViewport": "Tentar novamente",
+    "lightingPresets": {
+      "label": "Preset de iluminação de estúdio",
+      "shadowsLabel": "Sombras de contato do estúdio",
+      "studio-neutral": "Estúdio neutro",
+      "warm-daylight": "Luz natural quente",
+      "soft-editorial": "Editorial suave",
+      "high-contrast": "Alto contraste"
+    },
+    "cameraControls": {
+      "currentView": "Visualização atual: {{view}}",
+      "zoomDistance": "Distância da câmera: {{distance}}m",
+      "quickActions": "Ações rápidas da câmera"
+    },
     "garmentLabel": "Camiseta vista de {{angle}}",
     "temporary": "Prévia temporária",
     "replacement": "A visualização 3D substituirá esta prévia na P06.",
@@ -55,11 +69,11 @@
       "patterns": { "title": "Padrões", "summary": "Os ajustes de padrões chegam na P07." },
       "lighting": {
         "title": "Iluminação",
-        "summary": "Os controles de luz chegam com o renderizador na P06."
+        "summary": "Escolha um preset de iluminação de estúdio ou alterne as sombras de contato sem alterar as cores do design."
       },
       "camera": {
         "title": "Câmera",
-        "summary": "Os controles de câmera chegam com o renderizador na P06."
+        "summary": "Inspecione a peça de frente ou costas, gire, aproxime ou redefina a câmera."
       },
       "assistant": {
         "title": "Assistente IA",

@@ -1,8 +1,8 @@
 # Task Index
 
-Status: APPROVED | Updated: 2026-12-29
+Status: APPROVED | Updated: 2026-12-31
 
-Task IDs are stable correlation keys. Issue numbers are filled only after a successful GitHub creation or reuse. All 20 MVP functional requirements have planned task coverage; statuses do not indicate implementation completion.
+Task IDs are stable correlation keys. Issue numbers are filled only after a successful GitHub creation or reuse. All 20 MVP functional requirements have planned task coverage. `DONE` reflects human-validated completion (`P00-T001`–`P00-T004`, `P01-T001`–`P01-T004`, `P02-T001`–`P02-T003`), `IN_REVIEW` (`P02-T004`) awaits human approval, and `TODO`/`BLOCKED` remain planned.
 
 Phase renumbering (P01–P09): P01 unchanged; P02 = Frontend Setup & Dependencies (split from old P02); P03 = Design System & Component Playground (was old P02); P04 = Reusable UI & Domain Components (new); P05 = Application Shell & Screen Composition (was old P03); P06 = 3D Rendering Engine (was old P04); P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G (was old P05+P06); P08 = Mock AI Assistant, Design Persistence & Export (was old P07+P08); P09 = Frontend Integration & Quality (was old P09). Old phase directories are preserved as historical reference; GitHub issue numbers are preserved without duplication.
 

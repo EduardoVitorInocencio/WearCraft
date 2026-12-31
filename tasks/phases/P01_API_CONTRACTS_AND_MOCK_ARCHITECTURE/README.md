@@ -9,7 +9,7 @@ Status: DONE | Owner: Codex | Milestone: P01 proposed; GitHub milestone not veri
 - Out of scope: later phases, other garments, and unrelated product features.
 - Related specifications: `../../../specs/API_CONTRACT_SPEC.md`, `../../../specs/MOCK_API_SPEC.md`, `../../../specs/DOMAIN_MODEL_SPEC.md`; `../../../SPEC.md`.
 - Related requirements: FR-AUTH-001–002, FR-DESIGN-002, FR-AI-001–003, FR-EXPORT-002–003.
-- Prerequisites and phase dependency: P00 review and approval. Current specs/ADRs are not marked APPROVED; resolve relevant decisions before implementation.
+- Prerequisites and phase dependency: P00 acceptance (DONE; specification baseline and all 18 ADRs APPROVED).
 - Responsible: Codex.
 - Required libraries: OpenAPI 3.1; MSW and IndexedDB are planned frontend dependencies. Introduce dependencies only when their task is authorized.
 - Learning objective: understand the contracts, boundaries and verification approach for api contracts & mock architecture.

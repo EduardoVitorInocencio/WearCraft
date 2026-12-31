@@ -1,6 +1,6 @@
 # Backlog Dependencies
 
-Status: APPROVED | Updated: 2026-12-29
+Status: APPROVED | Updated: 2026-12-31
 
 P00 approval gates P01. P01 contracts precede frontend work. P02–P09 complete and receive human acceptance before P10 backend implementation. P14–P16 depend on real backend capabilities; P17 integrates both sides, and P18 validates the release candidate. Within each phase, task N depends on task N−1 unless its file states an additional dependency. No cycle exists in this ordering.
 
@@ -21,4 +21,4 @@ flowchart LR
   P09 -->|human approval| P10 --> P11 --> P12 --> P13 --> P14 --> P15 --> P16 --> P17 --> P18
 ```
 
-Critical blockers: P00-T002 still needs the Figma fit-control decision, Tailwind version and draft-import policy; P01-T001 requires P00 approval; P06-T001 must validate the selected user-created GLB's runtime regions, UVs, anchors and mobile performance; P17-T004 needs an approved anonymous-draft import policy. ADR-012 has resolved the authentication architecture choice, while P11 contract and threat details remain. Other TODO tasks remain gated by earlier phase acceptance. P00-T001 is DONE after human validation; P00-T003 remains IN_REVIEW. Independent review is possible for documentation, contracts and fixtures, but implementation remains one active task at a time. Proposed milestones P00–P18 are not asserted to exist on GitHub.
+Current completion and active blockers: **P00** (`P00-T001`–`P00-T004`) and **P01** (`P01-T001`–`P01-T004`) are **DONE** after human validation. **P02** is **IN_PROGRESS** (`P02-T001`–`P02-T003` **DONE** with `npm` and Tailwind CSS v4 pinned; `P02-T004` **IN_REVIEW** awaiting human approval). Remaining active blockers: `P06-T001` must validate the selected user-created GLB's runtime regions, UVs, anchors, and mobile performance; `P11-T001` requires authentication contract/threat review under ADR-012; `P17-T004` requires human approval of the anonymous-draft import policy before P17. Other TODO tasks remain gated by earlier phase acceptance. Independent review is possible for documentation, contracts and fixtures, but implementation remains one active task at a time. Proposed milestones P00–P18 are not asserted to exist on GitHub.

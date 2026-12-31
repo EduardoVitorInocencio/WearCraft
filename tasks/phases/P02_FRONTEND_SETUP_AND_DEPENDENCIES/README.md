@@ -9,7 +9,7 @@ Status: IN_PROGRESS | Owner: Antigravity | Milestone: P02 proposed; GitHub miles
 - Out of scope: later phases, other garments, product features, design tokens, components, rendering, and AI.
 - Related specifications: `../../../specs/FRONTEND_SPEC.md`, `../../../specs/DESIGN_SYSTEM_SPEC.md`; `../../../SPEC.md`.
 - Related requirements: FR-PREF-001, FR-UX-001.
-- Prerequisites and phase dependency: P01 acceptance. Current specs/ADRs are not marked APPROVED; resolve relevant decisions before implementation.
+- Prerequisites and phase dependency: P01 acceptance (DONE; specification baseline and all 18 ADRs APPROVED).
 - Responsible: Antigravity.
 - Required libraries: Vite, React, React DOM, TypeScript, Tailwind CSS, Radix UI primitives, i18next; Vitest, ESLint, Prettier after review. Introduce dependencies only when their task is authorized.
 - Learning objective: understand the contracts, boundaries and verification approach for frontend setup & dependencies.

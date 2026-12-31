@@ -1,8 +1,8 @@
 # WearCraft Roadmap
 
-ID: WC-ROADMAP-001 | Version: 0.3.0 | Status: APPROVED | Updated: 2026-12-29
+ID: WC-ROADMAP-001 | Version: 0.3.1 | Status: APPROVED | Updated: 2026-12-31
 
-P00 and P01 are DONE, P02 is IN_PROGRESS, and the remaining phases are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Tests below are plans; no suite exists yet.
+P00 and P01 are DONE, P02 is IN_PROGRESS (`P02-T001`–`P02-T003` DONE, `P02-T004` IN_REVIEW), and the remaining phases are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, and Vitest toolchain suites exist for P01–P02; feature and E2E suites remain planned for P03–P18.
 
 ## Mandatory dependency order
 
@@ -12,29 +12,29 @@ No AI capability is available until its underlying manual customization operatio
 
 ## Backlog summary
 
-Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation (one IN_REVIEW, one BLOCKED, two DONE). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. No implementation task is DONE. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; pending decisions remain blockers.
+Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation. Current completion: **P00** (4/4 DONE), **P01** (4/4 DONE), **P02** (3/4 DONE: `P02-T001`–`P02-T003`; 1 `IN_REVIEW`: `P02-T004`). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; remaining phase blockers are tracked in `DEPENDENCIES.md`.
 
-| Phase | Tasks | Phase file |
-| --- | ---: | --- |
-| P00 | 4 | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) |
-| P01 | 4 | [P01](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/README.md) |
-| P02 | 4 | [P02](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/README.md) |
-| P03 | 4 | [P03](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/README.md) |
-| P04 | 4 | [P04](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/README.md) |
-| P05 | 4 | [P05](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/README.md) |
-| P06 | 8 | [P06](phases/P06_3D_RENDERING_ENGINE/README.md) |
-| P07 | 11 | [P07](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/README.md) |
-| P08 | 8 | [P08](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/README.md) |
-| P09 | 4 | [P09](phases/P09_FRONTEND_INTEGRATION_AND_QUALITY/README.md) |
-| P10 | 4 | [P10](phases/P10_BACKEND_FOUNDATION/README.md) |
-| P11 | 4 | [P11](phases/P11_AUTHENTICATION_AND_USER_MANAGEMENT/README.md) |
-| P12 | 4 | [P12](phases/P12_DOMAIN_MODELING_AND_PERSISTENCE/README.md) |
-| P13 | 4 | [P13](phases/P13_REST_API_AND_ASSET_MANAGEMENT/README.md) |
-| P14 | 4 | [P14](phases/P14_LANGCHAIN_AND_AI_DESIGN_INTERPRETER/README.md) |
-| P15 | 4 | [P15](phases/P15_LANGGRAPH_ORCHESTRATION/README.md) |
-| P16 | 4 | [P16](phases/P16_GENERATIVE_IMAGE_ENGINE/README.md) |
-| P17 | 4 | [P17](phases/P17_FRONTEND_AND_BACKEND_INTEGRATION/README.md) |
-| P18 | 4 | [P18](phases/P18_E2E_QUALITY_DOCKER_AND_DEPLOYMENT/README.md) |
+| Phase | Tasks | Status | Phase file |
+| --- | ---: | --- | --- |
+| P00 | 4 | DONE | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) |
+| P01 | 4 | DONE | [P01](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/README.md) |
+| P02 | 4 | IN_PROGRESS | [P02](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/README.md) |
+| P03 | 4 | TODO | [P03](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/README.md) |
+| P04 | 4 | TODO | [P04](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/README.md) |
+| P05 | 4 | TODO | [P05](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/README.md) |
+| P06 | 8 | TODO | [P06](phases/P06_3D_RENDERING_ENGINE/README.md) |
+| P07 | 11 | TODO | [P07](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/README.md) |
+| P08 | 8 | TODO | [P08](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/README.md) |
+| P09 | 4 | TODO | [P09](phases/P09_FRONTEND_INTEGRATION_AND_QUALITY/README.md) |
+| P10 | 4 | TODO | [P10](phases/P10_BACKEND_FOUNDATION/README.md) |
+| P11 | 4 | TODO | [P11](phases/P11_AUTHENTICATION_AND_USER_MANAGEMENT/README.md) |
+| P12 | 4 | TODO | [P12](phases/P12_DOMAIN_MODELING_AND_PERSISTENCE/README.md) |
+| P13 | 4 | TODO | [P13](phases/P13_REST_API_AND_ASSET_MANAGEMENT/README.md) |
+| P14 | 4 | TODO | [P14](phases/P14_LANGCHAIN_AND_AI_DESIGN_INTERPRETER/README.md) |
+| P15 | 4 | TODO | [P15](phases/P15_LANGGRAPH_ORCHESTRATION/README.md) |
+| P16 | 4 | TODO | [P16](phases/P16_GENERATIVE_IMAGE_ENGINE/README.md) |
+| P17 | 4 | TODO | [P17](phases/P17_FRONTEND_AND_BACKEND_INTEGRATION/README.md) |
+| P18 | 4 | TODO | [P18](phases/P18_E2E_QUALITY_DOCKER_AND_DEPLOYMENT/README.md) |
 
 ## P00 — Project Foundation & Specifications
 

@@ -137,7 +137,7 @@ export function GarmentViewportFrame({
           <IconButton
             aria-label={copy.rotateLeftLabel}
             variant="secondary"
-            disabled={controlsDisabled}
+            disabled={controlsDisabled || !onRotate}
             onClick={() => onRotate?.('left')}
           >
             <span>↺</span>
@@ -145,7 +145,7 @@ export function GarmentViewportFrame({
           <IconButton
             aria-label={copy.rotateRightLabel}
             variant="secondary"
-            disabled={controlsDisabled}
+            disabled={controlsDisabled || !onRotate}
             onClick={() => onRotate?.('right')}
           >
             <span>↻</span>
@@ -153,7 +153,7 @@ export function GarmentViewportFrame({
           <IconButton
             aria-label={copy.zoomOutLabel}
             variant="secondary"
-            disabled={controlsDisabled}
+            disabled={controlsDisabled || !onZoom}
             onClick={() => onZoom?.('out')}
           >
             <span>−</span>
@@ -161,7 +161,7 @@ export function GarmentViewportFrame({
           <IconButton
             aria-label={copy.zoomInLabel}
             variant="secondary"
-            disabled={controlsDisabled}
+            disabled={controlsDisabled || !onZoom}
             onClick={() => onZoom?.('in')}
           >
             <span>+</span>

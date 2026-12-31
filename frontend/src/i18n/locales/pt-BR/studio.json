@@ -1,1 +1,32 @@
-{}
+{
+  "shell": {
+    "title": "Estúdio da camiseta",
+    "myDesigns": "Meus designs",
+    "previewStatus": "Prévia do layout",
+    "inspectTool": "Inspetor",
+    "toolDock": "Ferramentas do estúdio",
+    "viewport": "Visualização da peça",
+    "angle": "Ângulo de visualização da peça",
+    "front": "Frente",
+    "back": "Costas",
+    "resetView": "Redefinir visualização",
+    "rotateLeft": "Girar à esquerda",
+    "rotateRight": "Girar à direita",
+    "zoomIn": "Aproximar",
+    "zoomOut": "Afastar",
+    "garmentLabel": "Camiseta vista de {{angle}}",
+    "temporary": "Prévia temporária",
+    "replacement": "A visualização 3D substituirá esta prévia na P06.",
+    "inspectorTitle": "Inspetor",
+    "inspectorPending": "Os controles do estúdio chegam na próxima tarefa.",
+    "closeInspector": "Fechar inspetor",
+    "dismissInspector": "Fechar sobreposição do inspetor"
+  },
+  "navigation": {
+    "openStudio": "Abrir estúdio",
+    "designsTitle": "Meus designs",
+    "designsPending": "A galeria de designs chega em uma fase posterior.",
+    "backHome": "Voltar ao início",
+    "notFound": "Página não encontrada"
+  }
+}

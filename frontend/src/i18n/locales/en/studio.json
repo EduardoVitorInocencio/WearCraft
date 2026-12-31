@@ -1,1 +1,32 @@
-{}
+{
+  "shell": {
+    "title": "T-shirt studio",
+    "myDesigns": "My designs",
+    "previewStatus": "Layout preview",
+    "inspectTool": "Inspector",
+    "toolDock": "Studio tools",
+    "viewport": "Garment viewport",
+    "angle": "Garment view angle",
+    "front": "Front",
+    "back": "Back",
+    "resetView": "Reset view",
+    "rotateLeft": "Rotate left",
+    "rotateRight": "Rotate right",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "garmentLabel": "T-shirt {{angle}} view",
+    "temporary": "Temporary preview",
+    "replacement": "The 3D garment viewport replaces this preview in P06.",
+    "inspectorTitle": "Inspector",
+    "inspectorPending": "Studio controls arrive in the next task.",
+    "closeInspector": "Close inspector",
+    "dismissInspector": "Dismiss inspector overlay"
+  },
+  "navigation": {
+    "openStudio": "Open studio",
+    "designsTitle": "My designs",
+    "designsPending": "Your design gallery arrives in a later phase.",
+    "backHome": "Back to home",
+    "notFound": "Page not found"
+  }
+}

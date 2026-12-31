@@ -142,3 +142,5 @@ All user-facing copy lives under `frontend/src/i18n/locales/{en,pt-BR}/` — nev
 2. Add bilingual showcase variants (`en` & `pt-BR`) to `frontend/src/features/devPlayground/` and export them through `PLAYGROUND_ENTRIES` in `playgroundEntries.ts`.
 3. Verify visually in `Light`, `Dark`, and `Compare Light & Dark` modes and in both `en` and `pt-BR` at `/dev/components` during `npm --prefix frontend run dev`.
 4. Confirm `npm --prefix frontend run test` and `npm --prefix frontend run test:contracts` pass — including `validatePlaygroundRegistry(PLAYGROUND_ENTRIES)` and production build exclusion (`devPlaygroundBuild.test.ts`).
+
+For grouped P04 showcases, `componentSources` lists each component name and its source module. The page displays this inventory above the shared interactive variant and includes both names and paths in search. `frontend/tests/unit/playgroundRegistration.spec.ts` verifies that all 19 P04-T001/T002 components are mapped exactly once and that their source files exist. The grouping keeps related interactions together while preserving a reviewable path for each component.

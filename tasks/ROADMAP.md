@@ -1,6 +1,6 @@
 # WearCraft Roadmap
 
-ID: WC-ROADMAP-001 | Version: 0.3.8 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-ROADMAP-001 | Version: 0.3.9 | Status: APPROVED | Updated: 2026-12-31
 
 P00, P01, P02, and P03 are DONE, P04 is IN_PROGRESS (`P04-T001` and `P04-T002` DONE), and the remaining phases (P05–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, UI primitive, locale parity, domain component, and Vitest suites exist for P01–P04-T002; later feature and E2E suites remain planned.
 

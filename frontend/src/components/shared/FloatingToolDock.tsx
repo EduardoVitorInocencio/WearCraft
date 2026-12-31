@@ -164,7 +164,7 @@ export function FloatingToolDock({
         aria-label={ariaLabel}
         aria-orientation={orientation}
         className={cn(
-          'inline-flex gap-2 rounded-pill border border-border bg-surface-elevated p-2 shadow-md',
+          'inline-flex gap-1 rounded-pill border border-border bg-surface-elevated p-2 shadow-md',
           orientation === 'vertical'
             ? 'flex-col items-center'
             : 'flex-row items-center overflow-x-auto',
@@ -190,6 +190,12 @@ export function FloatingToolDock({
                 disabled={tool.disabled}
                 onClick={() => onSelectTool(tool.id)}
                 onKeyDown={(event) => handleKeyDown(event, index)}
+                className={cn(
+                  'size-touch-target shrink-0',
+                  isSelected
+                    ? 'border-2 border-ring bg-surface-container text-foreground hover:bg-surface-container'
+                    : 'border border-transparent bg-surface text-foreground hover:bg-surface-container',
+                )}
               >
                 {tool.icon ?? <DefaultToolIcon id={tool.id} />}
               </IconButton>

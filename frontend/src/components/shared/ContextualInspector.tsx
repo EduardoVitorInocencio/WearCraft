@@ -5,6 +5,7 @@ import {
   PanelContainer,
   type PanelPresentation,
   type PanelSheetState,
+  type PanelSize,
 } from '../ui/index.ts';
 import type { StudioPanelId } from './domainTypes.ts';
 
@@ -12,11 +13,14 @@ export interface ContextualInspectorProps {
   readonly activeTool: StudioPanelId | null;
   readonly title: string;
   readonly subtitle?: string;
+  readonly headerIcon?: ReactNode;
   readonly targetRegionLabel?: string;
   readonly presentation?: PanelPresentation;
+  readonly size?: PanelSize;
   readonly sheetState?: PanelSheetState;
   readonly onToggleSheetState?: () => void;
   readonly sheetToggleLabel?: string;
+  readonly sheetStatusLabel?: string;
   readonly onClose: () => void;
   readonly closeLabel?: string;
   readonly footer?: ReactNode;
@@ -25,19 +29,22 @@ export interface ContextualInspectorProps {
 }
 
 /**
- * WearCraft ContextualInspector (Figma 11:252 / 18:9023 / 18:9036).
+ * WearCraft ContextualInspector (Figma 11:252 / 18:13221 / 18:25578).
  * Displays only the settings for the currently active studio tool,
- * supporting desktop floating (320px) and mobile bottom-sheet presentations.
+ * supporting desktop floating (320px / 384px) and mobile bottom-sheet presentations.
  */
 export function ContextualInspector({
   activeTool,
   title,
   subtitle,
+  headerIcon,
   targetRegionLabel,
   presentation = 'floating',
+  size = 'inspector',
   sheetState = 'partial',
   onToggleSheetState,
   sheetToggleLabel,
+  sheetStatusLabel,
   onClose,
   closeLabel = 'Close inspector',
   footer,
@@ -52,12 +59,14 @@ export function ContextualInspector({
     <PanelContainer
       open={true}
       presentation={presentation}
-      size="inspector"
+      size={size}
       sheetState={sheetState}
       onToggleSheetState={onToggleSheetState}
       sheetToggleLabel={sheetToggleLabel}
+      sheetStatusLabel={sheetStatusLabel}
       title={title}
       subtitle={subtitle}
+      headerIcon={headerIcon}
       headerBadge={
         targetRegionLabel ? <Badge tone="neutral">{targetRegionLabel}</Badge> : undefined
       }

@@ -51,13 +51,15 @@ export interface GarmentViewportFrameProps {
   readonly onResetView?: () => void;
   readonly onRetry?: () => void;
   readonly labels?: Partial<GarmentViewportLabels>;
+  /** Optional extra shell controls anchored alongside the camera toolbar. */
+  readonly toolbarEnd?: ReactNode;
   /** Slot for the static placeholder (P04-T004) or the Three.js viewport (P06-T008). */
   readonly children?: ReactNode;
   readonly className?: string;
 }
 
 /**
- * WearCraft GarmentViewportFrame (Figma 11:134 / 11:142).
+ * WearCraft GarmentViewportFrame (Figma 11:134 / 11:142 / 18:11908).
  * Hosts the garment view and gesture-independent camera controls. It never renders
  * Three.js itself: P04-T004 supplies a static placeholder and P06-T008 the real viewport.
  */
@@ -70,6 +72,7 @@ export function GarmentViewportFrame({
   onResetView,
   onRetry,
   labels,
+  toolbarEnd,
   children,
   className,
 }: GarmentViewportFrameProps) {
@@ -116,7 +119,7 @@ export function GarmentViewportFrame({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2 rounded-sheet border border-border bg-surface-elevated p-1.5 shadow-sm">
         <SegmentedTabs
           ariaLabel={copy.angleAriaLabel}
           value={angle}
@@ -133,7 +136,7 @@ export function GarmentViewportFrame({
           }))}
         />
 
-        <div role="group" aria-label={copy.viewportLabel} className="flex items-center gap-1.5">
+        <div role="group" aria-label={copy.viewportLabel} className="flex items-center gap-1">
           <IconButton
             aria-label={copy.rotateLeftLabel}
             variant="secondary"
@@ -169,6 +172,7 @@ export function GarmentViewportFrame({
           <Button size="sm" variant="ghost" disabled={controlsDisabled} onClick={onResetView}>
             {copy.resetLabel}
           </Button>
+          {toolbarEnd}
         </div>
       </div>
     </section>

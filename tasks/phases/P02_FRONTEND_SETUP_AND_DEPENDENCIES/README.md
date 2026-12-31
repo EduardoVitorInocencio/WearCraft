@@ -26,4 +26,4 @@ Status: IN_PROGRESS | Owner: Antigravity | Milestone: P02 proposed; GitHub miles
 | [P02-T001](P02-T001.md) | Initialize Vite, React, TypeScript, and dependencies | DONE | [P01-T004](../P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T004.md) | Antigravity | [#8](https://github.com/EduardoVitorInocencio/WearCraft/issues/8) |
 | [P02-T002](P02-T002.md) | Configure Tailwind CSS, Radix UI, and i18n foundation | DONE | [P02-T001](P02-T001.md) | Antigravity | [#76](https://github.com/EduardoVitorInocencio/WearCraft/issues/76) |
 | [P02-T003](P02-T003.md) | Configure lint, typecheck, test, and build tooling | DONE | [P02-T001](P02-T001.md) | Antigravity | [#77](https://github.com/EduardoVitorInocencio/WearCraft/issues/77) |
-| [P02-T004](P02-T004.md) | Validate scaffold and scoped agent instructions | IN_PROGRESS | [P02-T003](P02-T003.md) | Antigravity | [#78](https://github.com/EduardoVitorInocencio/WearCraft/issues/78) |
+| [P02-T004](P02-T004.md) | Validate scaffold and scoped agent instructions | IN_REVIEW | [P02-T003](P02-T003.md) | Antigravity | [#78](https://github.com/EduardoVitorInocencio/WearCraft/issues/78) |

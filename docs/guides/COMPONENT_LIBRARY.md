@@ -146,3 +146,9 @@ All user-facing copy lives under `frontend/src/i18n/locales/{en,pt-BR}/` — nev
 4. Confirm `npm --prefix frontend run test` and `npm --prefix frontend run test:contracts` pass — including `validatePlaygroundRegistry(PLAYGROUND_ENTRIES)` and production build exclusion (`devPlaygroundBuild.test.ts`).
 
 For grouped P04 showcases, `componentSources` lists each component name and its source module. The page displays this inventory above the shared interactive variant and includes both names and paths in search. `frontend/tests/unit/playgroundRegistration.spec.ts` verifies that all 19 P04-T001/T002 components are mapped exactly once and that their source files exist. The grouping keeps related interactions together while preserving a reviewable path for each component.
+
+## 6. P05 Studio Panel Navigation
+
+`frontend/src/components/layout/StudioShell.tsx` composes the P04 dock and inspector into one active panel state. The dock exposes Select, Colors, Materials, Prints, Patterns and Lighting. Camera, AI assistant, Save and export, and Preferences are separate shell entry points. Selecting a new entry replaces the previous panel; selecting the active entry or dismissing the inspector clears it. The mobile horizontal dock remains above the backdrop so users can switch tools with the sheet open. Escape, the close button and the backdrop dismiss the sheet and return focus to the latest trigger.
+
+These panels contain localized scope notes only. Functional camera and lighting controls belong to P06, garment editing to P07, assistant and export to P08, save/history to P05-T003, and preferences to P05-T004. The `studio` locale namespace supplies titles and notes in English and Portuguese. `frontend/tests/unit/studioPanelNavigation.spec.tsx` verifies exclusive selection and navigation at 390, 768 and 1440 px. Browser visual geometry has not yet been independently verified.

@@ -24,6 +24,6 @@ Status: IN_PROGRESS | Owner: Antigravity | Milestone: P05 proposed; GitHub miles
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
 | [P05-T001](P05-T001.md) | Implement routes and responsive shell | DONE | [P04-T004](../P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T004.md) | Antigravity | [#12](https://github.com/EduardoVitorInocencio/WearCraft/issues/12) (closed) |
-| [P05-T002](P05-T002.md) | Build dock and contextual panel navigation | TODO | [P05-T001](P05-T001.md) | Antigravity | [#13](https://github.com/EduardoVitorInocencio/WearCraft/issues/13) |
+| [P05-T002](P05-T002.md) | Build dock and contextual panel navigation | DONE | [P05-T001](P05-T001.md) | Antigravity | [#13](https://github.com/EduardoVitorInocencio/WearCraft/issues/13) (closed) |
 | [P05-T003](P05-T003.md) | Add editor history and save controls | TODO | [P05-T002](P05-T002.md) | Antigravity | [#14](https://github.com/EduardoVitorInocencio/WearCraft/issues/14) |
 | [P05-T004](P05-T004.md) | Create mock account and preferences surfaces | TODO | [P05-T003](P05-T003.md) | Antigravity | [#15](https://github.com/EduardoVitorInocencio/WearCraft/issues/15) |

@@ -1,7 +1,12 @@
 import { useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useState } from 'react';
+import type * as THREE from 'three';
 
 import type { EffectivePbrProperties } from '../../features/customization/pbrCustomization.ts';
+import type {
+  GarmentPatternState,
+  PatternAssetRecord,
+} from '../../features/customization/patternCustomization.ts';
 import type {
   GarmentPrintLayer,
   PrintAssetRecord,
@@ -13,7 +18,11 @@ import {
   type SurfacePrintHit,
 } from '../decals/index.ts';
 import { applyGarmentRegionMaterials, applyGarmentRegionPbr } from '../materials/index.ts';
-import { applyGarmentRegionTextures } from '../textures/index.ts';
+import {
+  applyGarmentRegionTextures,
+  applyGarmentSurfacePattern,
+  loadPatternCanvasTexture,
+} from '../textures/index.ts';
 import {
   applyGarmentRegionColors,
   applyRegionSelectionHighlight,
@@ -39,6 +48,8 @@ export interface GarmentSceneContentProps {
   readonly regionMaterials?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly regionPbr?: Readonly<Partial<Record<GarmentRegionId, EffectivePbrProperties>>>;
   readonly regionTextures?: GarmentTexturesState;
+  readonly pattern?: GarmentPatternState | null;
+  readonly patternAssets?: readonly PatternAssetRecord[];
   readonly prints?: readonly GarmentPrintLayer[];
   readonly printAssets?: readonly PrintAssetRecord[];
   readonly printPlacementActive?: boolean;
@@ -63,6 +74,8 @@ export function GarmentSceneContent({
   regionMaterials,
   regionPbr,
   regionTextures,
+  pattern = null,
+  patternAssets = [],
   prints = [],
   printAssets = [],
   printPlacementActive = false,
@@ -127,6 +140,11 @@ export function GarmentSceneContent({
     invalidate();
   }, [invalidate, model, regionColors]);
 
+  const patternAssetsById = useMemo(
+    () => new Map(patternAssets.map((asset) => [asset.id, asset])),
+    [patternAssets],
+  );
+
   useEffect(() => {
     if (!model || !regionMaterials) return;
     applyGarmentRegionMaterials(model, regionMaterials);
@@ -136,8 +154,40 @@ export function GarmentSceneContent({
     if (regionTextures) {
       applyGarmentRegionTextures(model, regionTextures);
     }
-    invalidate();
-  }, [invalidate, model, regionMaterials, regionPbr, regionTextures]);
+
+    if (!pattern) {
+      invalidate();
+      return;
+    }
+
+    const asset = patternAssetsById.get(pattern.assetId);
+    if (!asset) {
+      invalidate();
+      return;
+    }
+
+    let cancelled = false;
+    let activePatternTexture: THREE.Texture | null = null;
+
+    void loadPatternCanvasTexture(asset.dataUrl).then((texture) => {
+      if (!texture) return;
+      if (cancelled) {
+        texture.dispose();
+        return;
+      }
+      activePatternTexture = texture;
+      applyGarmentSurfacePattern(model, pattern, texture);
+      invalidate();
+    });
+
+    return () => {
+      cancelled = true;
+      if (activePatternTexture) {
+        activePatternTexture.dispose();
+        activePatternTexture = null;
+      }
+    };
+  }, [invalidate, model, pattern, patternAssetsById, regionMaterials, regionPbr, regionTextures]);
 
   useEffect(() => {
     if (!model) return;

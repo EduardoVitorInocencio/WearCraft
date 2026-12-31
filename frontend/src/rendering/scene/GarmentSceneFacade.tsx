@@ -13,6 +13,10 @@ import * as THREE from 'three';
 
 import type { EffectivePbrProperties } from '../../features/customization/pbrCustomization.ts';
 import type {
+  GarmentPatternState,
+  PatternAssetRecord,
+} from '../../features/customization/patternCustomization.ts';
+import type {
   GarmentPrintLayer,
   PrintAssetRecord,
 } from '../../features/customization/printCustomization.ts';
@@ -57,6 +61,8 @@ export interface GarmentSceneFacadeProps {
   readonly regionMaterials?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly regionPbr?: Readonly<Partial<Record<GarmentRegionId, EffectivePbrProperties>>>;
   readonly regionTextures?: GarmentTexturesState;
+  readonly pattern?: GarmentPatternState | null;
+  readonly patternAssets?: readonly PatternAssetRecord[];
   readonly prints?: readonly GarmentPrintLayer[];
   readonly printAssets?: readonly PrintAssetRecord[];
   readonly printPlacementActive?: boolean;
@@ -117,6 +123,8 @@ export function GarmentSceneFacade({
   regionMaterials,
   regionPbr,
   regionTextures,
+  pattern = null,
+  patternAssets,
   prints,
   printAssets,
   printPlacementActive = false,
@@ -310,6 +318,7 @@ export function GarmentSceneFacade({
         regionTextures?.sleeves?.baseColor?.assetId ??
         regionTextures?.sleeves?.roughness?.assetId
       }
+      data-pattern-asset={pattern?.assetId ?? 'none'}
       data-prints-count={prints ? String(prints.length) : '0'}
       data-visible-prints-count={prints ? String(prints.filter((p) => p.visible).length) : '0'}
       data-print-placement-mode={printPlacementActive ? 'active' : 'idle'}
@@ -370,6 +379,8 @@ export function GarmentSceneFacade({
                 regionMaterials={regionMaterials}
                 regionPbr={regionPbr}
                 regionTextures={regionTextures}
+                pattern={pattern}
+                patternAssets={patternAssets}
                 prints={prints}
                 printAssets={printAssets}
                 printPlacementActive={printPlacementActive}

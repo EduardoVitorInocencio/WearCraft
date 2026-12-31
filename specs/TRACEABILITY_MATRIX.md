@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-ID: WC-TRACE-001 | Version: 0.4.2 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-TRACE-001 | Version: 0.4.3 | Status: APPROVED | Updated: 2026-12-31
 
 All 20 MVP functional requirements map to planned tasks, candidate acceptance checks and tests. The specification baseline and all 18 ADRs are approved; five detailed decision documents remain PROPOSED pending their phase contracts or operational details. GitHub issue numbers come from confirmed creation/reuse; actual implementation commits and PRs are empty. Phase renumbering mapping is in `../tasks/ROADMAP.md` (P01 unchanged; P02 = Frontend Setup; P03 = Design System & Component Playground; P04 = Reusable UI & Domain Components; P05 = Application Shell; P06 = 3D Rendering; P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G; P08 = Mock AI Assistant, Design Persistence & Export; P09 = Frontend Integration & Quality).
 
@@ -110,5 +110,10 @@ operations not in the approved contract.
 - **Environment & fail-closed mode guard**: `frontend/src/config/apiMode.ts` enforces explicit `VITE_API_MODE` (`mock` | `real`), rejects `mock` and missing/invalid `VITE_API_BASE_URL` in production builds, and gates MSW/mock credentials via `assertMockModeAllowed`.
 - **IndexedDB schema & binary lifecycle**: `frontend/src/services/localStorageSchema.ts` and `localDesignStorage.ts` define `wearcraft_local` v2 (`designs`, `assets`, `meta`), deterministic `0 -> 1 -> 2` upgrades, downgrade rejection, transactional `QUOTA_EXCEEDED` rollback, reference-safe asset deletion (`ASSET_IN_USE`), expired pending AI asset reconciliation, explicit idempotent draft import plans, and labeled mock session markers that preserve anonymous drafts on logout (`frontend/src/mocks/handlers/mockRuntimeConfig.ts`).
 - **Verification evidence**: `frontend/tests/unit/apiMode.test.ts` and `frontend/tests/integration/localDesignStorage.test.ts` pass alongside P01-T003 suites (**31/31 passing** via `node --test`; validated and approved by human developer).
+
+### P02-T001 Vite, React, and TypeScript workspace initialization (IN_REVIEW)
+
+- **Workspace & toolchain**: `frontend/package.json`, `frontend/package-lock.json`, `frontend/vite.config.ts`, `frontend/tsconfig.json` / `tsconfig.app.json` / `tsconfig.node.json`, `frontend/index.html`, `frontend/src/vite-env.d.ts`, `frontend/src/main.tsx`, and `frontend/src/app/App.tsx`. Package manager (`npm`) and Tailwind CSS major version (**Tailwind CSS v4** with `@tailwindcss/vite`, to be installed in P02-T002) are pinned by human approval.
+- **Verification evidence**: `npm --prefix frontend install` (0 vulnerabilities), `npm --prefix frontend run typecheck` (0 errors), `npm --prefix frontend run build` (passed), Vite dev server smoke check (`HTTP 200`), and `npm --prefix frontend run test:contracts` (**34/34 passing**; awaiting human approval before DONE).
 
 Nonfunctional requirements map through `NON_FUNCTIONAL_REQUIREMENTS.md`, `TESTING_SPEC.md` and relevant P09/P18 tasks. Development prerequisites map to P00/P01/P10/P18. The complete task and Issue mapping is in `../tasks/TASK_INDEX.md` and `../tasks/GITHUB_ISSUES.md`; repository-relative paths are not claimed to be published remotely.

@@ -133,6 +133,38 @@ function parseJsonRequired(
   return null;
 }
 
+function validateDesignAssetReferences(
+  configuration: Design['configuration'],
+  ownedAssetIds: Set<string>,
+  requestId: string,
+): MockHttpResponse | null {
+  if (
+    configuration.pattern &&
+    typeof configuration.pattern.assetId === 'string' &&
+    !ownedAssetIds.has(configuration.pattern.assetId)
+  ) {
+    return errorResponse(
+      422,
+      'INVALID_ASSET_ID',
+      `Asset ${configuration.pattern.assetId} is not available for this user.`,
+      requestId,
+      { assetId: configuration.pattern.assetId },
+    );
+  }
+  for (const print of configuration.prints) {
+    if (typeof print.assetId === 'string' && !ownedAssetIds.has(print.assetId)) {
+      return errorResponse(
+        422,
+        'INVALID_ASSET_ID',
+        `Asset ${print.assetId} is not available for this user.`,
+        requestId,
+        { assetId: print.assetId },
+      );
+    }
+  }
+  return null;
+}
+
 function interpretMockPrompt(
   message: string,
   ownedAssetIds: Set<string>,
@@ -444,6 +476,13 @@ export function createMockRouteDescriptors(): MockRouteDescriptor[] {
           );
         }
 
+        const assetRefErr = validateDesignAssetReferences(
+          validated.value.configuration,
+          state.getOwnedAssetIds(user.id),
+          requestId,
+        );
+        if (assetRefErr) return assetRefErr;
+
         const design: Design = {
           id: state.nextId('design'),
           name: validated.value.name,
@@ -495,7 +534,12 @@ export function createMockRouteDescriptors(): MockRouteDescriptor[] {
         const parseErr = parseJsonRequired(req, requestId);
         if (parseErr) return parseErr;
 
-        const garment = state.getGarmentById(record.design.configuration.garmentId);
+        const targetGarmentId =
+          typeof (req.jsonBody as { configuration?: { garmentId?: unknown } } | null)
+            ?.configuration?.garmentId === 'string'
+            ? (req.jsonBody as { configuration: { garmentId: string } }).configuration.garmentId
+            : record.design.configuration.garmentId;
+        const garment = state.getGarmentById(targetGarmentId);
         const validated = validateDesignInput(req.jsonBody, {
           supportedRegions: garment?.availableRegions ?? GARMENT_REGIONS,
           supportedMaterialIds: state.getSupportedMaterialIds(),
@@ -509,6 +553,22 @@ export function createMockRouteDescriptors(): MockRouteDescriptor[] {
             validated.error.details,
           );
         }
+        if (!state.getGarmentById(validated.value.configuration.garmentId)) {
+          return errorResponse(
+            422,
+            'VALIDATION_ERROR',
+            `Garment ${validated.value.configuration.garmentId} is not available in the catalog.`,
+            requestId,
+            { garmentId: validated.value.configuration.garmentId },
+          );
+        }
+
+        const assetRefErr = validateDesignAssetReferences(
+          validated.value.configuration,
+          state.getOwnedAssetIds(user.id),
+          requestId,
+        );
+        if (assetRefErr) return assetRefErr;
 
         if (
           validated.value.expectedRevision !== undefined &&

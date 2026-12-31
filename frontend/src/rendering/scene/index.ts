@@ -5,6 +5,15 @@ export {
 } from './GarmentSceneContent.tsx';
 export { GarmentSceneFacade, type GarmentSceneFacadeProps } from './GarmentSceneFacade.tsx';
 export {
+  MOBILE_VIEWPORT_MAX_PX,
+  resolveMobileRenderingProfile,
+  resolveViewportTier,
+  TABLET_VIEWPORT_MAX_PX,
+  type MobileRenderingProfile,
+  type MobileRenderingProfileInput,
+  type ViewportTier,
+} from './mobileRenderingProfile.ts';
+export {
   classifySceneError,
   detectWebGLSupport,
   type SceneDiagnosticState,

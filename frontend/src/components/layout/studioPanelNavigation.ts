@@ -9,13 +9,6 @@ export const SHELL_DOCK_TOOLS = [
   'lighting',
 ] as const satisfies readonly StudioToolId[];
 
-export const SHELL_UTILITY_PANELS = [
-  'camera',
-  'save-export',
-  'preferences',
-  'assistant',
-] as const satisfies readonly StudioPanelId[];
-
-export function isDockPanel(id: StudioPanelId | null): id is StudioToolId {
+export function isDockPanel(id: StudioPanelId | null): id is (typeof SHELL_DOCK_TOOLS)[number] {
   return id !== null && (SHELL_DOCK_TOOLS as readonly string[]).includes(id);
 }

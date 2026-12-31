@@ -67,12 +67,14 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
         <header className="flex min-h-touch-target flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-2 py-1 shadow-sm md:px-4">
           <button
             type="button"
+            aria-label={t('shell.myDesigns')}
             onClick={onBackToDesigns}
             className="inline-flex min-h-touch-target items-center rounded-control px-2 font-display text-sm font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span aria-hidden="true">←</span>
-            <span className="ml-1 hidden sm:inline">{t('shell.myDesigns')}</span>
-            <span className="sr-only sm:hidden">{t('shell.myDesigns')}</span>
+            <span aria-hidden="true" className="ml-1 hidden sm:inline">
+              {t('shell.myDesigns')}
+            </span>
           </button>
           <h1 className="truncate font-display text-base font-bold text-primary md:text-lg">
             {t('shell.title')}

@@ -2,7 +2,7 @@
 
 ID: WC-ROADMAP-001 | Version: 0.3.0 | Status: APPROVED | Updated: 2026-12-29
 
-P00 is DONE, P01 is IN_PROGRESS, and the remaining phases are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Tests below are plans; no suite exists yet.
+P00 and P01 are DONE, P02 is IN_PROGRESS, and the remaining phases are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Tests below are plans; no suite exists yet.
 
 ## Mandatory dependency order
 
@@ -56,7 +56,7 @@ Objective/scope: versioned contract and mocks. Prerequisites: P00 approval. Deli
 | [P01-T001](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T001.md) | Define versioned design, garment, material and action schemas | DONE | P00-T003 | Codex | [#4](https://github.com/EduardoVitorInocencio/WearCraft/issues/4) |
 | [P01-T002](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T002.md) | Complete authentication, asset, AI and error contracts | DONE | P01-T001 | Codex | [#5](https://github.com/EduardoVitorInocencio/WearCraft/issues/5) |
 | [P01-T003](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T003.md) | Establish typed client and MSW contract architecture | DONE | P01-T002 | Codex | [#6](https://github.com/EduardoVitorInocencio/WearCraft/issues/6) |
-| [P01-T004](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T004.md) | Specify IndexedDB and mock mode behavior | IN_REVIEW | P01-T003 | Codex | [#7](https://github.com/EduardoVitorInocencio/WearCraft/issues/7) |
+| [P01-T004](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T004.md) | Specify IndexedDB and mock mode behavior | DONE | P01-T003 | Codex | [#7](https://github.com/EduardoVitorInocencio/WearCraft/issues/7) |
 
 ## P02 — Frontend Setup & Dependencies
 

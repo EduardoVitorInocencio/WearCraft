@@ -1,8 +1,8 @@
 # WearCraft Roadmap
 
-ID: WC-ROADMAP-001 | Version: 0.3.5 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-ROADMAP-001 | Version: 0.3.6 | Status: APPROVED | Updated: 2026-12-31
 
-P00, P01, and P02 are DONE, P03 is IN_PROGRESS (`P03-T001`–`P03-T003` DONE), and the remaining phases (P04–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, shared control, and Vitest suites exist for P01–P03-T003; locale/doc, domain component, feature, and E2E suites remain planned for P03-T004–P18.
+P00, P01, and P02 are DONE, P03 is IN_PROGRESS (`P03-T001`–`P03-T003` DONE, `P03-T004` IN_REVIEW awaiting human approval), and the remaining phases (P04–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, shared control, locale parity, and Vitest suites exist for P01–P03; domain component, feature, and E2E suites remain planned for P04–P18.
 
 ## Mandatory dependency order
 
@@ -12,7 +12,7 @@ No AI capability is available until its underlying manual customization operatio
 
 ## Backlog summary
 
-Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation. Current completion: **P00** (4/4 DONE), **P01** (4/4 DONE), **P02** (4/4 DONE: `P02-T001`–`P02-T004`), **P03** (IN_PROGRESS: `P03-T001`–`P03-T003` DONE). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; remaining phase blockers are tracked in `DEPENDENCIES.md`.
+Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation. Current completion: **P00** (4/4 DONE), **P01** (4/4 DONE), **P02** (4/4 DONE: `P02-T001`–`P02-T004`), **P03** (IN_PROGRESS: `P03-T001`–`P03-T003` DONE, `P03-T004` IN_REVIEW). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; remaining phase blockers are tracked in `DEPENDENCIES.md`.
 
 | Phase | Tasks | Status | Phase file |
 | --- | ---: | --- | --- |
@@ -78,7 +78,7 @@ Objective/scope: audit Figma, map design tokens, create temporary Component Play
 | [P03-T001](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T001.md) | Audit Figma and map design tokens | DONE | P02-T004 | Antigravity | [#9](https://github.com/EduardoVitorInocencio/WearCraft/issues/9) |
 | [P03-T002](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T002.md) | Create temporary Component Playground (`/dev/components`) | DONE | P03-T001 | Antigravity | [#79](https://github.com/EduardoVitorInocencio/WearCraft/issues/79) |
 | [P03-T003](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T003.md) | Build accessible shared controls | DONE | P03-T002 | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
-| P03-T004 | Establish locale and component documentation | TODO | P03-T003 | Antigravity | [#11](https://github.com/EduardoVitorInocencio/WearCraft/issues/11) |
+| [P03-T004](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T004.md) | Establish locale and component documentation | IN_REVIEW | P03-T003 | Antigravity | [#11](https://github.com/EduardoVitorInocencio/WearCraft/issues/11) |
 
 ## P04 — Reusable UI & Domain Components
 

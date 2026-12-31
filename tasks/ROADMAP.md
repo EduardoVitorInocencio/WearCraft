@@ -2,7 +2,7 @@
 
 ID: WC-ROADMAP-001 | Version: 0.3.0 | Status: APPROVED | Updated: 2026-12-29
 
-Every phase is TODO except P00, which is APPROVED. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Tests below are plans; no suite exists yet.
+P00 is IN_REVIEW and the remaining phases are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Tests below are plans; no suite exists yet.
 
 ## Mandatory dependency order
 
@@ -12,11 +12,11 @@ No AI capability is available until its underlying manual customization operatio
 
 ## Backlog summary
 
-Planning preserves three P00 tasks (two IN_REVIEW, one BLOCKED) and adds implementation tasks to each P01–P09 phase. P07 is divided into internal milestones P07-A through P07-G. Total: frontend planning tasks across P01–P09. No implementation task is DONE. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; pending decisions remain blockers.
+Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation (three IN_REVIEW, one BLOCKED). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. No implementation task is DONE. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; pending decisions remain blockers.
 
 | Phase | Tasks | Phase file |
 | --- | ---: | --- |
-| P00 | 3 | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) |
+| P00 | 4 | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) |
 | P01 | 4 | [P01](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/README.md) |
 | P02 | 4 | [P02](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/README.md) |
 | P03 | 4 | [P03](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/README.md) |
@@ -45,6 +45,7 @@ Objective/scope: approved documentation. Prerequisites: brief and repo. Delivera
 | [P00-T001](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T001.md) | Review master and detailed specifications | IN_REVIEW | None | Codex | [#1](https://github.com/EduardoVitorInocencio/WearCraft/issues/1) |
 | [P00-T002](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T002.md) | Resolve reference and architecture decisions | BLOCKED | P00-T001; human review of assets and ADRs | Codex and human developer | [#2](https://github.com/EduardoVitorInocencio/WearCraft/issues/2) |
 | [P00-T003](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T003.md) | Validate scaffold and scoped agent instructions | IN_REVIEW | P00-T001 | Codex | [#3](https://github.com/EduardoVitorInocencio/WearCraft/issues/3) |
+| [P00-T004](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T004.md) | Reconcile frontend planning and AI capability traceability | IN_REVIEW | P00-T003 review evidence | Codex | [#95](https://github.com/EduardoVitorInocencio/WearCraft/issues/95) |
 
 ## P01 — API Contracts & Mock Architecture
 
@@ -64,9 +65,9 @@ Objective/scope: initialize Vite, React, TypeScript, Tailwind CSS, Radix UI, i18
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
 | [P02-T001](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T001.md) | Initialize Vite, React, TypeScript, and dependencies | TODO | P01-T004 | Antigravity | [#8](https://github.com/EduardoVitorInocencio/WearCraft/issues/8) |
-| [P02-T002](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T002.md) | Configure Tailwind CSS, Radix UI, and i18n foundation | TODO | P02-T001 | Antigravity | [#9](https://github.com/EduardoVitorInocencio/WearCraft/issues/9) |
-| [P02-T003](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T003.md) | Configure lint, typecheck, test, and build tooling | TODO | P02-T001 | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
-| [P02-T004](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T004.md) | Validate scaffold and scoped agent instructions | TODO | P02-T003 | Antigravity | [#11](https://github.com/EduardoVitorInocencio/WearCraft/issues/11) |
+| [P02-T002](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T002.md) | Configure Tailwind CSS, Radix UI, and i18n foundation | TODO | P02-T001 | Antigravity | [#76](https://github.com/EduardoVitorInocencio/WearCraft/issues/76) |
+| [P02-T003](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T003.md) | Configure lint, typecheck, test, and build tooling | TODO | P02-T001 | Antigravity | [#77](https://github.com/EduardoVitorInocencio/WearCraft/issues/77) |
+| [P02-T004](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T004.md) | Validate scaffold and scoped agent instructions | TODO | P02-T003 | Antigravity | [#78](https://github.com/EduardoVitorInocencio/WearCraft/issues/78) |
 
 ## P03 — Design System & Component Playground
 
@@ -75,7 +76,7 @@ Objective/scope: audit Figma, map design tokens, create temporary Component Play
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
 | [P03-T001](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T001.md) | Audit Figma and map design tokens | TODO | P02-T004 | Antigravity | [#9](https://github.com/EduardoVitorInocencio/WearCraft/issues/9) |
-| [P03-T002](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T002.md) | Create temporary Component Playground (`/dev/components`) | TODO | P03-T001 | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
+| [P03-T002](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T002.md) | Create temporary Component Playground (`/dev/components`) | TODO | P03-T001 | Antigravity | [#79](https://github.com/EduardoVitorInocencio/WearCraft/issues/79) |
 | P03-T003 | Build accessible shared controls | TODO | P03-T002 | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
 | P03-T004 | Establish locale and component documentation | TODO | P03-T003 | Antigravity | [#11](https://github.com/EduardoVitorInocencio/WearCraft/issues/11) |
 
@@ -85,10 +86,10 @@ Objective/scope: implement WearCraft-specific UI primitives and domain component
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| P04-T001 | Implement reusable UI primitives | TODO | P03-T004 | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
-| P04-T002 | Implement WearCraft-specific components | TODO | P04-T001 | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
-| P04-T003 | Register components in `/dev/components` page | TODO | P04-T002 | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
-| P04-T004 | Add static garment placeholder for shell building | TODO | P04-T002 | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
+| P04-T001 | Implement reusable UI primitives | TODO | P03-T004 | Antigravity | [#80](https://github.com/EduardoVitorInocencio/WearCraft/issues/80) |
+| P04-T002 | Implement WearCraft-specific components | TODO | P04-T001 | Antigravity | [#81](https://github.com/EduardoVitorInocencio/WearCraft/issues/81) |
+| P04-T003 | Register components in `/dev/components` page | TODO | P04-T002 | Antigravity | [#82](https://github.com/EduardoVitorInocencio/WearCraft/issues/82) |
+| P04-T004 | Add static garment placeholder for shell building | TODO | P04-T002 | Antigravity | [#83](https://github.com/EduardoVitorInocencio/WearCraft/issues/83) |
 
 ## P05 — Application Shell & Screen Composition
 
@@ -108,13 +109,13 @@ Objective/scope: implement the real-time Three.js rendering engine after the UI 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
 | [P06-T001](phases/P06_3D_RENDERING_ENGINE/P06-T001.md) | Validate licensed T-shirt asset and registry contract | BLOCKED | P05-T004; licensed T-shirt asset | Antigravity | [#16](https://github.com/EduardoVitorInocencio/WearCraft/issues/16) |
-| [P06-T002](phases/P06_3D_RENDERING_ENGINE/P06-T002.md) | Install Three.js, React Three Fiber, and React Three Drei | TODO | P06-T001 | Antigravity | [#17](https://github.com/EduardoVitorInocencio/WearCraft/issues/17) |
+| [P06-T002](phases/P06_3D_RENDERING_ENGINE/P06-T002.md) | Install Three.js, React Three Fiber, and React Three Drei | TODO | P06-T001 | Antigravity | [#85](https://github.com/EduardoVitorInocencio/WearCraft/issues/85) |
 | [P06-T003](phases/P06_3D_RENDERING_ENGINE/P06-T003.md) | Implement scene and GLB loading facade | TODO | P06-T002 | Antigravity | [#17](https://github.com/EduardoVitorInocencio/WearCraft/issues/17) |
 | [P06-T004](phases/P06_3D_RENDERING_ENGINE/P06-T004.md) | Implement camera controls, rotation, zoom, front/back views, reset | TODO | P06-T003 | Antigravity | [#18](https://github.com/EduardoVitorInocencio/WearCraft/issues/18) |
-| [P06-T005](phases/P06_3D_RENDERING_ENGINE/P06-T005.md) | Implement studio lighting and shadows | TODO | P06-T003 | Antigravity | [#18](https://github.com/EduardoVitorInocencio/WearCraft/issues/18) |
+| [P06-T005](phases/P06_3D_RENDERING_ENGINE/P06-T005.md) | Implement studio lighting and shadows | TODO | P06-T003 | Antigravity | [#84](https://github.com/EduardoVitorInocencio/WearCraft/issues/84) |
 | [P06-T006](phases/P06_3D_RENDERING_ENGINE/P06-T006.md) | Implement loading states, error handling, unsupported WebGL, resource disposal | TODO | P06-T005 | Antigravity | [#19](https://github.com/EduardoVitorInocencio/WearCraft/issues/19) |
-| [P06-T007](phases/P06_3D_RENDERING_ENGINE/P06-T007.md) | Validate mobile rendering behavior | TODO | P06-T006 | Antigravity | [#19](https://github.com/EduardoVitorInocencio/WearCraft/issues/19) |
-| [P06-T008](phases/P06_3D_RENDERING_ENGINE/P06-T008.md) | Connect rendering engine to the studio layout | TODO | P06-T007 | Antigravity | [#17](https://github.com/EduardoVitorInocencio/WearCraft/issues/17) |
+| [P06-T007](phases/P06_3D_RENDERING_ENGINE/P06-T007.md) | Validate mobile rendering behavior | TODO | P06-T006 | Antigravity | [#86](https://github.com/EduardoVitorInocencio/WearCraft/issues/86) |
+| [P06-T008](phases/P06_3D_RENDERING_ENGINE/P06-T008.md) | Connect rendering engine to the studio layout | TODO | P06-T007 | Antigravity | [#87](https://github.com/EduardoVitorInocencio/WearCraft/issues/87) |
 
 ## P07 — Garment Customization Engine & Design Actions
 
@@ -122,17 +123,17 @@ Objective/scope: after validating the 3D renderer, implement manual garment cust
 
 | Task | Title | Milestone | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- | --- |
-| [P07-T001](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-A_COLORS_AND_GARMENT_REGIONS/P07-T001.md) | Implement garment region system and stable region identifiers | P07-A | TODO | P06-T008 | Antigravity | [#16](https://github.com/EduardoVitorInocencio/WearCraft/issues/16) |
+| [P07-T001](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-A_COLORS_AND_GARMENT_REGIONS/P07-T001.md) | Implement garment region system and stable region identifiers | P07-A | TODO | P06-T008 | Antigravity | [#88](https://github.com/EduardoVitorInocencio/WearCraft/issues/88) |
 | [P07-T002](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-A_COLORS_AND_GARMENT_REGIONS/P07-T002.md) | Implement base and region color customization (set_color, reset_color) | P07-A | TODO | P07-T001 | Antigravity | [#21](https://github.com/EduardoVitorInocencio/WearCraft/issues/21) |
 | [P07-T003](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-B_MATERIALS_AND_PBR_PROPERTIES/P07-T003.md) | Implement fabric material catalog and PBR application (get_available_materials, set_material, reset_material) | P07-B | TODO | P07-T002 | Antigravity | [#22](https://github.com/EduardoVitorInocencio/WearCraft/issues/22) |
 | [P07-T004](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-B_MATERIALS_AND_PBR_PROPERTIES/P07-T004.md) | Implement PBR property customization (set_material_properties) | P07-B | TODO | P07-T003 | Antigravity | [#23](https://github.com/EduardoVitorInocencio/WearCraft/issues/23) |
-| [P07-T005](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-C_TEXTURES/P07-T005.md) | Implement physical texture customization (set_texture, set_texture_scale, set_texture_repeat, set_normal_scale, remove_texture) | P07-C | TODO | P07-T004 | Antigravity | [#22](https://github.com/EduardoVitorInocencio/WearCraft/issues/22) |
+| [P07-T005](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-C_TEXTURES/P07-T005.md) | Implement physical texture customization (set_texture, set_texture_scale, set_texture_repeat, set_normal_scale, remove_texture) | P07-C | TODO | P07-T004 | Antigravity | [#89](https://github.com/EduardoVitorInocencio/WearCraft/issues/89) |
 | [P07-T006](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-D_IMAGE_UPLOAD_AND_DECALS/P07-T006.md) | Implement image upload and localized decal rendering (add_print, replace_print, set_print_position, set_print_scale, set_print_rotation, set_print_visibility, remove_print) | P07-D | TODO | P07-T005 | Antigravity | [#24](https://github.com/EduardoVitorInocencio/WearCraft/issues/24) |
 | [P07-T007](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-E_SURFACE_PATTERNS/P07-T007.md) | Implement surface pattern customization (set_pattern, set_pattern_repeat, set_pattern_scale, set_pattern_rotation, remove_pattern) | P07-E | TODO | P07-T006 | Antigravity | [#26](https://github.com/EduardoVitorInocencio/WearCraft/issues/26) |
 | [P07-T008](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-F_DESIGN_ACTION_EXECUTOR_AND_CAPABILITY_CONTRACTS/P07-T008.md) | Implement and validate the centralized design action executor | P07-F | TODO | P07-T007 | Antigravity | [#20](https://github.com/EduardoVitorInocencio/WearCraft/issues/20) |
-| [P07-T009](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-F_DESIGN_ACTION_EXECUTOR_AND_CAPABILITY_CONTRACTS/P07-T009.md) | Define the complete design action registry and capability contracts | P07-F | TODO | P07-T008 | Antigravity | [#20](https://github.com/EduardoVitorInocencio/WearCraft/issues/20) |
-| [P07-T010](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-G_UNDO_REDO_AND_VALIDATION/P07-T010.md) | Implement undo, redo, and design reset | P07-G | TODO | P07-T008 | Antigravity | [#14](https://github.com/EduardoVitorInocencio/WearCraft/issues/14) |
-| [P07-T011](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-G_UNDO_REDO_AND_VALIDATION/P07-T011.md) | Implement validation rules and error handling | P07-G | TODO | P07-T010 | Antigravity | [#20](https://github.com/EduardoVitorInocencio/WearCraft/issues/20) |
+| [P07-T009](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-F_DESIGN_ACTION_EXECUTOR_AND_CAPABILITY_CONTRACTS/P07-T009.md) | Define the complete design action registry and capability contracts | P07-F | TODO | P07-T008 | Antigravity | [#90](https://github.com/EduardoVitorInocencio/WearCraft/issues/90) |
+| [P07-T010](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-G_UNDO_REDO_AND_VALIDATION/P07-T010.md) | Implement undo, redo, and design reset | P07-G | TODO | P07-T008 | Antigravity | [#91](https://github.com/EduardoVitorInocencio/WearCraft/issues/91) |
+| [P07-T011](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-G_UNDO_REDO_AND_VALIDATION/P07-T011.md) | Implement validation rules and error handling | P07-G | TODO | P07-T010 | Antigravity | [#92](https://github.com/EduardoVitorInocencio/WearCraft/issues/92) |
 
 ## P08 — Mock AI Assistant, Design Persistence & Export
 
@@ -142,9 +143,9 @@ Objective/scope: integrate the mocked AI assistant only after manual garment cus
 | --- | --- | --- | --- | --- | --- |
 | [P08-T001](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T001.md) | Build conversational assistant UI (drawer, prompt input, suggestions) | TODO | P07-T011 | Antigravity | [#28](https://github.com/EduardoVitorInocencio/WearCraft/issues/28) |
 | [P08-T002](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T002.md) | Implement mock AI service with structured mock responses | TODO | P08-T001 | Antigravity | [#29](https://github.com/EduardoVitorInocencio/WearCraft/issues/29) |
-| [P08-T003](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T003.md) | Integrate capability registry and propose validated design actions | TODO | P08-T002 | Antigravity | [#28](https://github.com/EduardoVitorInocencio/WearCraft/issues/28) |
+| [P08-T003](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T003.md) | Integrate capability registry and propose validated design actions | TODO | P08-T002 | Antigravity | [#93](https://github.com/EduardoVitorInocencio/WearCraft/issues/93) |
 | [P08-T004](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T004.md) | Implement proposal preview, user confirmation, rejection, and stale handling | TODO | P08-T003 | Antigravity | [#30](https://github.com/EduardoVitorInocencio/WearCraft/issues/30) |
-| [P08-T005](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T005.md) | Implement action execution via the centralized design action executor | TODO | P08-T004 | Antigravity | [#20](https://github.com/EduardoVitorInocencio/WearCraft/issues/20) |
+| [P08-T005](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T005.md) | Implement action execution via the centralized design action executor | TODO | P08-T004 | Antigravity | [#94](https://github.com/EduardoVitorInocencio/WearCraft/issues/94) |
 | [P08-T006](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T006.md) | Implement local design repository (create, save, rename, update, duplicate, delete, reopen) | TODO | P08-T005 | Antigravity | [#32](https://github.com/EduardoVitorInocencio/WearCraft/issues/32) |
 | [P08-T007](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T007.md) | Build My Designs gallery | TODO | P08-T006 | Antigravity | [#33](https://github.com/EduardoVitorInocencio/WearCraft/issues/33) |
 | [P08-T008](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T008.md) | Implement PNG, JSON, and ZIP export with manifest | TODO | P08-T007 | Antigravity | [#34](https://github.com/EduardoVitorInocencio/WearCraft/issues/34) |
@@ -266,7 +267,7 @@ Objective/scope: full-stack release candidate. Prerequisites: P17. Deliverables:
 | P01 | API Contracts & Mock Architecture | P01 | API Contracts & Mock Architecture | Unchanged |
 | P02 | Design System & Component Library | P02 | Frontend Setup & Dependencies | Split: setup extracted |
 | P02 | Design System & Component Library | P03 | Design System & Component Playground | Renumbered; added Component Playground |
-| P03 | Application Shell & Navigation | P05 | Application Shell & Screen Composition | Renumbered; rendering moved before shell |
+| P03 | Application Shell & Navigation | P05 | Application Shell & Screen Composition | Renumbered; shell and static placeholder precede rendering |
 | P04 | 3D Rendering Engine | P06 | 3D Rendering Engine | Renumbered; expanded task set |
 | P05 | Material & Texture Engine | P07-A…P07-G | Garment Customization Engine & Design Actions | Renumbered; expanded into 7 milestones |
 | P06 | Print & Pattern Customization | P07-A…P07-G | Garment Customization Engine & Design Actions | Merged into P07 |

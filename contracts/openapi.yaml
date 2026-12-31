@@ -22,13 +22,25 @@ components:
           type: object
           required: [code, message]
           properties:
-            code: {type: string, example: REVISION_CONFLICT}
-            message: {type: string}
-            requestId: {type: string}
-            details: {type: object, additionalProperties: true}
+            code:
+              type: string
+              example: REVISION_CONFLICT
+              enum: [REVISION_CONFLICT, INVALID_ACTION_TYPE, UNSUPPORTED_REGION, INVALID_MATERIAL_ID, INVALID_ASSET_ID, VALUE_OUT_OF_RANGE, UNSUPPORTED_OPERATION, UNAUTHORIZED, NOT_FOUND]
+            message:
+              type: string
+              example: 'Region sleeves not supported for this garment'
+            requestId:
+              type: string
+            details:
+              type: object
+              additionalProperties: true
+              example:
+                region: 'sleeves'
+                supportedRegions: [body, collar]
     Id:
       type: string
       minLength: 1
+      example: 'design-001'
     User:
       type: object
       required: [id, email]
@@ -330,6 +342,7 @@ components:
               enum: [body, collar, sleeves]
             materialId:
               type: string
+              minLength: 1
               example: 'cotton'
             requiresConfirmation:
               type: boolean
@@ -420,6 +433,7 @@ components:
               enum: [baseColor, normal, roughness]
             assetId:
               type: string
+              minLength: 1
               example: 'asset-001'
             requiresConfirmation:
               type: boolean
@@ -537,6 +551,7 @@ components:
               enum: [add_print]
             assetId:
               type: string
+              minLength: 1
               example: 'asset-print-001'
             position:
               type: string
@@ -571,6 +586,7 @@ components:
               example: 'print-001'
             assetId:
               type: string
+              minLength: 1
               example: 'asset-print-002'
             requiresConfirmation:
               type: boolean

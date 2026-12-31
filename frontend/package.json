@@ -16,11 +16,14 @@
     "test:contracts": "node --test tests/unit/contractValidator.test.ts tests/unit/apiMode.test.ts tests/unit/workspaceStructure.test.ts tests/unit/i18nFoundation.test.ts tests/unit/scaffoldAndInstructions.test.ts tests/unit/designTokens.test.ts tests/unit/devPlaygroundBuild.test.ts tests/unit/colorValidation.test.ts tests/unit/uiArchitectureBoundary.test.ts tests/integration/apiContract.test.ts tests/integration/localDesignStorage.test.ts tests/integration/toolchainFoundation.test.ts"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "i18next": "^27.2.17",
     "radix-ui": "^1.10.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-i18next": "^18.0.5",
+    "three": "^0.188.0",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
@@ -32,6 +35,7 @@
     "@types/node": "^22.13.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^4.3.4",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.2.0",

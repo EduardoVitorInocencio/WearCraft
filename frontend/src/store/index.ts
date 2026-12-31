@@ -1,4 +1,17 @@
 export {
+  DESIGN_ACTION_CAPABILITY_REGISTRY,
+  getCapabilityByAction,
+  getCapabilityById,
+  isCapabilityAvailableToAi,
+  listAiAvailableCapabilities,
+  listAllCapabilities,
+  listUiOnlyCapabilities,
+  validateActionAgainstRegistry,
+  type CapabilityAvailabilityChecklist,
+  type DesignActionCapabilityEntry,
+  type RegisteredActionName,
+} from './designActionRegistry.ts';
+export {
   executeDesignAction,
   executeDesignActionBatch,
   INITIAL_DESIGN_STATE_SNAPSHOT,

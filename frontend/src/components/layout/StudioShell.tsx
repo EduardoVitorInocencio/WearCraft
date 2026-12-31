@@ -2,24 +2,39 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MockAccountCard, PreferencesControls } from '../../features/account/index.ts';
+import {
+  applyCameraCommand,
+  DEFAULT_CAMERA_STATE,
+  DEFAULT_LIGHTING_PRESET_ID,
+  GarmentSceneFacade,
+  getActiveGarmentRecord,
+  LIGHTING_PRESET_IDS,
+  type CameraCommand,
+  type CameraViewState,
+  type GarmentSceneFacadeProps,
+  type LightingPresetId,
+} from '../../rendering/index.ts';
 import { useStudioSessionStore } from '../../store/index.ts';
 import {
   AIAssistantTrigger,
   ContextualInspector,
   FloatingToolDock,
   GarmentViewportFrame,
-  StaticGarmentPlaceholder,
   UnsavedChangesDialog,
-  type GarmentViewAngle,
   type StudioPanelId,
 } from '../shared/index.ts';
-import { Button, IconButton, type PanelSheetState } from '../ui/index.ts';
+import { Button, IconButton, ToggleSwitch, type PanelSheetState } from '../ui/index.ts';
 import { isDockPanel, SHELL_DOCK_TOOLS } from './studioPanelNavigation.ts';
 
 const MOBILE_BREAKPOINT = 768;
 
 export interface StudioShellProps {
   readonly onBackToDesigns: () => void;
+  /** Optional scene facade overrides for deterministic testing of WebGL/load/error states. */
+  readonly sceneOverrides?: Pick<
+    GarmentSceneFacadeProps,
+    'checkWebGL' | 'loader' | 'assetUrlOverride' | 'onDiagnosticChange' | 'onCaptureReady'
+  >;
 }
 
 function isMobileViewport(): boolean {
@@ -127,10 +142,15 @@ function PanelHeaderIcon({ id }: { readonly id: StudioPanelId }) {
  * - Desktop 1440×900 (`12:198`, `15:1382`, `15:3672`, `18:9351`, `26:16031`)
  * - Mobile 390×844 (`13:707`, `18:9399`, `18:9400`)
  */
-export function StudioShell({ onBackToDesigns }: StudioShellProps) {
+export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProps) {
   const { t } = useTranslation('studio');
   const inspectorRegionId = useId();
-  const [angle, setAngle] = useState<GarmentViewAngle>('front');
+  const garmentRecord = getActiveGarmentRecord('tshirt');
+  const [cameraState, setCameraState] = useState<CameraViewState>(DEFAULT_CAMERA_STATE);
+  const [lightingPreset, setLightingPreset] = useState<LightingPresetId>(
+    DEFAULT_LIGHTING_PRESET_ID,
+  );
+  const [shadowsEnabled, setShadowsEnabled] = useState(true);
   const [activePanel, setActivePanel] = useState<StudioPanelId | null>(null);
   const [sheetState, setSheetState] = useState<PanelSheetState>('partial');
   const [unsavedDialogOpen, setUnsavedDialogOpen] = useState(false);
@@ -138,6 +158,13 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
   const dockRef = useRef<HTMLDivElement>(null);
   const inspectorRef = useRef<HTMLDivElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const handleCameraCommand = useCallback(
+    (command: CameraCommand) => {
+      setCameraState((current) => applyCameraCommand(current, command, garmentRecord).state);
+    },
+    [garmentRecord],
+  );
 
   const undoCount = useStudioSessionStore((state) => state.undoCount);
   const redoCount = useStudioSessionStore((state) => state.redoCount);
@@ -192,6 +219,27 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  useEffect(() => {
+    const handleGlobalPerspectiveShortcut = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key !== 'f' && event.key !== 'F') return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      event.preventDefault();
+      handleCameraCommand({ type: 'reset' });
+    };
+    window.addEventListener('keydown', handleGlobalPerspectiveShortcut);
+    return () => window.removeEventListener('keydown', handleGlobalPerspectiveShortcut);
+  }, [handleCameraCommand]);
 
   useEffect(() => {
     if (!activePanel) return;
@@ -367,9 +415,13 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
 
           <div className="order-1 flex min-h-0 flex-1 flex-col items-center justify-center md:order-2">
             <GarmentViewportFrame
-              angle={angle}
-              onAngleChange={setAngle}
-              onResetView={() => setAngle('front')}
+              angle={cameraState.view}
+              onAngleChange={(nextView) =>
+                handleCameraCommand({ type: 'set-view', view: nextView })
+              }
+              onRotate={(direction) => handleCameraCommand({ type: 'rotate', direction })}
+              onZoom={(direction) => handleCameraCommand({ type: 'zoom', direction })}
+              onResetView={() => handleCameraCommand({ type: 'reset' })}
               labels={{
                 viewportLabel: t('shell.viewport'),
                 angleAriaLabel: t('shell.angle'),
@@ -392,13 +444,21 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
                   {t('shell.panels.camera.title')}
                 </Button>
               }
-              className="min-h-[420px] w-full max-w-[680px] flex-1 md:min-h-[540px]"
+              className="min-h-[420px] w-full flex-1 md:min-h-[540px]"
             >
-              <StaticGarmentPlaceholder
-                angle={angle}
-                garmentLabel={t('shell.garmentLabel', { angle: t(`shell.${angle}`) })}
-                temporaryLabel={t('shell.temporary')}
-                replacementLabel={t('shell.replacement')}
+              <GarmentSceneFacade
+                garmentType="tshirt"
+                cameraState={cameraState}
+                onCameraCommand={handleCameraCommand}
+                lightingPreset={lightingPreset}
+                shadowsEnabled={shadowsEnabled}
+                onLightingPresetChange={setLightingPreset}
+                retryLabel={t('shell.retryViewport')}
+                checkWebGL={sceneOverrides?.checkWebGL}
+                loader={sceneOverrides?.loader}
+                assetUrlOverride={sceneOverrides?.assetUrlOverride}
+                onDiagnosticChange={sceneOverrides?.onDiagnosticChange}
+                onCaptureReady={sceneOverrides?.onCaptureReady}
               />
             </GarmentViewportFrame>
           </div>
@@ -448,6 +508,93 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
                   <div className="flex flex-col gap-3">
                     <MockAccountCard compact />
                     <PreferencesControls compact />
+                  </div>
+                ) : activePanel === 'lighting' ? (
+                  <div className="flex flex-col gap-3">
+                    <p className="text-xs text-foreground-muted">
+                      {t('shell.panels.lighting.summary')}
+                    </p>
+                    <div
+                      role="group"
+                      aria-label={t('shell.lightingPresets.label')}
+                      className="grid grid-cols-2 gap-2"
+                    >
+                      {LIGHTING_PRESET_IDS.map((presetId) => (
+                        <Button
+                          key={presetId}
+                          size="sm"
+                          variant={lightingPreset === presetId ? 'primary' : 'secondary'}
+                          aria-pressed={lightingPreset === presetId}
+                          onClick={() => setLightingPreset(presetId)}
+                        >
+                          {t(`shell.lightingPresets.${presetId}`)}
+                        </Button>
+                      ))}
+                    </div>
+                    <ToggleSwitch
+                      label={t('shell.lightingPresets.shadowsLabel')}
+                      checked={shadowsEnabled}
+                      onCheckedChange={setShadowsEnabled}
+                    />
+                  </div>
+                ) : activePanel === 'camera' ? (
+                  <div className="flex flex-col gap-3">
+                    <p className="text-xs text-foreground-muted">
+                      {t('shell.panels.camera.summary')}
+                    </p>
+                    <div className="flex flex-col gap-1 rounded-control border border-border bg-surface p-2.5 text-xs text-foreground">
+                      <span>
+                        {t('shell.cameraControls.currentView', {
+                          view: t(`shell.${cameraState.view}`),
+                        })}
+                      </span>
+                      <span className="text-foreground-muted">
+                        {t('shell.cameraControls.zoomDistance', {
+                          distance: cameraState.distance.toFixed(2),
+                        })}
+                      </span>
+                    </div>
+                    <div
+                      role="group"
+                      aria-label={t('shell.cameraControls.quickActions')}
+                      className="grid grid-cols-2 gap-2"
+                    >
+                      <Button
+                        size="sm"
+                        variant={cameraState.view === 'front' ? 'primary' : 'secondary'}
+                        onClick={() => handleCameraCommand({ type: 'set-view', view: 'front' })}
+                      >
+                        {t('shell.front')}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant={cameraState.view === 'back' ? 'primary' : 'secondary'}
+                        onClick={() => handleCameraCommand({ type: 'set-view', view: 'back' })}
+                      >
+                        {t('shell.back')}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => handleCameraCommand({ type: 'zoom', direction: 'in' })}
+                      >
+                        {t('shell.zoomIn')}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => handleCameraCommand({ type: 'zoom', direction: 'out' })}
+                      >
+                        {t('shell.zoomOut')}
+                      </Button>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => handleCameraCommand({ type: 'reset' })}
+                    >
+                      {t('shell.resetView')}
+                    </Button>
                   </div>
                 ) : (
                   <p className="text-sm text-foreground-muted">

@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type KeyboardEvent,
   type ReactNode,
@@ -30,15 +31,13 @@ import {
   type PreparedGarmentModel,
 } from '../models/index.ts';
 import { GarmentSceneContent, type GarmentLoaderFn } from './GarmentSceneContent.tsx';
-import { detectWebGLSupport, type WebGLCapabilityReport } from './rendererCapabilities.ts';
-
-export type SceneFacadeStatus = 'loading' | 'ready' | 'error' | 'unsupported-webgl';
-
-export interface SceneDiagnosticState {
-  readonly status: SceneFacadeStatus;
-  readonly message: string;
-  readonly code?: string;
-}
+import {
+  classifySceneError,
+  detectWebGLSupport,
+  type SceneDiagnosticState,
+  type WebGLCapabilityReport,
+} from './rendererCapabilities.ts';
+import { captureCanvasPngDataUrl } from './resourceDisposal.ts';
 
 export interface GarmentSceneFacadeProps {
   readonly garmentType?: GarmentType;
@@ -51,6 +50,8 @@ export interface GarmentSceneFacadeProps {
   readonly checkWebGL?: () => WebGLCapabilityReport;
   readonly loader?: GarmentLoaderFn;
   readonly onDiagnosticChange?: (diagnostic: SceneDiagnosticState) => void;
+  readonly onCaptureReady?: (capturePng: () => string | null) => void;
+  readonly retryLabel?: string;
   readonly className?: string;
 }
 
@@ -84,8 +85,9 @@ class CanvasErrorBoundary extends Component<CanvasErrorBoundaryProps, CanvasErro
 
 /**
  * Narrow rendering facade separating React UI from Three.js / R3F internals (ADR-007).
- * Accepts only serializable props and emits visible diagnostics for loading, missing asset,
- * unsupported WebGL, and runtime render failure states.
+ * Handles loading progress, distinguishable failure diagnostics (missing asset, load failure,
+ * unsupported WebGL, render/context-loss failure), retry recovery, visibility-aware frameloop,
+ * PNG capture, and clean GPU resource disposal.
  */
 export function GarmentSceneFacade({
   garmentType = 'tshirt',
@@ -98,18 +100,27 @@ export function GarmentSceneFacade({
   checkWebGL = detectWebGLSupport,
   loader,
   onDiagnosticChange,
+  onCaptureReady,
+  retryLabel = 'Try again',
   className,
 }: GarmentSceneFacadeProps) {
   const record = useMemo(() => getActiveGarmentRecord(garmentType), [garmentType]);
   const assetUrl = assetUrlOverride ?? resolveModelAssetUrl(record);
   const webglReport = useMemo(() => checkWebGL(), [checkWebGL]);
+  const canvasElementRef = useRef<HTMLCanvasElement | null>(null);
+  const contextLossCleanupRef = useRef<(() => void) | null>(null);
 
+  const [reloadNonce, setReloadNonce] = useState(0);
+  const [isDocumentVisible, setIsDocumentVisible] = useState(
+    () => typeof document === 'undefined' || document.visibilityState !== 'hidden',
+  );
   const [diagnostic, setDiagnostic] = useState<SceneDiagnosticState>(() =>
     webglReport.supported
-      ? { status: 'loading', message: `Loading ${record.modelAssetId}...` }
+      ? { status: 'loading', progress: 0, message: `Loading ${record.modelAssetId}...` }
       : {
           status: 'unsupported-webgl',
           code: 'WEBGL_UNSUPPORTED',
+          errorKind: 'unsupported-webgl',
           message: webglReport.reason ?? 'WebGL is not supported in this browser.',
         },
   );
@@ -118,9 +129,44 @@ export function GarmentSceneFacade({
     onDiagnosticChange?.(diagnostic);
   }, [diagnostic, onDiagnosticChange]);
 
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const handleVisibility = () => {
+      setIsDocumentVisible(document.visibilityState !== 'hidden');
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      contextLossCleanupRef.current?.();
+      contextLossCleanupRef.current = null;
+      canvasElementRef.current = null;
+    };
+  }, []);
+
+  const handleProgress = useCallback(
+    (progress01: number) => {
+      setDiagnostic((current) =>
+        current.status === 'loading'
+          ? {
+              status: 'loading',
+              progress: progress01,
+              message: `Loading ${record.modelAssetId}... (${Math.round(progress01 * 100)}%)`,
+            }
+          : current,
+      );
+    },
+    [record.modelAssetId],
+  );
+
   const handleLoaded = useCallback((model: PreparedGarmentModel) => {
     setDiagnostic({
       status: 'ready',
+      progress: 1,
       message: `Loaded ${model.record.modelAssetId} (${model.validation.supportedRegions.join(', ')}).`,
     });
   }, []);
@@ -129,6 +175,7 @@ export function GarmentSceneFacade({
     setDiagnostic({
       status: 'error',
       code: error.code,
+      errorKind: classifySceneError(error.code),
       message: error.message,
     });
   }, []);
@@ -137,9 +184,20 @@ export function GarmentSceneFacade({
     setDiagnostic({
       status: 'error',
       code: 'RENDER_FAILURE',
+      errorKind: 'render-failure',
       message: error.message || '3D viewport encountered a rendering error.',
     });
   }, []);
+
+  const handleRetry = useCallback(() => {
+    if (!webglReport.supported) return;
+    setDiagnostic({
+      status: 'loading',
+      progress: 0,
+      message: `Loading ${record.modelAssetId}...`,
+    });
+    setReloadNonce((n) => n + 1);
+  }, [record.modelAssetId, webglReport.supported]);
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
@@ -165,6 +223,7 @@ export function GarmentSceneFacade({
       tabIndex={onCameraCommand || onLightingPresetChange ? 0 : undefined}
       onKeyDown={handleKeyDown}
       data-scene-status={diagnostic.status}
+      data-scene-error-kind={diagnostic.errorKind}
       data-garment-id={record.id}
       data-camera-view={cameraState.view}
       data-lighting-preset={lightingPreset}
@@ -174,12 +233,33 @@ export function GarmentSceneFacade({
       }
     >
       {webglReport.supported && diagnostic.status !== 'error' ? (
-        <CanvasErrorBoundary onRenderError={handleRenderError}>
+        <CanvasErrorBoundary key={reloadNonce} onRenderError={handleRenderError}>
           <Canvas
+            frameloop={isDocumentVisible ? 'demand' : 'never'}
             shadows={shadowsEnabled}
             dpr={[1, 2]}
             camera={{ position: [0, 0, cameraState.distance], fov: 35, near: 0.1, far: 50 }}
             gl={{ antialias: true, preserveDrawingBuffer: true }}
+            onCreated={({ gl }) => {
+              const domElement = gl.domElement;
+              canvasElementRef.current = domElement;
+              onCaptureReady?.(() => captureCanvasPngDataUrl(canvasElementRef.current));
+
+              contextLossCleanupRef.current?.();
+              const onContextLost = (event: Event) => {
+                event.preventDefault();
+                setDiagnostic({
+                  status: 'error',
+                  code: 'WEBGL_CONTEXT_LOST',
+                  errorKind: 'render-failure',
+                  message: 'WebGL rendering context was lost. Try reloading the viewport.',
+                });
+              };
+              domElement.addEventListener('webglcontextlost', onContextLost);
+              contextLossCleanupRef.current = () => {
+                domElement.removeEventListener('webglcontextlost', onContextLost);
+              };
+            }}
           >
             <GarmentCameraRig cameraState={cameraState} />
             <StudioLightingRig presetId={lightingPreset} shadowsEnabled={shadowsEnabled} />
@@ -187,6 +267,7 @@ export function GarmentSceneFacade({
               record={record}
               assetUrl={assetUrl}
               loader={loader}
+              onProgress={handleProgress}
               onLoaded={handleLoaded}
               onError={handleLoadError}
             />
@@ -197,12 +278,21 @@ export function GarmentSceneFacade({
       {diagnostic.status !== 'ready' ? (
         <div
           role={diagnostic.status === 'loading' ? 'status' : 'alert'}
-          className="pointer-events-none absolute inset-0 flex items-center justify-center p-4 text-center"
+          className="absolute inset-0 flex items-center justify-center p-4 text-center"
         >
-          <div className="rounded-card border border-border bg-surface-elevated px-4 py-3 text-xs text-foreground shadow-sm">
+          <div className="flex flex-col items-center gap-2 rounded-card border border-border bg-surface-elevated px-4 py-3 text-xs text-foreground shadow-sm">
             <p className="font-display font-bold">{diagnostic.message}</p>
             {diagnostic.code ? (
-              <p className="mt-1 font-mono text-[11px] text-foreground-muted">{diagnostic.code}</p>
+              <p className="font-mono text-[11px] text-foreground-muted">{diagnostic.code}</p>
+            ) : null}
+            {diagnostic.status === 'error' ? (
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="inline-flex min-h-control items-center rounded-control border border-border bg-surface px-3 font-display text-xs font-bold text-foreground hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {retryLabel}
+              </button>
             ) : null}
           </div>
         </div>

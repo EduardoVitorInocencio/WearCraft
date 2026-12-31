@@ -1,12 +1,12 @@
 # Non-Functional Requirements
 
-ID: WC-NFR-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-NFR-001 | Version: 0.1.1 | Status: IN_REVIEW | Updated: 2026-12-29
 Related requirements: all MVP FRs | ADRs: ADR-008, ADR-017 | Tasks: P02–P18
-Change: initial measurable quality gates. Numeric performance budgets are proposed only after baseline measurements.
+Change: initial measurable quality gates; rendering-phase reference aligned to P06. Numeric performance budgets are proposed only after baseline measurements.
 
 | ID | Requirement and verification | Gate |
 | --- | --- | --- |
-| NFR-PERF-001 | Record editor load, first usable render, interaction frame times, and memory on agreed desktop and mobile devices; set budgets from baseline before P09. | P04/P09 |
+| NFR-PERF-001 | Record editor load, first usable render, interaction frame times, and memory on agreed desktop and mobile devices; set budgets from baseline before P09. | P06/P09 |
 | NFR-PERF-002 | Record API latency percentiles for catalog, design CRUD, and asset upload using local seeded data; agree thresholds before P18. | P13/P18 |
 | NFR-RELIABILITY-001 | A failed load, upload, AI call, or export must show a recoverable state and preserve last committed design; exercise each failure. | P09/P18 |
 | NFR-MAINT-001 | Domain code imports no FastAPI, SQLAlchemy, or AI SDK; dependency check and architecture review. | P10–P18 |

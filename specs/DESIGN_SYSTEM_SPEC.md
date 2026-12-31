@@ -1,7 +1,7 @@
 # Design System
 
 ID: WC-DS-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
-Related requirements: FR-PREF-001, FR-UX-001 | ADRs: ADR-017 | Tasks: P02/P09
+Related requirements: FR-PREF-001, FR-UX-001 | ADRs: ADR-017 | Tasks: P03/P04/P09
 Change: Figma variables inspected; component dimensions remain subject to frame audit.
 
 Figma collections inspected: `WearCraft Primitives` (30 variables, Base), `WearCraft Semantic` (18 variables, Light/Dark), and `WearCraft Tailwind` (22 variables). Additional prototype state/session/gallery collections are interaction state, not production design tokens. Primitive colors confirm forest `#153D32`, dark forest `#0B3028`, terracotta `#B96C52`, deep terracotta `#904B34`, ivory `#F7F3EF`, sand `#E5DED5`, charcoal `#1C1C19`. Semantic names include background, surface, elevated surface, foreground, muted foreground, primary, secondary, border, ring, destructive, success, warning, and AI accent. Light/Dark modes alias primitives; app theme must never alter garment color values.

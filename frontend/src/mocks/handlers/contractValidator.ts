@@ -8,7 +8,6 @@ import {
   PRINT_POSITIONS,
   PROPOSAL_STATUSES,
   RESETTABLE_PROPERTIES,
-  RESETTABLE_REGIONS,
   TEXTURE_TYPES,
   UI_ONLY_ACTION_TYPES,
 } from '../../types/api.ts';
@@ -166,7 +165,7 @@ function hasId(
   id: string,
 ): boolean {
   if (!collection) return true;
-  return collection instanceof Set ? collection.has(id) : collection.includes(id);
+  return 'has' in collection ? collection.has(id) : collection.includes(id);
 }
 
 function validateRegionField(

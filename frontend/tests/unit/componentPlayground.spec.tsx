@@ -40,6 +40,7 @@ describe('Temporary Component Playground (/dev/components)', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'WearCraft Component Playground' }),
     ).toBeInTheDocument();
+
     expect(screen.getAllByRole('status')[0]).toHaveTextContent('Development Only');
     expect(
       document.querySelector(`[data-playground-marker="${DEV_PLAYGROUND_BUILD_MARKER}"]`),
@@ -64,6 +65,7 @@ describe('Temporary Component Playground (/dev/components)', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'WearCraft Component Playground' }),
     ).toBeInTheDocument();
+
     expect(window.location.pathname).toBe('/dev/components');
 
     await user.click(screen.getByRole('button', { name: 'Back to App' }));
@@ -125,6 +127,7 @@ describe('Temporary Component Playground (/dev/components)', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Component Playground do WearCraft' }),
     ).toBeInTheDocument();
+
     expect(screen.getAllByRole('status')[0]).toHaveTextContent('Somente Desenvolvimento');
 
     const enButton = within(screen.getByRole('group', { name: 'Idioma da interface' })).getByRole(
@@ -149,19 +152,20 @@ describe('Temporary Component Playground (/dev/components)', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'QuickColorPalette & ColorPicker' }),
     ).toBeInTheDocument();
+
     expect(screen.getByRole('heading', { level: 2, name: 'PanelContainer' })).toBeInTheDocument();
     expect(screen.getByText('frontend/src/components/ui/PanelContainer.tsx')).toBeInTheDocument();
 
-    // Planned empty category shows helpful guidance
-    await user.click(screen.getByRole('button', { name: /WearCraft Components \(0\)/i }));
+    // Registered WearCraft domain components (P04-T002) render with source paths
+    await user.click(screen.getByRole('button', { name: /WearCraft Components \(4\)/i }));
     expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'No components registered in this category yet',
-      }),
+      screen.getByRole('heading', { level: 2, name: 'ExportConfiguration' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('frontend/src/components/shared/ExportConfiguration.tsx'),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+    await user.click(screen.getByRole('button', { name: /^All \(/ }));
     expect(
       screen.getByRole('heading', { level: 2, name: 'Semantic Color Tokens' }),
     ).toBeInTheDocument();
@@ -171,6 +175,7 @@ describe('Temporary Component Playground (/dev/components)', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'Typography & Editorial Scale' }),
     ).toBeInTheDocument();
+
     expect(
       screen.queryByRole('heading', { level: 2, name: 'Semantic Color Tokens' }),
     ).not.toBeInTheDocument();
@@ -179,6 +184,18 @@ describe('Temporary Component Playground (/dev/components)', () => {
     await user.type(searchInput, 'non-existent-component-xyz');
     expect(
       screen.getByRole('heading', { level: 2, name: 'No matching entries' }),
+    ).toBeInTheDocument();
+  });
+
+  it('shows empty category guidance when no entries are registered', () => {
+    renderWithI18n(
+      <ComponentPlaygroundPage entries={[]} initialPreviewMode="light" initialLocale="en" />,
+    );
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'No components registered in this category yet',
+      }),
     ).toBeInTheDocument();
   });
 

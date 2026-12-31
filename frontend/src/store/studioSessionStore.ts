@@ -26,6 +26,16 @@ import {
   type PbrActionExecutionResult,
 } from '../features/customization/pbrCustomization.ts';
 import {
+  CATALOG_PATTERN_ASSETS,
+  executePatternAction,
+  findOrphanUploadedPatternAssets,
+  INITIAL_GARMENT_PATTERN,
+  type GarmentPatternState,
+  type PatternAction,
+  type PatternActionExecutionResult,
+  type PatternAssetRecord,
+} from '../features/customization/patternCustomization.ts';
+import {
   executePrintAction,
   findOrphanUploadedPrintAssets,
   INITIAL_GARMENT_PRINTS,
@@ -56,6 +66,7 @@ export interface DesignHistorySnapshot {
   readonly pbrOverrides: GarmentPbrOverridesState;
   readonly textures: GarmentTexturesState;
   readonly prints: readonly GarmentPrintLayer[];
+  readonly pattern: GarmentPatternState | null;
 }
 
 export interface StudioSessionState {
@@ -73,6 +84,8 @@ export interface StudioSessionState {
   readonly textures: GarmentTexturesState;
   readonly prints: readonly GarmentPrintLayer[];
   readonly uploadedPrintAssets: readonly PrintAssetRecord[];
+  readonly pattern: GarmentPatternState | null;
+  readonly uploadedPatternAssets: readonly PatternAssetRecord[];
   readonly historyPast: readonly DesignHistorySnapshot[];
   readonly historyFuture: readonly DesignHistorySnapshot[];
 }
@@ -111,6 +124,12 @@ export interface StudioSessionActions {
   readonly applyPrintAction: (action: PrintAction) => PrintActionExecutionResult;
   /** Removes uploaded print assets no longer referenced by any active print layer. */
   readonly cleanupOrphanPrintAssets: () => readonly string[];
+  /** Registers a validated user-uploaded seamless pattern image asset. */
+  readonly registerUploadedPatternAsset: (asset: PatternAssetRecord) => void;
+  /** Applies validated full-surface pattern actions (`set_pattern`..`remove_pattern`) with undo tracking. */
+  readonly applyPatternAction: (action: PatternAction) => PatternActionExecutionResult;
+  /** Removes uploaded pattern assets no longer referenced by the active pattern. */
+  readonly cleanupOrphanPatternAssets: () => readonly string[];
   readonly undo: () => void;
   readonly redo: () => void;
   /** Stub save transition until P08-T006 connects IndexedDB persistence. */
@@ -129,6 +148,7 @@ function captureSnapshot(state: StudioSessionState): DesignHistorySnapshot {
     pbrOverrides: state.pbrOverrides,
     textures: state.textures,
     prints: state.prints,
+    pattern: state.pattern,
   };
 }
 
@@ -149,6 +169,8 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
   textures: INITIAL_GARMENT_TEXTURES_STATE,
   prints: INITIAL_GARMENT_PRINTS,
   uploadedPrintAssets: [],
+  pattern: INITIAL_GARMENT_PATTERN,
+  uploadedPatternAssets: [],
   historyPast: [],
   historyFuture: [],
 
@@ -350,6 +372,57 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     return orphanIds;
   },
 
+  registerUploadedPatternAsset: (asset) =>
+    set((state) => ({
+      uploadedPatternAssets: [
+        ...state.uploadedPatternAssets.filter((existing) => existing.id !== asset.id),
+        asset,
+      ],
+    })),
+
+  applyPatternAction: (action) => {
+    const current = get();
+    const availableAssetIds = [
+      ...CATALOG_PATTERN_ASSETS.map((a) => a.id),
+      ...current.uploadedPatternAssets.map((a) => a.id),
+    ];
+    const result = executePatternAction(current.pattern, action, availableAssetIds);
+    if (!result.ok) {
+      return result;
+    }
+    const nextRevision = current.revision + 1;
+    const isDirty = nextRevision !== current.savedRevision;
+    set({
+      pattern: result.pattern,
+      historyPast: [...current.historyPast, captureSnapshot(current)],
+      historyFuture: [],
+      revision: nextRevision,
+      undoCount: current.undoCount + 1,
+      redoCount: 0,
+      isDirty,
+      saveStatus: isDirty ? 'unsaved' : 'saved',
+    });
+    return result;
+  },
+
+  cleanupOrphanPatternAssets: () => {
+    const current = get();
+    const orphanIds = findOrphanUploadedPatternAssets(
+      current.uploadedPatternAssets,
+      current.pattern,
+    );
+    if (orphanIds.length === 0) {
+      return [];
+    }
+    const orphanSet = new Set(orphanIds);
+    set({
+      uploadedPatternAssets: current.uploadedPatternAssets.filter(
+        (asset) => !orphanSet.has(asset.id),
+      ),
+    });
+    return orphanIds;
+  },
+
   undo: () =>
     set((state) => {
       if (state.undoCount <= 0) {
@@ -365,6 +438,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
           pbrOverrides: previous.pbrOverrides,
           textures: previous.textures,
           prints: previous.prints,
+          pattern: previous.pattern,
           historyPast: state.historyPast.slice(0, -1),
           historyFuture: [captureSnapshot(state), ...state.historyFuture],
           revision: nextRevision,
@@ -398,6 +472,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
           pbrOverrides: next.pbrOverrides,
           textures: next.textures,
           prints: next.prints,
+          pattern: next.pattern,
           historyPast: [...state.historyPast, captureSnapshot(state)],
           historyFuture: state.historyFuture.slice(1),
           revision: nextRevision,
@@ -441,6 +516,8 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       textures: INITIAL_GARMENT_TEXTURES_STATE,
       prints: INITIAL_GARMENT_PRINTS,
       uploadedPrintAssets: [],
+      pattern: INITIAL_GARMENT_PATTERN,
+      uploadedPatternAssets: [],
       isDirty: false,
       saveStatus: 'saved',
     })),

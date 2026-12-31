@@ -61,6 +61,29 @@ export {
   type RegionPbrOverride,
 } from './pbrCustomization.ts';
 export {
+  CATALOG_PATTERN_ASSETS,
+  DEFAULT_PATTERN_REPEAT,
+  DEFAULT_PATTERN_ROTATION,
+  DEFAULT_PATTERN_SCALE,
+  executePatternAction,
+  findOrphanUploadedPatternAssets,
+  INITIAL_GARMENT_PATTERN,
+  MAX_PATTERN_FILE_BYTES,
+  PATTERN_REPEAT_BOUNDS,
+  PATTERN_ROTATION_BOUNDS,
+  PATTERN_SCALE_BOUNDS,
+  readUploadedPatternFile,
+  type GarmentPatternState,
+  type PatternAction,
+  type PatternActionErrorCode,
+  type PatternActionExecutionResult,
+  type PatternAssetRecord,
+} from './patternCustomization.ts';
+export {
+  PatternsCustomizationPanel,
+  type PatternsCustomizationPanelProps,
+} from './PatternsCustomizationPanel.tsx';
+export {
   executePrintAction,
   findOrphanUploadedPrintAssets,
   INITIAL_GARMENT_PRINTS,

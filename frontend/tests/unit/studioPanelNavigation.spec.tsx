@@ -104,7 +104,7 @@ describe('P05-T002 contextual panel navigation', () => {
     expect(screen.getByRole('region', { name: 'Estampas' })).toHaveTextContent('Ícones prontos');
     await user.click(screen.getByRole('button', { name: 'Padrões' }));
     expect(screen.getByRole('region', { name: 'Padrões' })).toHaveTextContent(
-      'Os ajustes de padrões chegam na P07.',
+      'Catálogo de padrões',
     );
   });
 

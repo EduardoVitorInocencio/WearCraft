@@ -1,4 +1,13 @@
 export {
+  applyRegionSelectionHighlight,
+  buildGarmentRegionCatalog,
+  MVP_TSHIRT_REGION_IDS,
+  resolveRegionForMeshName,
+  selectGarmentRegion,
+  type GarmentRegionDescriptor,
+  type RegionSelectionResult,
+} from './garmentRegionSystem.ts';
+export {
   GarmentLoadError,
   loadGarmentGlb,
   prepareGarmentScene,

@@ -9,22 +9,37 @@ import {
   type ColorActionExecutionResult,
   type GarmentColorState,
 } from '../features/customization/colorCustomization.ts';
+import {
+  applyBaseGarmentMaterial,
+  executeMaterialAction,
+  INITIAL_GARMENT_MATERIAL_STATE,
+  MATERIAL_CUSTOMIZATION_REGIONS,
+  type GarmentMaterialState,
+  type MaterialAction,
+  type MaterialActionExecutionResult,
+} from '../features/customization/materialCatalog.ts';
 import type { GarmentRegionId as ApiGarmentRegionId } from '../types/api.ts';
 
 export type StudioSaveStatus = 'saved' | 'unsaved' | 'saving' | 'error';
+
+export interface DesignHistorySnapshot {
+  readonly colors: GarmentColorState;
+  readonly materials: GarmentMaterialState;
+}
 
 export interface StudioSessionState {
   /** Monotonic revision counter incremented by validated design actions. */
   readonly revision: number;
   readonly savedRevision: number;
-  /** Undo/redo history depth and serializable garment color snapshots (P07-T002). */
+  /** Undo/redo history depth and serializable design snapshots (P07-T002/P07-T003). */
   readonly undoCount: number;
   readonly redoCount: number;
   readonly isDirty: boolean;
   readonly saveStatus: StudioSaveStatus;
   readonly colors: GarmentColorState;
-  readonly colorPast: readonly GarmentColorState[];
-  readonly colorFuture: readonly GarmentColorState[];
+  readonly materials: GarmentMaterialState;
+  readonly historyPast: readonly DesignHistorySnapshot[];
+  readonly historyFuture: readonly DesignHistorySnapshot[];
 }
 
 export interface StudioSessionActions {
@@ -37,6 +52,13 @@ export interface StudioSessionActions {
   ) => ColorActionExecutionResult;
   /** Updates base garment color with strict HEX validation and undo snapshot tracking. */
   readonly applyBaseColor: (color: string) => ColorActionExecutionResult;
+  /** Applies validated `set_material` / `reset_material` action preserving unrelated layers. */
+  readonly applyMaterialAction: (
+    action: MaterialAction,
+    supportedRegions?: readonly ApiGarmentRegionId[],
+  ) => MaterialActionExecutionResult;
+  /** Updates base garment fabric material from the catalog with undo snapshot tracking. */
+  readonly applyBaseMaterial: (materialId: string) => MaterialActionExecutionResult;
   readonly undo: () => void;
   readonly redo: () => void;
   /** Stub save transition until P08-T006 connects IndexedDB persistence. */
@@ -47,6 +69,13 @@ export interface StudioSessionActions {
 }
 
 export type StudioSessionStore = StudioSessionState & StudioSessionActions;
+
+function captureSnapshot(state: StudioSessionState): DesignHistorySnapshot {
+  return {
+    colors: state.colors,
+    materials: state.materials,
+  };
+}
 
 /**
  * Zustand store for editor history, save shell controls, and serializable design customization
@@ -60,8 +89,9 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
   isDirty: false,
   saveStatus: 'saved',
   colors: INITIAL_GARMENT_COLOR_STATE,
-  colorPast: [],
-  colorFuture: [],
+  materials: INITIAL_GARMENT_MATERIAL_STATE,
+  historyPast: [],
+  historyFuture: [],
 
   recordStubEdit: () =>
     set((state) => {
@@ -82,13 +112,12 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     if (!result.ok) {
       return result;
     }
-    const nextPast = [...current.colorPast, current.colors];
     const nextRevision = current.revision + 1;
     const isDirty = nextRevision !== current.savedRevision;
     set({
       colors: result.state,
-      colorPast: nextPast,
-      colorFuture: [],
+      historyPast: [...current.historyPast, captureSnapshot(current)],
+      historyFuture: [],
       revision: nextRevision,
       undoCount: current.undoCount + 1,
       redoCount: 0,
@@ -104,13 +133,54 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     if (!result.ok) {
       return result;
     }
-    const nextPast = [...current.colorPast, current.colors];
     const nextRevision = current.revision + 1;
     const isDirty = nextRevision !== current.savedRevision;
     set({
       colors: result.state,
-      colorPast: nextPast,
-      colorFuture: [],
+      historyPast: [...current.historyPast, captureSnapshot(current)],
+      historyFuture: [],
+      revision: nextRevision,
+      undoCount: current.undoCount + 1,
+      redoCount: 0,
+      isDirty,
+      saveStatus: isDirty ? 'unsaved' : 'saved',
+    });
+    return result;
+  },
+
+  applyMaterialAction: (action, supportedRegions = MATERIAL_CUSTOMIZATION_REGIONS) => {
+    const current = get();
+    const result = executeMaterialAction(current.materials, action, supportedRegions);
+    if (!result.ok) {
+      return result;
+    }
+    const nextRevision = current.revision + 1;
+    const isDirty = nextRevision !== current.savedRevision;
+    set({
+      materials: result.state,
+      historyPast: [...current.historyPast, captureSnapshot(current)],
+      historyFuture: [],
+      revision: nextRevision,
+      undoCount: current.undoCount + 1,
+      redoCount: 0,
+      isDirty,
+      saveStatus: isDirty ? 'unsaved' : 'saved',
+    });
+    return result;
+  },
+
+  applyBaseMaterial: (materialId) => {
+    const current = get();
+    const result = applyBaseGarmentMaterial(current.materials, materialId);
+    if (!result.ok) {
+      return result;
+    }
+    const nextRevision = current.revision + 1;
+    const isDirty = nextRevision !== current.savedRevision;
+    set({
+      materials: result.state,
+      historyPast: [...current.historyPast, captureSnapshot(current)],
+      historyFuture: [],
       revision: nextRevision,
       undoCount: current.undoCount + 1,
       redoCount: 0,
@@ -127,12 +197,13 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       }
       const nextRevision = state.revision - 1;
       const isDirty = nextRevision !== state.savedRevision;
-      if (state.colorPast.length > 0) {
-        const previousColors = state.colorPast[state.colorPast.length - 1];
+      if (state.historyPast.length > 0) {
+        const previous = state.historyPast[state.historyPast.length - 1];
         return {
-          colors: previousColors,
-          colorPast: state.colorPast.slice(0, -1),
-          colorFuture: [state.colors, ...state.colorFuture],
+          colors: previous.colors,
+          materials: previous.materials,
+          historyPast: state.historyPast.slice(0, -1),
+          historyFuture: [captureSnapshot(state), ...state.historyFuture],
           revision: nextRevision,
           undoCount: state.undoCount - 1,
           redoCount: state.redoCount + 1,
@@ -156,12 +227,13 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       }
       const nextRevision = state.revision + 1;
       const isDirty = nextRevision !== state.savedRevision;
-      if (state.colorFuture.length > 0) {
-        const nextColors = state.colorFuture[0];
+      if (state.historyFuture.length > 0) {
+        const next = state.historyFuture[0];
         return {
-          colors: nextColors,
-          colorPast: [...state.colorPast, state.colors],
-          colorFuture: state.colorFuture.slice(1),
+          colors: next.colors,
+          materials: next.materials,
+          historyPast: [...state.historyPast, captureSnapshot(state)],
+          historyFuture: state.historyFuture.slice(1),
           revision: nextRevision,
           undoCount: state.undoCount + 1,
           redoCount: state.redoCount - 1,
@@ -195,9 +267,10 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       revision: state.savedRevision,
       undoCount: 0,
       redoCount: 0,
-      colorPast: [],
-      colorFuture: [],
+      historyPast: [],
+      historyFuture: [],
       colors: INITIAL_GARMENT_COLOR_STATE,
+      materials: INITIAL_GARMENT_MATERIAL_STATE,
       isDirty: false,
       saveStatus: 'saved',
     })),

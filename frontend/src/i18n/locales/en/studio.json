@@ -62,8 +62,30 @@
       "modeAriaLabel": "Material detail level",
       "basicTab": "Basic",
       "advancedTab": "Advanced",
+      "texturesTab": "Textures",
       "targets": {
         "base": "Base (All)"
+      },
+      "textures": {
+        "channelGroupLabel": "Texture map channel",
+        "assetGroupLabel": "Physical texture maps",
+        "channels": {
+          "baseColor": "Base map",
+          "normal": "Normal",
+          "roughness": "Roughness"
+        },
+        "assets": {
+          "linen": "Linen weave",
+          "twill": "Heavy twill",
+          "slub": "Brushed slub",
+          "fleece": "Fine fleece"
+        },
+        "scale": "Texture scale",
+        "repeatU": "Repeat U",
+        "repeatV": "Repeat V",
+        "normalIntensity": "Texture relief intensity",
+        "remove": "Remove texture",
+        "emptyHint": "Choose a physical fabric map above to customize scale and repetition."
       },
       "pbr": {
         "roughness": "Roughness",

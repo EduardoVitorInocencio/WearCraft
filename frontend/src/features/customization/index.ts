@@ -61,3 +61,22 @@ export {
   type RegionPbrOverride,
 } from './pbrCustomization.ts';
 export { RegionSelectorPanel, type RegionSelectorPanelProps } from './RegionSelectorPanel.tsx';
+export {
+  DEFAULT_PHYSICAL_TEXTURE_ASSET_IDS,
+  executeTextureAction,
+  getPhysicalTextureAsset,
+  INITIAL_GARMENT_TEXTURES_STATE,
+  PHYSICAL_TEXTURE_ASSETS,
+  PHYSICAL_TEXTURE_KINDS,
+  TEXTURE_NORMAL_SCALE_BOUNDS,
+  TEXTURE_REPEAT_BOUNDS,
+  TEXTURE_SCALE_BOUNDS,
+  type GarmentTexturesState,
+  type PhysicalTextureAsset,
+  type PhysicalTextureKind,
+  type RegionTexturesConfig,
+  type RegionTextureSlot,
+  type TextureAction,
+  type TextureActionErrorCode,
+  type TextureActionExecutionResult,
+} from './textureCustomization.ts';

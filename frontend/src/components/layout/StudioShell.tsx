@@ -196,6 +196,7 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
   const colors = useStudioSessionStore((state) => state.colors);
   const materials = useStudioSessionStore((state) => state.materials);
   const pbrOverrides = useStudioSessionStore((state) => state.pbrOverrides);
+  const textures = useStudioSessionStore((state) => state.textures);
   const effectiveRegionColors = useMemo(() => resolveEffectiveRegionColors(colors), [colors]);
   const effectiveRegionMaterials = useMemo(
     () => resolveEffectiveRegionMaterials(materials),
@@ -487,6 +488,7 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
                 regionColors={effectiveRegionColors}
                 regionMaterials={effectiveRegionMaterials}
                 regionPbr={effectiveRegionPbr}
+                regionTextures={textures}
                 onSelectRegion={handleSelectRegion}
                 cameraState={cameraState}
                 onCameraCommand={handleCameraCommand}

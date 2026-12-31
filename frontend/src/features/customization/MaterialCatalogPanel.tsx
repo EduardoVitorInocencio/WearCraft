@@ -11,9 +11,11 @@ import {
 } from '../../components/ui/index.ts';
 import type { GarmentRegionDescriptor } from '../../rendering/index.ts';
 import { useStudioSessionStore } from '../../store/index.ts';
-import type {
-  GarmentRegionId as ApiGarmentRegionId,
-  MaterialPropertiesInput,
+import {
+  TEXTURE_TYPES,
+  type GarmentRegionId as ApiGarmentRegionId,
+  type MaterialPropertiesInput,
+  type TextureType,
 } from '../../types/api.ts';
 import {
   getAvailableMaterials,
@@ -22,6 +24,12 @@ import {
   type FabricWeaveKind,
 } from './materialCatalog.ts';
 import { PBR_PROPERTY_SPECS, resolveEffectiveRegionPbr } from './pbrCustomization.ts';
+import {
+  PHYSICAL_TEXTURE_ASSETS,
+  TEXTURE_NORMAL_SCALE_BOUNDS,
+  TEXTURE_REPEAT_BOUNDS,
+  TEXTURE_SCALE_BOUNDS,
+} from './textureCustomization.ts';
 
 export type MaterialEditTarget = 'base' | ApiGarmentRegionId;
 
@@ -54,14 +62,17 @@ export function MaterialCatalogPanel({
   const { t } = useTranslation('studio');
   const materials = useStudioSessionStore((state) => state.materials);
   const pbrOverrides = useStudioSessionStore((state) => state.pbrOverrides);
+  const textures = useStudioSessionStore((state) => state.textures);
   const applyMaterialAction = useStudioSessionStore((state) => state.applyMaterialAction);
   const applyBaseMaterial = useStudioSessionStore((state) => state.applyBaseMaterial);
   const applyMaterialPropertiesAction = useStudioSessionStore(
     (state) => state.applyMaterialPropertiesAction,
   );
+  const applyTextureAction = useStudioSessionStore((state) => state.applyTextureAction);
 
   const [explicitTarget, setExplicitTarget] = useState<MaterialEditTarget>('base');
-  const [detailTab, setDetailTab] = useState<'basic' | 'advanced'>('basic');
+  const [detailTab, setDetailTab] = useState<'basic' | 'advanced' | 'textures'>('basic');
+  const [textureChannel, setTextureChannel] = useState<TextureType>('normal');
   const activeTarget: MaterialEditTarget = selectedRegion ?? explicitTarget;
 
   const supportedApiRegions = regions
@@ -77,6 +88,10 @@ export function MaterialCatalogPanel({
   const activeMaterialId: CatalogMaterialId =
     activeTarget === 'base' ? materials.baseMaterialId : effectiveMaterials[activeTarget];
   const activePbr = activeTarget === 'base' ? effectivePbr.body : effectivePbr[activeTarget];
+  const activeTextureRegion: ApiGarmentRegionId = activeTarget === 'base' ? 'body' : activeTarget;
+  const activeRegionTextures = textures[activeTextureRegion];
+  const activeTextureSlot = activeRegionTextures?.[textureChannel];
+  const activeNormalScale = activeRegionTextures?.normalScale ?? activePbr.normalScale;
 
   const catalog = getAvailableMaterials();
 
@@ -106,6 +121,55 @@ export function MaterialCatalogPanel({
     for (const region of targetRegions) {
       applyMaterialPropertiesAction(
         { type: 'set_material_properties', region, properties: patch },
+        supportedApiRegions,
+      );
+    }
+  }
+
+  function resolveTargetRegions(): readonly ApiGarmentRegionId[] {
+    return activeTarget === 'base' ? supportedApiRegions : [activeTarget];
+  }
+
+  function handleSelectPhysicalTexture(assetId: string): void {
+    for (const region of resolveTargetRegions()) {
+      applyTextureAction(
+        { type: 'set_texture', region, textureType: textureChannel, assetId },
+        supportedApiRegions,
+      );
+    }
+  }
+
+  function handleTextureScaleChange(scale: number): void {
+    for (const region of resolveTargetRegions()) {
+      applyTextureAction(
+        { type: 'set_texture_scale', region, textureType: textureChannel, scale },
+        supportedApiRegions,
+      );
+    }
+  }
+
+  function handleTextureRepeatChange(axis: 'u' | 'v', value: number): void {
+    const currentRepeat = activeTextureSlot?.repeat ?? { u: 1, v: 1 };
+    const nextRepeat =
+      axis === 'u' ? { u: value, v: currentRepeat.v } : { u: currentRepeat.u, v: value };
+    for (const region of resolveTargetRegions()) {
+      applyTextureAction(
+        { type: 'set_texture_repeat', region, textureType: textureChannel, repeat: nextRepeat },
+        supportedApiRegions,
+      );
+    }
+  }
+
+  function handleTextureNormalScaleChange(scale: number): void {
+    for (const region of resolveTargetRegions()) {
+      applyTextureAction({ type: 'set_normal_scale', region, scale }, supportedApiRegions);
+    }
+  }
+
+  function handleRemoveTexture(): void {
+    for (const region of resolveTargetRegions()) {
+      applyTextureAction(
+        { type: 'remove_texture', region, textureType: textureChannel },
         supportedApiRegions,
       );
     }
@@ -164,7 +228,11 @@ export function MaterialCatalogPanel({
       <SegmentedTabs
         ariaLabel={t('shell.materialPanel.modeAriaLabel')}
         value={detailTab}
-        onValueChange={(next) => setDetailTab(next === 'advanced' ? 'advanced' : 'basic')}
+        onValueChange={(next) =>
+          setDetailTab(
+            next === 'advanced' ? 'advanced' : next === 'textures' ? 'textures' : 'basic',
+          )
+        }
         items={[
           {
             id: 'basic',
@@ -274,6 +342,101 @@ export function MaterialCatalogPanel({
                     {t('shell.materialPanel.pbr.transmissionUnsupported')}
                   </p>
                 </div>
+              </SurfaceCard>
+            ),
+          },
+          {
+            id: 'textures',
+            label: t('shell.materialPanel.texturesTab'),
+            content: (
+              <SurfaceCard tone="inset" padding="sm" className="flex flex-col gap-3">
+                <div
+                  role="group"
+                  aria-label={t('shell.materialPanel.textures.channelGroupLabel')}
+                  className="grid grid-cols-3 gap-1"
+                >
+                  {TEXTURE_TYPES.map((channel) => (
+                    <Button
+                      key={channel}
+                      size="sm"
+                      variant={textureChannel === channel ? 'primary' : 'secondary'}
+                      aria-pressed={textureChannel === channel}
+                      onClick={() => setTextureChannel(channel)}
+                    >
+                      {t(`shell.materialPanel.textures.channels.${channel}`)}
+                    </Button>
+                  ))}
+                </div>
+
+                <div
+                  role="group"
+                  aria-label={t('shell.materialPanel.textures.assetGroupLabel')}
+                  className="grid grid-cols-2 gap-1.5"
+                >
+                  {PHYSICAL_TEXTURE_ASSETS.map((asset) => {
+                    const isSelected = activeTextureSlot?.assetId === asset.id;
+                    return (
+                      <Button
+                        key={asset.id}
+                        size="sm"
+                        variant={isSelected ? 'primary' : 'secondary'}
+                        aria-pressed={isSelected}
+                        onClick={() => handleSelectPhysicalTexture(asset.id)}
+                      >
+                        {t(`shell.materialPanel.textures.assets.${asset.kind}`)}
+                      </Button>
+                    );
+                  })}
+                </div>
+
+                {activeTextureSlot ? (
+                  <>
+                    <RangeSlider
+                      label={t('shell.materialPanel.textures.scale')}
+                      value={activeTextureSlot.scale}
+                      min={TEXTURE_SCALE_BOUNDS.min}
+                      max={TEXTURE_SCALE_BOUNDS.max}
+                      step={TEXTURE_SCALE_BOUNDS.step}
+                      formatValue={(v) => `${v.toFixed(2)}×`}
+                      onValueChange={handleTextureScaleChange}
+                    />
+                    <RangeSlider
+                      label={t('shell.materialPanel.textures.repeatU')}
+                      value={activeTextureSlot.repeat.u}
+                      min={TEXTURE_REPEAT_BOUNDS.min}
+                      max={TEXTURE_REPEAT_BOUNDS.max}
+                      step={TEXTURE_REPEAT_BOUNDS.step}
+                      formatValue={(v) => v.toFixed(2)}
+                      onValueChange={(val) => handleTextureRepeatChange('u', val)}
+                    />
+                    <RangeSlider
+                      label={t('shell.materialPanel.textures.repeatV')}
+                      value={activeTextureSlot.repeat.v}
+                      min={TEXTURE_REPEAT_BOUNDS.min}
+                      max={TEXTURE_REPEAT_BOUNDS.max}
+                      step={TEXTURE_REPEAT_BOUNDS.step}
+                      formatValue={(v) => v.toFixed(2)}
+                      onValueChange={(val) => handleTextureRepeatChange('v', val)}
+                    />
+                    <Button size="sm" variant="ghost" onClick={handleRemoveTexture}>
+                      {t('shell.materialPanel.textures.remove')}
+                    </Button>
+                  </>
+                ) : (
+                  <p className="text-[11px] text-foreground-muted">
+                    {t('shell.materialPanel.textures.emptyHint')}
+                  </p>
+                )}
+
+                <RangeSlider
+                  label={t('shell.materialPanel.textures.normalIntensity')}
+                  value={activeNormalScale}
+                  min={TEXTURE_NORMAL_SCALE_BOUNDS.min}
+                  max={TEXTURE_NORMAL_SCALE_BOUNDS.max}
+                  step={TEXTURE_NORMAL_SCALE_BOUNDS.step}
+                  formatValue={(v) => v.toFixed(1)}
+                  onValueChange={handleTextureNormalScaleChange}
+                />
               </SurfaceCard>
             ),
           },

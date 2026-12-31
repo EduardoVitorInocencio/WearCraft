@@ -62,8 +62,30 @@
       "modeAriaLabel": "Nível de detalhe do material",
       "basicTab": "Básico",
       "advancedTab": "Avançado",
+      "texturesTab": "Texturas",
       "targets": {
         "base": "Base (Tudo)"
+      },
+      "textures": {
+        "channelGroupLabel": "Canal de textura",
+        "assetGroupLabel": "Mapas de textura física",
+        "channels": {
+          "baseColor": "Base",
+          "normal": "Normal",
+          "roughness": "Rugosidade"
+        },
+        "assets": {
+          "linen": "Trama de linho",
+          "twill": "Sarja pesada",
+          "slub": "Fio flamê",
+          "fleece": "Moletom fino"
+        },
+        "scale": "Escala da textura",
+        "repeatU": "Repetição U",
+        "repeatV": "Repetição V",
+        "normalIntensity": "Intensidade do relevo",
+        "remove": "Remover textura",
+        "emptyHint": "Escolha um mapa físico de tecido acima para ajustar escala e repetição."
       },
       "pbr": {
         "roughness": "Rugosidade",

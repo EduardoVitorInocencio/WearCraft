@@ -1,6 +1,6 @@
 # Non-Functional Requirements
 
-ID: WC-NFR-001 | Version: 0.1.1 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-NFR-001 | Version: 0.1.1 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: all MVP FRs | ADRs: ADR-008, ADR-017 | Tasks: P02–P18
 Change: initial measurable quality gates; rendering-phase reference aligned to P06. Numeric performance budgets are proposed only after baseline measurements.
 

@@ -1,6 +1,6 @@
 # Testing and Validation
 
-ID: WC-TEST-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-TEST-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: all FRs and NFRs | ADRs: ADR-003, ADR-005, ADR-007 | Tasks: P01–P18
 Change: initial quality strategy; commands deferred until tools are configured.
 

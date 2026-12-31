@@ -1,6 +1,6 @@
 # UX and User Journeys
 
-ID: WC-UX-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-UX-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-STUDIO-001–002, FR-DESIGN-002, FR-AI-001–002, FR-UX-001 | ADRs: ADR-017 | Tasks: P02–P09
 Change: initial read-only Figma inventory and interaction contract.
 

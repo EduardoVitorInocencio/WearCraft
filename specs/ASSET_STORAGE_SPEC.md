@@ -1,6 +1,6 @@
 # Asset Storage and Lifecycle
 
-ID: WC-ASSET-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-ASSET-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-PRINT-001, FR-PATTERN-001, FR-AI-003, FR-EXPORT-003 | ADRs: ADR-011 | Tasks: P07/P13/P16
 Change: initial local storage contract.
 

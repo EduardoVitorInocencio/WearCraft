@@ -1,8 +1,8 @@
 # WearCraft — Project Specification
 
 **Specification ID:** WC-SPEC-001
-**Version:** 0.2.1
-**Status:** IN_REVIEW — awaiting human approval
+**Version:** 0.2.2
+**Status:** APPROVED — specification baseline; unresolved decisions remain tracked in P00-T002
 **Last updated:** 2026-12-29
 **Product:** WearCraft — *Imagine. Design. Wear.*
 **Purpose:** Canonical entry point for the project's scope, delivery sequence, architecture constraints, and future detailed specifications.
@@ -44,7 +44,7 @@ Other garment implementations, user-uploaded 3D models, generated 3D geometry, p
 
 ## 4. Delivery strategy and gates
 
-1. **P00 — Foundation:** Inspect references, establish specifications, ADRs, agent guidance, roadmap, tasks, and traceability. This documentation package is IN_REVIEW; reference, design-detail, and decision closure remain pending.
+1. **P00 — Foundation:** Inspect references, establish specifications, ADRs, agent guidance, roadmap, tasks, and traceability. The specification baseline was approved during P00-T001; reference, design-detail, and architecture decision closure remain pending in P00-T002, so the phase is still IN_REVIEW.
 2. **P01 — Contracts and mocks:** Define versioned OpenAPI contracts and fixtures before application implementation. Mock Service Worker (MSW) simulates HTTP behavior, including failures and latency.
 3. **P02–P09 — Frontend:** Build and validate the complete frontend with functional 3D rendering, IndexedDB persistence, simulated authentication and AI proposals, and local export. It must run without Python services. **P09 is a formal approval gate** before backend implementation.
 4. **P10–P13 — Backend:** Implement a FastAPI modular monolith against the established contracts, including identity, persistence, assets, and design ownership.
@@ -169,7 +169,7 @@ Related P00 artifacts are indexed from `docs/architecture/README.md`, `docs/adr/
 
 | Topic | Current position | Next validation |
 | --- | --- | --- |
-| MVP and sequencing | Baseline from the user briefing; frontend and mocks precede backend | Human review of this specification and P09 gate |
+| MVP and sequencing | Approved specification baseline; frontend and mocks precede backend | P00-T002 decisions and the later P09 gate |
 | UI design | Official Figma is authoritative; listed colors and fonts are provisional | Inspect approved frames, variables, interactions, and mobile states |
 | T-shirt asset | One licensed, region-capable GLB is required | Verify license, UVs, meshes, size and material slots |
 | Auth mechanism | Backend auth and ownership are required; mechanism undecided | Authentication ADR and API threat review |
@@ -182,7 +182,7 @@ Related P00 artifacts are indexed from `docs/architecture/README.md`, `docs/adr/
 
 ## 12. Immediate next step
 
-Review the P00 documentation package. Confirm open decisions and complete unresolved visual/asset checks before approving P01 implementation. No task is DONE until human approval.
+Resolve the P00-T002 reference and architecture decisions, then complete the remaining P00 review gates before approving P01 implementation. P00-T001 has human approval; other tasks still require their own validation.
 
 ## 13. Specification governance
 

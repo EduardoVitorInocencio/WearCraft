@@ -1,6 +1,6 @@
 # Backend Architecture and Use Cases
 
-ID: WC-BE-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-BE-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-AUTH-001–002, FR-DESIGN-002, FR-AI-001–003 | ADRs: ADR-008–ADR-012 | Tasks: P10–P16
 Change: initial modular monolith and use-case contract.
 

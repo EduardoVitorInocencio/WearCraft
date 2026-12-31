@@ -1,6 +1,6 @@
 # Security Controls
 
-ID: WC-SEC-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-SEC-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-AUTH-001–002, FR-PRINT-001, FR-AI-001–003 | ADRs: ADR-012–ADR-015 | Tasks: P11–P18
 Change: initial threat and validation plan.
 

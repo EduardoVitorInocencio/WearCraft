@@ -1,6 +1,6 @@
 # AI Design Engine
 
-ID: WC-AI-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-AI-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-AI-001–003 | ADRs: ADR-013–ADR-015 | Tasks: P08/P14–P16
 Change: initial interpreter and evaluation contract.
 

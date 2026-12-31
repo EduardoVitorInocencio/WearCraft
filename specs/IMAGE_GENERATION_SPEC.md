@@ -1,6 +1,6 @@
 # Image Generation
 
-ID: WC-IMG-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-IMG-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-AI-003, FR-PRINT-001, FR-PATTERN-001 | ADRs: ADR-013–ADR-014 | Tasks: P16
 Change: initial separate generation workflows.
 

@@ -1,6 +1,6 @@
 # Database and Persistence
 
-ID: WC-DB-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-DB-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-DESIGN-002, FR-AUTH-001–002 | ADRs: ADR-010–ADR-011 | Tasks: P12/P13/P17
 Change: initial SQLite schema proposal.
 

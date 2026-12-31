@@ -1,6 +1,6 @@
 # Frontend Architecture
 
-ID: WC-FE-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-FE-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-STUDIO-001–FR-UX-001 | ADRs: ADR-002, ADR-004–ADR-007, ADR-016–ADR-017 | Tasks: P01–P09/P17 (P07 milestone P07-F owns the design action executor)
 Change: initial architecture and state contract.
 

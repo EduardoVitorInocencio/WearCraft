@@ -1,6 +1,6 @@
 # Export Formats
 
-ID: WC-EXP-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-EXP-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-EXPORT-001–003 | ADRs: ADR-003 | Tasks: P08/P17
 Change: initial client-first export format contract.
 

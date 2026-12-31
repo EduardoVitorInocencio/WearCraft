@@ -1,6 +1,6 @@
 # Mock API and Local Persistence
 
-ID: WC-MOCK-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-MOCK-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-AI-001–003, FR-DESIGN-002, FR-AUTH-001 | ADRs: ADR-003, ADR-005–ADR-006 | Tasks: P01/P08–P09/P17
 Change: initial simulation contract.
 

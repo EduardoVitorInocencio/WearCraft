@@ -1,6 +1,6 @@
 # Functional Requirements
 
-ID: WC-FR-001 | Version: 0.1.1 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-FR-001 | Version: 0.1.1 | Status: APPROVED | Updated: 2026-12-29
 Related ADRs: ADR-002, ADR-003, ADR-007, ADR-012, ADR-015 | Tasks: P01–P18
 Change: initial testable MVP requirement set; delivery-phase references aligned to the approved P02–P09 roadmap. Priority for every entry below: **MVP / Must**.
 

@@ -1,6 +1,6 @@
 # Product Requirements
 
-ID: WC-PRD-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-PRD-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: all MVP FRs | ADRs: ADR-001, ADR-002 | Tasks: P00–P18
 Change: initial product specification.
 

@@ -1,6 +1,6 @@
 # Design System
 
-ID: WC-DS-001 | Version: 0.1.0 | Status: IN_REVIEW | Updated: 2026-12-29
+ID: WC-DS-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-PREF-001, FR-UX-001 | ADRs: ADR-017 | Tasks: P03/P04/P09
 Change: Figma variables inspected; component dimensions remain subject to frame audit.
 

@@ -159,7 +159,9 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'primitives',
     status: 'available',
     taskRef: 'P04-T001',
-    sourcePath: 'frontend/src/components/ui/PanelContainer.tsx',
+    componentSources: [
+      { name: 'PanelContainer', sourcePath: 'frontend/src/components/ui/PanelContainer.tsx' },
+    ],
     description: {
       en: 'Contextual floating inspector (320px/384px) and collapsible mobile bottom-sheet container.',
       'pt-BR':
@@ -182,7 +184,11 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'primitives',
     status: 'available',
     taskRef: 'P04-T001',
-    sourcePath: 'frontend/src/components/ui/SurfaceCard.tsx',
+    componentSources: [
+      { name: 'SurfaceCard', sourcePath: 'frontend/src/components/ui/SurfaceCard.tsx' },
+      { name: 'Badge', sourcePath: 'frontend/src/components/ui/Badge.tsx' },
+      { name: 'StatusBanner', sourcePath: 'frontend/src/components/ui/StatusBanner.tsx' },
+    ],
     description: {
       en: 'Token-driven surface cards, semantic status badges, and accessible status/alert banners.',
       'pt-BR':
@@ -205,7 +211,10 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'primitives',
     status: 'available',
     taskRef: 'P04-T001',
-    sourcePath: 'frontend/src/components/ui/Tabs.tsx',
+    componentSources: [
+      { name: 'SegmentedTabs', sourcePath: 'frontend/src/components/ui/Tabs.tsx' },
+      { name: 'SelectField', sourcePath: 'frontend/src/components/ui/Select.tsx' },
+    ],
     description: {
       en: 'Radix Tabs segmented switcher and Radix Select labeled dropdown with keyboard navigation.',
       'pt-BR':
@@ -228,7 +237,11 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'primitives',
     status: 'available',
     taskRef: 'P04-T001',
-    sourcePath: 'frontend/src/components/ui/Popover.tsx',
+    componentSources: [
+      { name: 'PopoverPanel', sourcePath: 'frontend/src/components/ui/Popover.tsx' },
+      { name: 'Tooltip', sourcePath: 'frontend/src/components/ui/Tooltip.tsx' },
+      { name: 'TooltipProvider', sourcePath: 'frontend/src/components/ui/Tooltip.tsx' },
+    ],
     description: {
       en: 'Anchored Radix Popover container and Radix Tooltip helper for compact icon triggers.',
       'pt-BR':

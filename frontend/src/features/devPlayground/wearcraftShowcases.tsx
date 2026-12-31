@@ -13,7 +13,11 @@ export const WEARCRAFT_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'wearcraft',
     status: 'available',
     taskRef: 'P04-T002',
-    sourcePath: 'frontend/src/components/shared/FloatingToolDock.tsx',
+    componentSources: [
+      { name: 'FloatingToolDock', sourcePath: 'frontend/src/components/shared/FloatingToolDock.tsx' },
+      { name: 'ContextualInspector', sourcePath: 'frontend/src/components/shared/ContextualInspector.tsx' },
+      { name: 'MaterialControls', sourcePath: 'frontend/src/components/shared/MaterialControls.tsx' },
+    ],
     description: {
       en: 'Single-tool dock with keyboard navigation, active-tool-only inspector and MVP fabric/PBR controls.',
       'pt-BR':
@@ -33,7 +37,10 @@ export const WEARCRAFT_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'wearcraft',
     status: 'available',
     taskRef: 'P04-T002',
-    sourcePath: 'frontend/src/components/shared/GarmentViewportFrame.tsx',
+    componentSources: [
+      { name: 'GarmentViewportFrame', sourcePath: 'frontend/src/components/shared/GarmentViewportFrame.tsx' },
+      { name: 'AIAssistantTrigger', sourcePath: 'frontend/src/components/shared/AIAssistantTrigger.tsx' },
+    ],
     description: {
       en: 'Viewport wrapper with camera controls, loading/error/unsupported-WebGL states and the bottom AI trigger.',
       'pt-BR':
@@ -56,7 +63,12 @@ export const WEARCRAFT_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'wearcraft',
     status: 'available',
     taskRef: 'P04-T002',
-    sourcePath: 'frontend/src/components/shared/SavedDesignCard.tsx',
+    componentSources: [
+      { name: 'SavedDesignCard', sourcePath: 'frontend/src/components/shared/SavedDesignCard.tsx' },
+      { name: 'RenameDesignDialog', sourcePath: 'frontend/src/components/shared/DesignDialogs.tsx' },
+      { name: 'DeleteDesignDialog', sourcePath: 'frontend/src/components/shared/DesignDialogs.tsx' },
+      { name: 'UnsavedChangesDialog', sourcePath: 'frontend/src/components/shared/DesignDialogs.tsx' },
+    ],
     description: {
       en: 'Gallery card (ready/loading/error) with rename, delete and unsaved-changes confirmations.',
       'pt-BR':
@@ -76,7 +88,9 @@ export const WEARCRAFT_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'wearcraft',
     status: 'available',
     taskRef: 'P04-T002',
-    sourcePath: 'frontend/src/components/shared/ExportConfiguration.tsx',
+    componentSources: [
+      { name: 'ExportConfiguration', sourcePath: 'frontend/src/components/shared/ExportConfiguration.tsx' },
+    ],
     description: {
       en: 'MVP export panel (PNG, JSON, ZIP) with unavailable-asset, progress, success and failure states.',
       'pt-BR':

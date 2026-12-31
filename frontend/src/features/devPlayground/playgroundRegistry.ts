@@ -25,6 +25,11 @@ export interface PlaygroundVariant {
   readonly render: (context: PlaygroundRenderContext) => ReactNode;
 }
 
+export interface PlaygroundComponentSource {
+  readonly name: string;
+  readonly sourcePath: string;
+}
+
 export interface PlaygroundEntry {
   readonly id: string;
   readonly name: string;
@@ -32,6 +37,8 @@ export interface PlaygroundEntry {
   readonly status: 'available' | 'planned';
   readonly taskRef: string;
   readonly sourcePath?: string;
+  /** Every component in a grouped P04 showcase, including its own source module. */
+  readonly componentSources?: readonly PlaygroundComponentSource[];
   readonly description: Readonly<Record<PlaygroundLocale, string>>;
   readonly variants: readonly PlaygroundVariant[];
 }
@@ -66,6 +73,24 @@ export function validatePlaygroundRegistry(
 
     if (entry.status === 'available' && entry.variants.length === 0) {
       errors.push(`Available playground entry "${entry.id}" must register at least one variant.`);
+    }
+
+    if (
+      (entry.taskRef === 'P04-T001' || entry.taskRef === 'P04-T002') &&
+      !entry.componentSources?.length
+    ) {
+      errors.push(`P04 playground entry "${entry.id}" must list its component sources.`);
+    }
+
+    const seenComponentNames = new Set<string>();
+    for (const component of entry.componentSources ?? []) {
+      if (!component.name.trim() || !component.sourcePath.trim()) {
+        errors.push(`Entry "${entry.id}" contains a component with an empty name or source path.`);
+      } else if (seenComponentNames.has(component.name)) {
+        errors.push(`Duplicate component name "${component.name}" in entry "${entry.id}".`);
+      } else {
+        seenComponentNames.add(component.name);
+      }
     }
 
     const seenVariantIds = new Set<string>();

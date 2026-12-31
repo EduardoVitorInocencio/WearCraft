@@ -73,6 +73,30 @@ The `yes` values below mean eligible for future AI exposure after the six gates 
 
 ## Contract reconciliation before implementation
 
-The approved capability specification describes a discriminated TypeScript `DesignAction` union, while the current `contracts/openapi.yaml` `DesignAction` is a broad object with one `type` enum and optional fields rather than per-action `oneOf` variants. The catalog query `get_available_materials` has an interface and registry entry in the capability specification but is absent from that union and the OpenAPI action enum. [P01-T001](../tasks/phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T001.md) and [Issue #4](https://github.com/EduardoVitorInocencio/WearCraft/issues/4) must resolve the contract shape and whether the catalog query is modeled as a read action or a separate service operation. This is a pending contract decision; no implementation may infer or enable the missing operation.
+The contract reconciliation was completed in P01-T001:
+
+1. **Discriminated DesignAction union**: `contracts/openapi.yaml` `DesignAction`
+   was converted from a broad object with one `type` enum and optional fields
+   to a discriminated union using OpenAPI 3.1 `discriminator` with `oneOf`
+   mapping. Each action type (set_color, reset_color, set_material,
+   reset_material, set_material_properties, set_texture, set_texture_scale,
+   set_texture_repeat, set_normal_scale, remove_texture, add_print,
+   replace_print, set_print_position, set_print_scale, set_print_rotation,
+   set_print_visibility, remove_print, set_pattern, set_pattern_repeat,
+   set_pattern_scale, set_pattern_rotation, remove_pattern, reset_design,
+   reset_region, reset_property) now has its own per-action schema containing
+   only its relevant fields, matching the TypeScript union in
+   AI_CAPABILITIES_SPEC.md §3.
+
+2. **`get_available_materials` catalog query**: Resolved as a read-only
+   catalog query served by the existing `GET /materials` endpoint
+   (already defined in OpenAPI). It is NOT part of the `DesignAction`
+   discriminated union because it does not mutate design state. Documented
+   in `contracts/openapi.yaml` `/materials` GET operation description and
+   in `AI_CAPABILITIES_SPEC.md` §3.2 and §11.
+
+All contract examples, bounds, and error codes were added. The pending
+contract decision is resolved; no implementation infers or enables
+operations not in the approved contract.
 
 Nonfunctional requirements map through `NON_FUNCTIONAL_REQUIREMENTS.md`, `TESTING_SPEC.md` and relevant P09/P18 tasks. Development prerequisites map to P00/P01/P10/P18. The complete task and Issue mapping is in `../tasks/TASK_INDEX.md` and `../tasks/GITHUB_ISSUES.md`; repository-relative paths are not claimed to be published remotely.

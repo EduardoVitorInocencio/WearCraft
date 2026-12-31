@@ -1,9 +1,9 @@
 # WearCraft — Project Specification
 
 **Specification ID:** WC-SPEC-001
-**Version:** 0.2.3
-**Status:** APPROVED — specification baseline; unresolved decisions remain tracked in P00-T002
-**Last updated:** 2026-12-29
+**Version:** 0.2.4
+**Status:** APPROVED — specification baseline (P00 and P01 DONE; P02 IN_PROGRESS)
+**Last updated:** 2026-12-31
 **Product:** WearCraft — *Imagine. Design. Wear.*
 **Purpose:** Canonical entry point for the project's scope, delivery sequence, architecture constraints, and future detailed specifications.
 
@@ -15,7 +15,7 @@ The MVP must work on desktop, tablet, and mobile browsers and provide Portuguese
 
 ## 2. Sources and authority
 
-- [Official WearCraft repository](https://github.com/EduardoVitorInocencio/WearCraft): implementation and documentation home. The local checkout contains the P00 specification package and a tracked monorepo scaffold; product workspaces are not initialized.
+- [Official WearCraft repository](https://github.com/EduardoVitorInocencio/WearCraft): implementation and documentation home. P00 specifications and P01 API/mock contracts are DONE; the `frontend/` workspace is initialized and configured in P02 (`P02-T001`–`P02-T003` DONE, `P02-T004` IN_REVIEW), while `backend/` remains scaffolded until after P09.
 - [Official WearCraft Figma](https://www.figma.com/design/sVORBVqngWbcoMSmAMQgQO/WearCraft?node-id=0-1): primary authority for approved visual design and interactions. Read-only inspection found UX flows, low-fidelity wireframes, design foundations, canonical components, medium-fidelity desktop/mobile/tablet screens, a developer handoff, and an explicitly named prototype archive. See `specs/UX_SPEC.md` and `specs/DESIGN_SYSTEM_SPEC.md` for the inspected inventory and remaining visual checks.
 - [Technical reference repository](https://github.com/EduardoVitorInocencio/project_threejs_ai), [tutorial](https://www.youtube.com/watch?v=ZqEa8fTxypQ), and [T-shirt model reference](https://sketchfab.com/3d-models/tshirt-5a21282b2e454d1696547148f617d3d0): references only. The GitHub connector verified the reference repository's README and its stated React/Three.js stack; source code, assets, licenses, and suitability for WearCraft remain unverified. Do not copy source code or assets without a license and compatibility review.
 - The user-provided WearCraft project briefing is the source for this initial specification. Any conflict discovered during reference inspection must be recorded and resolved explicitly.
@@ -44,9 +44,9 @@ Other garment implementations, user-uploaded 3D models, generated 3D geometry, p
 
 ## 4. Delivery strategy and gates
 
-1. **P00 — Foundation:** Inspect references, establish specifications, ADRs, agent guidance, roadmap, tasks, and traceability. The specification baseline was approved during P00-T001 and all ADRs were subsequently approved. Reference, asset, and implementation-detail checks remain pending in P00-T002, so the phase is still IN_REVIEW.
-2. **P01 — Contracts and mocks:** Define versioned OpenAPI contracts and fixtures before application implementation. Mock Service Worker (MSW) simulates HTTP behavior, including failures and latency.
-3. **P02–P09 — Frontend:** Build and validate the complete frontend with functional 3D rendering, IndexedDB persistence, simulated authentication and AI proposals, and local export. It must run without Python services. **P09 is a formal approval gate** before backend implementation.
+1. **P00 — Foundation (DONE):** Inspected references, approved specifications, ADRs, agent guidance, roadmap, tasks, and traceability (`P00-T001`–`P00-T004` DONE).
+2. **P01 — Contracts and mocks (DONE):** Versioned OpenAPI 3.1 contract, JSON Schemas, canonical valid/invalid/error examples, strict TypeScript API types, typed client, MSW route handlers, IndexedDB v2 schema/storage, and production fail-closed API mode guard (`P01-T001`–`P01-T004` DONE).
+3. **P02–P09 — Frontend (P02 IN_PROGRESS):** Build and validate the complete frontend with functional 3D rendering, IndexedDB persistence, simulated authentication and AI proposals, and local export. It must run without Python services. **P09 is a formal approval gate** before backend implementation.
 4. **P10–P13 — Backend:** Implement a FastAPI modular monolith against the established contracts, including identity, persistence, assets, and design ownership.
 5. **P14–P16 — AI engineering:** Implement validated design interpretation, bounded conversation context, LangGraph orchestration where useful, and print/pattern generation.
 6. **P17–P18 — Integration and release quality:** Switch API mode explicitly from mock to real, retain mock-powered tests, validate end-to-end journeys, and prepare Docker Compose and deployment documentation.
@@ -174,15 +174,15 @@ Related P00 artifacts are indexed from `docs/architecture/README.md`, `docs/adr/
 | T-shirt asset | The user provided and authorized `t_shirt.glb`; structural findings are in `design/references/T_SHIRT_MODEL.md` | P06-T001 validates rendered regions, UV suitability, anchors, scale and mobile performance before import |
 | Auth mechanism | ADR-012 approves an opaque server-side session in a secure HttpOnly cookie with CSRF protection | Confirm same-site deployment, cookie and CSRF details during API threat review |
 | Backend module layout | ADR-008/009 approve a modular monolith with vertical domain modules | Validate concrete module boundaries during backend implementation |
-| Tailwind version and supporting libraries | Mandatory stack identified; versions and optional libraries undecided | Pin compatible versions before frontend implementation |
-| API and schemas | Contract-first approach selected; endpoint details undecided | P01 OpenAPI and schema review |
+| Tailwind version and supporting libraries | Human-approved pin: **Tailwind CSS v4** (`@tailwindcss/vite`) with `npm`; P02 adopted `radix-ui`, `i18next`/`react-i18next`, ESLint v9, Prettier v3, Vitest v3, and React Testing Library | Map Figma tokens to Tailwind v4 `@theme` in P03-T001 |
+| API and schemas | P01 OpenAPI 3.1, JSON Schemas, examples, typed client, MSW handlers, and IndexedDB v2 contracts completed and approved | Verify parity against real backend in P13/P17 |
 | Anonymous-to-account designs | Local drafts required; migration behavior undecided | Design lifecycle and integration specification |
 | Performance and size budgets | Baseline measurements required | Establish targets during frontend and backend validation |
 | Reference reuse | Technical references only | Inspect content and licenses before any reuse proposal |
 
 ## 12. Immediate next step
 
-Resolve the P00-T002 reference, asset, Tailwind-version and import-policy details, then complete the remaining P00 review gates before approving P01 implementation. P00-T001 has human approval; other tasks still require their own validation.
+Complete human validation of **P02-T004** to close Phase **P02** (`P02-T001`–`P02-T003` are DONE), then start **P03 — Design System & Component Playground** (`P03-T001`: Figma audit and Tailwind CSS v4 design token mapping). No task advances to DONE without human approval.
 
 ## 13. Specification governance
 

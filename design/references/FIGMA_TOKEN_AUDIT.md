@@ -152,3 +152,29 @@ Light mode applies by default on `:root` (and `[data-theme="light"]`). Dark mode
 - **Easing**: `ease-out` (`cubic-bezier(0, 0, 0.2, 1)`)
 - **Accessibility**: `focus-visible` 2px ring using `var(--ring)` with 2px offset; minimum `44px` touch target on mobile controls; `prefers-reduced-motion: reduce` collapses animation/transition durations.
 - **WCAG AA Contrast**: All primary/body/muted/feedback foreground-background pairs are verified at `>= 4.5:1` in automated tests (`frontend/tests/unit/designTokens.test.ts`).
+
+---
+
+## 5. Canonical Component Dimensions & MVP Scope Audit (`3:5`, `3:8`, `3:11`)
+
+Verified canonical symbol measurements from `03 — Design Guide & Components` (`11:10`) and `04 — Medium-Fidelity | Desktop & Mobile` (`3:8`) to unblock P03-T003 and P04:
+
+| Component / Surface | Figma Node | Audited Dimensions | Notes / MVP Constraint |
+| --- | --- | --- | --- |
+| Main Navigation Pill | `11:34` | `264 × 44 px` | Rounded pill (`9999px`), active item pill `30 px` inner height |
+| Header Icon Button | `11:50`–`11:58` | `40 × 40 px` | Desktop `40px` (`--size-control`); mobile touch target `>= 44px` |
+| Floating Tool Dock | `11:104` | `58 × 315 px` (desktop vertical) | `40px` tool buttons inside `p-2 gap-2 rounded-full`; horizontal with `>= 44px` touch targets on mobile (`7:1508`) |
+| Quick Swatch Rail | `11:158` | `50 × 311 px` | `28px` garment swatch buttons (`--size-swatch`); colors invariant across app theme |
+| Contextual Inspector (Desktop) | `11:252`, `7:1503` | `320 px` width (`w-80`) | `p-5 gap-4 rounded-sheet border shadow-lg` |
+| Contextual Inspector (Mobile) | `18:9399`, `18:9400` | `358 × 462 px` (partial), `358 × 568 px` (expanded) | Rendered as overlay/bottom sheet within `390 × 844` viewport |
+| AI Assistant Drawer | `7:1511`, `11:633` | `384 px` width (`w-96 max-w-full`) | `p-4 gap-3 rounded-sheet`; states `idle → interpreting → generating → preview → applied / error` |
+| Studio AI Trigger Button | `11:364` | `168 × 40 px` | Bottom floating trigger (never top-header AI prompt) |
+| SavedDesignCard | `11:389`, `7:1527` | `368 × 419 px` | `rounded-card p-4 shadow-sm flex flex-col gap-3` |
+| Export Configuration Panel | `11:507`, `7:1531` | `400 × 486 px` (`max-w-lg`) | MVP supports PNG / JSON / ZIP; GLB & PDF cards in Figma are future references only |
+
+### Non-MVP Figma Elements Recorded as Excluded
+
+- **Other garment cards (`11:414` Tank, `11:439` Long sleeve)**: visual placeholders only; only the predefined T-shirt (`tshirt`) is enabled in the MVP (`SPEC.md §3`).
+- **`Caimento` (`15:2752`, `15:3000` — `Oversized` / `Slim` fit actions)**: out of MVP scope because geometry variants and physical cloth simulation are excluded (`UX_SPEC.md`, `SPEC.md §3`).
+- **Export GLB (`11:525`) / PDF (`11:534`) options**: out of MVP scope; MVP exports PNG, JSON, and ZIP (`FR-EXPORT-001`–`003`).
+

@@ -1,6 +1,6 @@
 # P01 — API Contracts & Mock Architecture
 
-Status: TODO | Owner: Codex | Milestone: P01 proposed; GitHub milestone not verified
+Status: IN_PROGRESS | Owner: Codex | Milestone: P01 proposed; GitHub milestone not verified
 
 ## Phase contract
 
@@ -23,7 +23,7 @@ Status: TODO | Owner: Codex | Milestone: P01 proposed; GitHub milestone not veri
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P01-T001](P01-T001.md) | Define versioned design, garment, material and action schemas | BLOCKED | [P00-T003](../P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T003.md) | Codex | [#4](https://github.com/EduardoVitorInocencio/WearCraft/issues/4) |
-| [P01-T002](P01-T002.md) | Complete authentication, asset, AI and error contracts | TODO | [P01-T001](P01-T001.md) | Codex | [#5](https://github.com/EduardoVitorInocencio/WearCraft/issues/5) |
+| [P01-T001](P01-T001.md) | Define versioned design, garment, material and action schemas | DONE | [P00-T003](../P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T003.md) | Codex | [#4](https://github.com/EduardoVitorInocencio/WearCraft/issues/4) |
+| [P01-T002](P01-T002.md) | Complete authentication, asset, AI and error contracts | DONE | [P01-T001](P01-T001.md) | Codex | [#5](https://github.com/EduardoVitorInocencio/WearCraft/issues/5) |
 | [P01-T003](P01-T003.md) | Establish typed client and MSW contract architecture | TODO | [P01-T002](P01-T002.md) | Codex | [#6](https://github.com/EduardoVitorInocencio/WearCraft/issues/6) |
 | [P01-T004](P01-T004.md) | Specify IndexedDB and mock mode behavior | TODO | [P01-T003](P01-T003.md) | Codex | [#7](https://github.com/EduardoVitorInocencio/WearCraft/issues/7) |

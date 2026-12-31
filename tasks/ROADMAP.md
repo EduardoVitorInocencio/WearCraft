@@ -2,7 +2,7 @@
 
 ID: WC-ROADMAP-001 | Version: 0.3.0 | Status: APPROVED | Updated: 2026-12-29
 
-P00 is IN_REVIEW and the remaining phases are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Tests below are plans; no suite exists yet.
+P00 is DONE, P01 is IN_PROGRESS, and the remaining phases are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Tests below are plans; no suite exists yet.
 
 ## Mandatory dependency order
 
@@ -43,8 +43,8 @@ Objective/scope: approved documentation. Prerequisites: brief and repo. Delivera
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
 | [P00-T001](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T001.md) | Review master and detailed specifications | DONE | None | Codex | [#1](https://github.com/EduardoVitorInocencio/WearCraft/issues/1) |
-| [P00-T002](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T002.md) | Resolve reference and architecture decisions | BLOCKED | P00-T001; asset/license and implementation-detail checks | Codex and human developer | [#2](https://github.com/EduardoVitorInocencio/WearCraft/issues/2) |
-| [P00-T003](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T003.md) | Validate scaffold and scoped agent instructions | IN_REVIEW | P00-T001 | Codex | [#3](https://github.com/EduardoVitorInocencio/WearCraft/issues/3) |
+| [P00-T002](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T002.md) | Resolve reference and architecture decisions | DONE | P00-T001; asset/license and implementation-detail checks | Codex and human developer | [#2](https://github.com/EduardoVitorInocencio/WearCraft/issues/2) |
+| [P00-T003](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T003.md) | Validate scaffold and scoped agent instructions | DONE | P00-T001 | Codex | [#3](https://github.com/EduardoVitorInocencio/WearCraft/issues/3) |
 | [P00-T004](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T004.md) | Reconcile frontend planning and AI capability traceability | DONE | P00-T003 review evidence | Codex | [#95](https://github.com/EduardoVitorInocencio/WearCraft/issues/95) |
 
 ## P01 — API Contracts & Mock Architecture
@@ -53,8 +53,8 @@ Objective/scope: versioned contract and mocks. Prerequisites: P00 approval. Deli
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P01-T001](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T001.md) | Define versioned design, garment, material and action schemas | BLOCKED | P00-T003 | Codex | [#4](https://github.com/EduardoVitorInocencio/WearCraft/issues/4) |
-| [P01-T002](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T002.md) | Complete authentication, asset, AI and error contracts | TODO | P01-T001 | Codex | [#5](https://github.com/EduardoVitorInocencio/WearCraft/issues/5) |
+| [P01-T001](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T001.md) | Define versioned design, garment, material and action schemas | DONE | P00-T003 | Codex | [#4](https://github.com/EduardoVitorInocencio/WearCraft/issues/4) |
+| [P01-T002](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T002.md) | Complete authentication, asset, AI and error contracts | DONE | P01-T001 | Codex | [#5](https://github.com/EduardoVitorInocencio/WearCraft/issues/5) |
 | [P01-T003](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T003.md) | Establish typed client and MSW contract architecture | TODO | P01-T002 | Codex | [#6](https://github.com/EduardoVitorInocencio/WearCraft/issues/6) |
 | [P01-T004](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T004.md) | Specify IndexedDB and mock mode behavior | TODO | P01-T003 | Codex | [#7](https://github.com/EduardoVitorInocencio/WearCraft/issues/7) |
 

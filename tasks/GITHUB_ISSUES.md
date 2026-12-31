@@ -46,11 +46,11 @@ The Issue number in this historical table identifies the original discussion. Sp
 | Task | Issue | URL | Task status |
 | --- | --- | --- | --- |
 | P00-T001 | #1 | https://github.com/EduardoVitorInocencio/WearCraft/issues/1 | DONE (Issue closed) |
-| P00-T002 | #2 | https://github.com/EduardoVitorInocencio/WearCraft/issues/2 | BLOCKED |
-| P00-T003 | #3 | https://github.com/EduardoVitorInocencio/WearCraft/issues/3 | IN_REVIEW |
+| P00-T002 | #2 | https://github.com/EduardoVitorInocencio/WearCraft/issues/2 | DONE |
+| P00-T003 | #3 | https://github.com/EduardoVitorInocencio/WearCraft/issues/3 | DONE |
 | P00-T004 | #95 | https://github.com/EduardoVitorInocencio/WearCraft/issues/95 | DONE (Issue closed) |
-| P01-T001 | #4 | https://github.com/EduardoVitorInocencio/WearCraft/issues/4 | BLOCKED |
-| P01-T002 | #5 | https://github.com/EduardoVitorInocencio/WearCraft/issues/5 | TODO |
+| P01-T001 | #4 | https://github.com/EduardoVitorInocencio/WearCraft/issues/4 | DONE |
+| P01-T002 | #5 | https://github.com/EduardoVitorInocencio/WearCraft/issues/5 | DONE |
 | P01-T003 | #6 | https://github.com/EduardoVitorInocencio/WearCraft/issues/6 | TODO |
 | P01-T004 | #7 | https://github.com/EduardoVitorInocencio/WearCraft/issues/7 | TODO |
 | P02-T001 | #8 | https://github.com/EduardoVitorInocencio/WearCraft/issues/8 | TODO |

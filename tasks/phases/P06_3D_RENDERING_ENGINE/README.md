@@ -1,6 +1,6 @@
 # P06 — 3D Rendering Engine
 
-Status: IN_PROGRESS | Owner: Antigravity | Milestone: P06 proposed; GitHub milestone not verified
+Status: DONE | Owner: Antigravity | Milestone: P06 proposed; GitHub milestone not verified
 
 ## Phase contract
 
@@ -30,4 +30,4 @@ Status: IN_PROGRESS | Owner: Antigravity | Milestone: P06 proposed; GitHub miles
 | [P06-T005](P06-T005.md) | Implement studio lighting and shadows | DONE | [P06-T003](P06-T003.md) | Antigravity | [#84](https://github.com/EduardoVitorInocencio/WearCraft/issues/84) (closed) |
 | [P06-T006](P06-T006.md) | Implement loading states, error handling, unsupported WebGL, resource disposal | DONE | [P06-T005](P06-T005.md) | Antigravity | [#19](https://github.com/EduardoVitorInocencio/WearCraft/issues/19) (closed) |
 | [P06-T007](P06-T007.md) | Validate mobile rendering behavior | DONE | [P06-T006](P06-T006.md) | Antigravity | [#86](https://github.com/EduardoVitorInocencio/WearCraft/issues/86) (closed) |
-| [P06-T008](P06-T008.md) | Connect rendering engine to the studio layout | TODO | [P06-T007](P06-T007.md) | Antigravity | [#87](https://github.com/EduardoVitorInocencio/WearCraft/issues/87) |
+| [P06-T008](P06-T008.md) | Connect rendering engine to the studio layout | DONE | [P06-T007](P06-T007.md) | Antigravity | [#87](https://github.com/EduardoVitorInocencio/WearCraft/issues/87) (closed) |

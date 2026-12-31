@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { normalizeLocale } from '../../i18n/index.ts';
 import { resolveInitialTheme, setThemeMode, type ThemeMode } from '../../utils/theme.ts';
-import { PLAYGROUND_ENTRIES } from './foundationShowcases.tsx';
+import { PLAYGROUND_ENTRIES } from './playgroundEntries.ts';
 import { PLAYGROUND_COPY, type PlaygroundLocale } from './playgroundCopy.ts';
 import {
   DEV_PLAYGROUND_BUILD_MARKER,

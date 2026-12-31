@@ -69,7 +69,7 @@ const GARMENT_SWATCH_LIST = [
   },
 ] as const;
 
-export const PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
+export const FOUNDATION_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
   {
     id: 'foundation-semantic-colors',
     name: 'Semantic Color Tokens',

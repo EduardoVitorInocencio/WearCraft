@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useStudioSessionStore } from '../../store/index.ts';
 import {
   AIAssistantTrigger,
   ContextualInspector,
   FloatingToolDock,
   GarmentViewportFrame,
   StaticGarmentPlaceholder,
+  UnsavedChangesDialog,
   type GarmentViewAngle,
   type StudioPanelId,
 } from '../shared/index.ts';
-import { Button, type PanelSheetState } from '../ui/index.ts';
+import { Button, IconButton, type PanelSheetState } from '../ui/index.ts';
 import { isDockPanel, SHELL_DOCK_TOOLS } from './studioPanelNavigation.ts';
 
 const MOBILE_BREAKPOINT = 768;
@@ -121,7 +123,7 @@ function PanelHeaderIcon({ id }: { readonly id: StudioPanelId }) {
 
 /**
  * WearCraft StudioShell aligned with canonical Figma studio frames:
- * - Desktop 1440×900 (`12:198`, `15:1382`, `15:3672`)
+ * - Desktop 1440×900 (`12:198`, `15:1382`, `15:3672`, `18:9351`, `26:16031`)
  * - Mobile 390×844 (`13:707`, `18:9399`, `18:9400`)
  */
 export function StudioShell({ onBackToDesigns }: StudioShellProps) {
@@ -130,10 +132,25 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
   const [angle, setAngle] = useState<GarmentViewAngle>('front');
   const [activePanel, setActivePanel] = useState<StudioPanelId | null>(null);
   const [sheetState, setSheetState] = useState<PanelSheetState>('partial');
+  const [unsavedDialogOpen, setUnsavedDialogOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(isMobileViewport);
   const dockRef = useRef<HTMLDivElement>(null);
   const inspectorRef = useRef<HTMLDivElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const undoCount = useStudioSessionStore((state) => state.undoCount);
+  const redoCount = useStudioSessionStore((state) => state.redoCount);
+  const isDirty = useStudioSessionStore((state) => state.isDirty);
+  const saveStatus = useStudioSessionStore((state) => state.saveStatus);
+  const undo = useStudioSessionStore((state) => state.undo);
+  const redo = useStudioSessionStore((state) => state.redo);
+  const saveDesign = useStudioSessionStore((state) => state.saveDesign);
+  const discardUnsavedChanges = useStudioSessionStore((state) => state.discardUnsavedChanges);
+
+  const canUndo = undoCount > 0;
+  const canRedo = redoCount > 0;
+  const saveDisabled = (!isDirty && saveStatus !== 'error') || saveStatus === 'saving';
+  const saveStatusText = t(`shell.saveStatus.${saveStatus}`);
 
   const closeInspector = useCallback(() => {
     setActivePanel(null);
@@ -155,6 +172,20 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
     setSheetState((current) => (current === 'expanded' ? 'partial' : 'expanded'));
   }
 
+  function handleBackAttempt(): void {
+    if (isDirty) {
+      setUnsavedDialogOpen(true);
+      return;
+    }
+    onBackToDesigns();
+  }
+
+  function handleDiscardAndLeave(): void {
+    discardUnsavedChanges();
+    setUnsavedDialogOpen(false);
+    onBackToDesigns();
+  }
+
   useEffect(() => {
     const handleResize = () => setIsMobile(isMobileViewport());
     window.addEventListener('resize', handleResize);
@@ -171,6 +202,49 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
     return () => window.removeEventListener('keydown', handleEscape);
   }, [activePanel, closeInspector]);
 
+  const historyControls = (
+    <div
+      role="group"
+      aria-label={t('shell.historyControls')}
+      className="inline-flex items-center gap-1 rounded-pill border border-border bg-surface-elevated p-1 shadow-sm"
+    >
+      <IconButton
+        aria-label={t('shell.undo')}
+        variant="secondary"
+        shape="pill"
+        disabled={!canUndo}
+        onClick={undo}
+        className="size-touch-target bg-surface"
+      >
+        <span className="font-display text-sm font-bold">↶</span>
+      </IconButton>
+      <IconButton
+        aria-label={t('shell.redo')}
+        variant="secondary"
+        shape="pill"
+        disabled={!canRedo}
+        onClick={redo}
+        className="size-touch-target bg-surface"
+      >
+        <span className="font-display text-sm font-bold">↷</span>
+      </IconButton>
+    </div>
+  );
+
+  const saveButton = (
+    <Button
+      variant="primary"
+      size="sm"
+      disabled={saveDisabled}
+      loading={saveStatus === 'saving'}
+      data-dirty={isDirty ? 'true' : 'false'}
+      onClick={saveDesign}
+      className="font-display text-sm font-bold"
+    >
+      {t('shell.save')}
+    </Button>
+  );
+
   return (
     <main className="relative min-h-screen bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] text-foreground md:px-studio-edge md:py-studio-edge">
       <div className="mx-auto flex min-h-[calc(100vh-2rem)] max-w-[1440px] flex-col gap-2 md:min-h-[calc(100vh-3rem)] md:gap-3">
@@ -180,7 +254,7 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
             <button
               type="button"
               aria-label={t('shell.myDesigns')}
-              onClick={onBackToDesigns}
+              onClick={handleBackAttempt}
               className="inline-flex min-h-touch-target items-center gap-1 rounded-control px-2 font-display text-sm font-bold text-foreground transition-colors duration-150 ease-standard hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
             >
               <span aria-hidden="true">←</span>
@@ -198,8 +272,16 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
 
           {!isMobile ? (
             <div className="flex items-center gap-2">
-              <span className="font-sans text-xs text-foreground-muted">
-                {t('shell.previewStatus')}
+              {historyControls}
+              <span
+                role={saveStatus === 'error' ? 'alert' : 'status'}
+                className={
+                  saveStatus === 'error'
+                    ? 'font-sans text-xs font-medium text-destructive'
+                    : 'font-sans text-xs text-foreground-muted'
+                }
+              >
+                {saveStatusText}
               </span>
             </div>
           ) : null}
@@ -215,7 +297,7 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
               {t('shell.panels.preferences.title')}
             </Button>
             <Button
-              variant="primary"
+              variant="ghost"
               size="sm"
               aria-pressed={activePanel === 'save-export'}
               onClick={() => selectPanel('save-export')}
@@ -223,6 +305,7 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
             >
               {t('shell.panels.save-export.title')}
             </Button>
+            {!isMobile ? saveButton : null}
             {isMobile ? (
               <AIAssistantTrigger
                 compact
@@ -235,17 +318,30 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
           </div>
         </header>
 
-        {/* Mobile project title & status bar — Figma 18:18669 */}
+        {/* Mobile project title, status & history/save bar — Figma 18:18669 / 18:18661 */}
         {isMobile ? (
-          <div className="flex flex-col items-start gap-1 pl-1">
-            <div className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-3">
-              <h1 className="truncate font-display text-sm font-bold text-foreground">
-                {t('shell.title')}
-              </h1>
+          <div className="flex flex-col gap-2 pl-1">
+            <div className="flex flex-col items-start gap-1">
+              <div className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-3">
+                <h1 className="truncate font-display text-sm font-bold text-foreground">
+                  {t('shell.title')}
+                </h1>
+              </div>
+              <span
+                role={saveStatus === 'error' ? 'alert' : 'status'}
+                className={
+                  saveStatus === 'error'
+                    ? 'font-sans text-xs font-medium text-destructive'
+                    : 'font-sans text-xs text-foreground-muted'
+                }
+              >
+                {saveStatusText}
+              </span>
             </div>
-            <span className="font-sans text-xs text-foreground-muted">
-              {t('shell.previewStatus')}
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              {historyControls}
+              {saveButton}
+            </div>
           </div>
         ) : null}
 
@@ -295,7 +391,7 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
                   {t('shell.panels.camera.title')}
                 </Button>
               }
-              className="w-full max-w-[680px] min-h-[420px] flex-1 md:min-h-[540px]"
+              className="min-h-[420px] w-full max-w-[680px] flex-1 md:min-h-[540px]"
             >
               <StaticGarmentPlaceholder
                 angle={angle}
@@ -367,6 +463,18 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
           </div>
         ) : null}
       </div>
+
+      {/* Unsaved Changes Dialog — Figma 26:15995 / 26:16031 */}
+      <UnsavedChangesDialog
+        open={unsavedDialogOpen}
+        onOpenChange={setUnsavedDialogOpen}
+        title={t('shell.unsavedDialog.title')}
+        description={t('shell.unsavedDialog.description')}
+        keepEditingLabel={t('shell.unsavedDialog.keepEditing')}
+        discardLabel={t('shell.unsavedDialog.discard')}
+        onKeepEditing={() => setUnsavedDialogOpen(false)}
+        onDiscard={handleDiscardAndLeave}
+      />
     </main>
   );
 }

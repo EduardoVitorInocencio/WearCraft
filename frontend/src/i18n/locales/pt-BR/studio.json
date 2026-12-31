@@ -22,6 +22,22 @@
     "sheetExpandedLabel": "Inspetor expandido",
     "expandInspector": "Expandir painel do inspetor",
     "collapseInspector": "Recolher painel do inspetor",
+    "historyControls": "Controles de histórico",
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "save": "Salvar",
+    "saveStatus": {
+      "saved": "Design salvo",
+      "unsaved": "Alterações não salvas",
+      "saving": "Salvando...",
+      "error": "Erro ao salvar"
+    },
+    "unsavedDialog": {
+      "title": "Alterações não salvas",
+      "description": "Você possui alterações não salvas. Volte à edição para salvar ou descarte as alterações para sair.",
+      "keepEditing": "Continuar editando",
+      "discard": "Descartar alterações"
+    },
     "panels": {
       "select": {
         "title": "Selecionar",

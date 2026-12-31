@@ -22,6 +22,22 @@
     "sheetExpandedLabel": "Expanded inspector",
     "expandInspector": "Expand inspector panel",
     "collapseInspector": "Collapse inspector panel",
+    "historyControls": "History controls",
+    "undo": "Undo",
+    "redo": "Redo",
+    "save": "Save",
+    "saveStatus": {
+      "saved": "Design saved",
+      "unsaved": "Unsaved changes",
+      "saving": "Saving...",
+      "error": "Save failed"
+    },
+    "unsavedDialog": {
+      "title": "Unsaved changes",
+      "description": "You have unsaved changes. Return to editing to save or discard your changes to leave.",
+      "keepEditing": "Keep editing",
+      "discard": "Discard changes"
+    },
     "panels": {
       "select": {
         "title": "Select",

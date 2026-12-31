@@ -114,11 +114,15 @@ describe('P07-T003 fabric material catalog and PBR application', () => {
     const collarMat = prepared.regionMaterials.collar?.[0] as THREE.MeshStandardMaterial;
     const sleevesMat = prepared.regionMaterials.sleeves?.[0] as THREE.MeshStandardMaterial;
 
-    // Independent PBR + weave bump maps applied
-    expect(bodyMat.roughness).toBeCloseTo(0.86);
-    expect(collarMat.roughness).toBeCloseTo(0.78);
-    expect(sleevesMat.roughness).toBeCloseTo(0.82);
+    // Independent PBR + weave normal/roughness/albedo/bump maps applied with mm UV normalization
+    expect(bodyMat.roughness).toBeCloseTo(0.92);
+    expect(collarMat.roughness).toBeCloseTo(0.94);
+    expect(sleevesMat.roughness).toBeCloseTo(0.95);
     expect(collarMat.bumpMap).toBeInstanceOf(THREE.DataTexture);
+    expect(collarMat.normalMap).toBeInstanceOf(THREE.DataTexture);
+    expect(collarMat.roughnessMap).toBeInstanceOf(THREE.DataTexture);
+    expect(collarMat.map).toBeInstanceOf(THREE.DataTexture);
+    expect(collarMat.normalMap?.repeat.x).toBeLessThan(1);
     expect(collarMat.bumpScale).toBeGreaterThan(bodyMat.bumpScale);
 
     // Colors preserved independently
@@ -134,7 +138,7 @@ describe('P07-T003 fabric material catalog and PBR application', () => {
     );
     expect(missingTextureResult.ok).toBe(false);
     expect(missingTextureResult.failures[0]?.code).toBe('TEXTURE_UNAVAILABLE');
-    expect(collarMat.roughness).toBeCloseTo(0.78);
+    expect(collarMat.roughness).toBeCloseTo(0.94);
 
     prepared.dispose();
   });

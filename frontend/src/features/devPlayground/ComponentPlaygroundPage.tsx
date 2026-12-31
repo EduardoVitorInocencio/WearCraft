@@ -69,6 +69,10 @@ export function ComponentPlaygroundPage({
         entry.name,
         entry.taskRef,
         entry.sourcePath ?? '',
+        ...(entry.componentSources ?? []).flatMap((component) => [
+          component.name,
+          component.sourcePath,
+        ]),
         entry.description.en,
         entry.description['pt-BR'],
         ...entry.variants.flatMap((v) => [v.id, v.label.en, v.label['pt-BR']]),
@@ -290,6 +294,24 @@ export function ComponentPlaygroundPage({
                     <p className="mt-1 font-mono text-[11px] text-foreground-muted">
                       {entry.sourcePath}
                     </p>
+                  ) : null}
+                  {entry.componentSources?.length ? (
+                    <ul
+                      aria-label={copy.componentSourcesLabel}
+                      className="mt-3 flex flex-col gap-1"
+                    >
+                      {entry.componentSources.map((component) => (
+                        <li
+                          key={component.name}
+                          className="flex flex-wrap items-baseline gap-x-2 text-xs"
+                        >
+                          <span className="font-semibold text-foreground">{component.name}</span>
+                          <code className="break-all text-[11px] text-foreground-muted">
+                            {component.sourcePath}
+                          </code>
+                        </li>
+                      ))}
+                    </ul>
                   ) : null}
                 </div>
                 <span className="font-mono text-xs text-foreground-muted">

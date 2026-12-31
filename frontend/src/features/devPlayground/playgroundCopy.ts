@@ -28,6 +28,7 @@ export interface PlaygroundCopy {
   };
   readonly statusAvailable: string;
   readonly statusPlanned: string;
+  readonly componentSourcesLabel: string;
   readonly variantCount: (count: number) => string;
   readonly lightSurfaceHeading: string;
   readonly darkSurfaceHeading: string;
@@ -66,6 +67,7 @@ export const PLAYGROUND_COPY: Readonly<Record<PlaygroundLocale, PlaygroundCopy>>
     },
     statusAvailable: 'Registered',
     statusPlanned: 'Upcoming',
+    componentSourcesLabel: 'Registered component sources',
     variantCount: (count) => (count === 1 ? '1 variant' : `${count} variants`),
     lightSurfaceHeading: 'Light Theme',
     darkSurfaceHeading: 'Dark Theme',
@@ -105,6 +107,7 @@ export const PLAYGROUND_COPY: Readonly<Record<PlaygroundLocale, PlaygroundCopy>>
     },
     statusAvailable: 'Registrado',
     statusPlanned: 'Próxima etapa',
+    componentSourcesLabel: 'Arquivos dos componentes registrados',
     variantCount: (count) => (count === 1 ? '1 variante' : `${count} variantes`),
     lightSurfaceHeading: 'Tema Claro',
     darkSurfaceHeading: 'Tema Escuro',

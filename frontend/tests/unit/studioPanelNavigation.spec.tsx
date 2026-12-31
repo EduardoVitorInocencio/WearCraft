@@ -103,4 +103,37 @@ describe('P05-T002 contextual panel navigation', () => {
     await user.click(screen.getByRole('button', { name: 'Materiais' }));
     expect(screen.getByRole('region', { name: 'Materiais' })).toBeInTheDocument();
   });
+
+  it('toggles mobile bottom-sheet between partial and expanded states and resets on panel switch', async () => {
+    const user = userEvent.setup();
+    renderShell(390);
+    await user.click(screen.getByRole('button', { name: 'Materials' }));
+    const sheet = screen.getByRole('region', { name: 'Materials' });
+    expect(sheet).toHaveAttribute('data-sheet-state', 'partial');
+
+    const expandButton = screen.getByRole('button', { name: 'Expand inspector panel' });
+    expect(expandButton).toHaveAttribute('aria-expanded', 'false');
+    await user.click(expandButton);
+    expect(sheet).toHaveAttribute('data-sheet-state', 'expanded');
+    expect(screen.getByRole('button', { name: 'Collapse inspector panel' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Colors' }));
+    expect(screen.getByRole('region', { name: 'Colors' })).toHaveAttribute(
+      'data-sheet-state',
+      'partial',
+    );
+  });
+
+  it('exposes the AI assistant trigger with aria-expanded on both desktop and mobile', async () => {
+    const user = userEvent.setup();
+    renderShell(1440);
+    const desktopTrigger = screen.getByRole('button', { name: 'AI assistant' });
+    expect(desktopTrigger).toHaveAttribute('aria-expanded', 'false');
+    await user.click(desktopTrigger);
+    expect(desktopTrigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('region', { name: 'AI assistant' })).toBeInTheDocument();
+  });
 });

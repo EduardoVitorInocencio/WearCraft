@@ -18,6 +18,10 @@
     "replacement": "A visualização 3D substituirá esta prévia na P06.",
     "closeInspector": "Fechar inspetor",
     "dismissInspector": "Fechar sobreposição do inspetor",
+    "sheetPartialLabel": "Inspetor contextual",
+    "sheetExpandedLabel": "Inspetor expandido",
+    "expandInspector": "Expandir painel do inspetor",
+    "collapseInspector": "Recolher painel do inspetor",
     "panels": {
       "select": {
         "title": "Selecionar",

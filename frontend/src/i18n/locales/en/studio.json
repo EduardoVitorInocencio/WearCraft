@@ -18,6 +18,10 @@
     "replacement": "The 3D garment viewport replaces this preview in P06.",
     "closeInspector": "Close inspector",
     "dismissInspector": "Dismiss inspector overlay",
+    "sheetPartialLabel": "Contextual inspector",
+    "sheetExpandedLabel": "Expanded inspector",
+    "expandInspector": "Expand inspector panel",
+    "collapseInspector": "Collapse inspector panel",
     "panels": {
       "select": {
         "title": "Select",

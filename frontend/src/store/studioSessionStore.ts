@@ -3,7 +3,6 @@ import { create } from 'zustand';
 import {
   applyBaseGarmentColor,
   COLOR_CUSTOMIZATION_REGIONS,
-  executeColorAction,
   INITIAL_GARMENT_COLOR_STATE,
   type ColorAction,
   type ColorActionExecutionResult,
@@ -11,7 +10,6 @@ import {
 } from '../features/customization/colorCustomization.ts';
 import {
   applyBaseGarmentMaterial,
-  executeMaterialAction,
   INITIAL_GARMENT_MATERIAL_STATE,
   MATERIAL_CUSTOMIZATION_REGIONS,
   type GarmentMaterialState,
@@ -19,15 +17,12 @@ import {
   type MaterialActionExecutionResult,
 } from '../features/customization/materialCatalog.ts';
 import {
-  executeSetMaterialPropertiesAction,
   INITIAL_GARMENT_PBR_OVERRIDES,
-  resetRegionPbrOverrides,
   type GarmentPbrOverridesState,
   type PbrActionExecutionResult,
 } from '../features/customization/pbrCustomization.ts';
 import {
   CATALOG_PATTERN_ASSETS,
-  executePatternAction,
   findOrphanUploadedPatternAssets,
   INITIAL_GARMENT_PATTERN,
   type GarmentPatternState,
@@ -36,7 +31,6 @@ import {
   type PatternAssetRecord,
 } from '../features/customization/patternCustomization.ts';
 import {
-  executePrintAction,
   findOrphanUploadedPrintAssets,
   INITIAL_GARMENT_PRINTS,
   STARTER_PRINT_ASSETS,
@@ -47,7 +41,6 @@ import {
 } from '../features/customization/printCustomization.ts';
 import {
   DEFAULT_PHYSICAL_TEXTURE_ASSET_IDS,
-  executeTextureAction,
   INITIAL_GARMENT_TEXTURES_STATE,
   type GarmentTexturesState,
   type TextureAction,
@@ -57,23 +50,32 @@ import type {
   GarmentRegionId as ApiGarmentRegionId,
   SetMaterialPropertiesAction,
 } from '../types/api.ts';
+import {
+  executeDesignAction,
+  executeDesignActionBatch,
+  type DesignActionBatchExecutionResult,
+  type DesignActionExecutionContext,
+  type DesignActionExecutionResult,
+  type DesignActionSource,
+  type DesignStateSnapshot,
+  type ExecutableDesignAction,
+} from './designActionExecutor.ts';
 
 export type StudioSaveStatus = 'saved' | 'unsaved' | 'saving' | 'error';
 
-export interface DesignHistorySnapshot {
-  readonly colors: GarmentColorState;
-  readonly materials: GarmentMaterialState;
-  readonly pbrOverrides: GarmentPbrOverridesState;
-  readonly textures: GarmentTexturesState;
-  readonly prints: readonly GarmentPrintLayer[];
-  readonly pattern: GarmentPatternState | null;
+export type DesignHistorySnapshot = DesignStateSnapshot;
+
+export interface ExecutedActionAudit {
+  readonly type: string;
+  readonly source: DesignActionSource;
+  readonly revision: number;
 }
 
 export interface StudioSessionState {
   /** Monotonic revision counter incremented by validated design actions. */
   readonly revision: number;
   readonly savedRevision: number;
-  /** Undo/redo history depth and serializable design snapshots (P07-T002/P07-T003). */
+  /** Undo/redo history depth and serializable design snapshots (P07-T002/P07-T008). */
   readonly undoCount: number;
   readonly redoCount: number;
   readonly isDirty: boolean;
@@ -88,31 +90,48 @@ export interface StudioSessionState {
   readonly uploadedPatternAssets: readonly PatternAssetRecord[];
   readonly historyPast: readonly DesignHistorySnapshot[];
   readonly historyFuture: readonly DesignHistorySnapshot[];
+  readonly lastAction: ExecutedActionAudit | null;
 }
 
 export interface StudioSessionActions {
-  /** Stub mutation for shell testing until P07-T008 completes full action executor. */
+  /** Stub mutation retained for P05 shell tests. */
   readonly recordStubEdit: () => void;
-  /** Applies validated `set_color` / `reset_color` action with undo snapshot tracking. */
+  /**
+   * Centralized design action execution entry point (`P07-T008`, `FR-DESIGN-001`, `FR-AI-001`).
+   * Both manual UI controls and approved AI proposals execute through this single validated path.
+   */
+  readonly executeAction: (
+    action: ExecutableDesignAction,
+    context?: Omit<DesignActionExecutionContext, 'currentRevision'>,
+  ) => DesignActionExecutionResult;
+  /**
+   * Executes a multi-action batch atomically (e.g., an approved AI proposal) with optimistic
+   * revision checking and single-step undo snapshot recording.
+   */
+  readonly executeActions: (
+    actions: readonly ExecutableDesignAction[],
+    context?: Omit<DesignActionExecutionContext, 'currentRevision'>,
+  ) => DesignActionBatchExecutionResult;
+  /** Applies validated `set_color` / `reset_color` action via the centralized executor. */
   readonly applyColorAction: (
     action: ColorAction,
     supportedRegions?: readonly ApiGarmentRegionId[],
   ) => ColorActionExecutionResult;
   /** Updates base garment color with strict HEX validation and undo snapshot tracking. */
   readonly applyBaseColor: (color: string) => ColorActionExecutionResult;
-  /** Applies validated `set_material` / `reset_material` action preserving unrelated layers. */
+  /** Applies validated `set_material` / `reset_material` action via the centralized executor. */
   readonly applyMaterialAction: (
     action: MaterialAction,
     supportedRegions?: readonly ApiGarmentRegionId[],
   ) => MaterialActionExecutionResult;
   /** Updates base garment fabric material from the catalog with undo snapshot tracking. */
   readonly applyBaseMaterial: (materialId: string) => MaterialActionExecutionResult;
-  /** Applies validated `set_material_properties` PBR overrides with undo snapshot tracking. */
+  /** Applies validated `set_material_properties` PBR overrides via the centralized executor. */
   readonly applyMaterialPropertiesAction: (
     action: SetMaterialPropertiesAction,
     supportedRegions?: readonly ApiGarmentRegionId[],
   ) => PbrActionExecutionResult;
-  /** Applies validated physical texture actions (`set_texture`, `set_texture_scale`, `set_texture_repeat`, `set_normal_scale`, `remove_texture`). */
+  /** Applies validated physical texture actions via the centralized executor. */
   readonly applyTextureAction: (
     action: TextureAction,
     supportedRegions?: readonly ApiGarmentRegionId[],
@@ -120,13 +139,13 @@ export interface StudioSessionActions {
   ) => TextureActionExecutionResult;
   /** Registers a validated user-uploaded image asset for localized print placement. */
   readonly registerUploadedPrintAsset: (asset: PrintAssetRecord) => void;
-  /** Applies validated localized print actions (`add_print`..`remove_print`) with undo tracking. */
+  /** Applies validated localized print actions via the centralized executor. */
   readonly applyPrintAction: (action: PrintAction) => PrintActionExecutionResult;
   /** Removes uploaded print assets no longer referenced by any active print layer. */
   readonly cleanupOrphanPrintAssets: () => readonly string[];
   /** Registers a validated user-uploaded seamless pattern image asset. */
   readonly registerUploadedPatternAsset: (asset: PatternAssetRecord) => void;
-  /** Applies validated full-surface pattern actions (`set_pattern`..`remove_pattern`) with undo tracking. */
+  /** Applies validated full-surface pattern actions via the centralized executor. */
   readonly applyPatternAction: (action: PatternAction) => PatternActionExecutionResult;
   /** Removes uploaded pattern assets no longer referenced by the active pattern. */
   readonly cleanupOrphanPatternAssets: () => readonly string[];
@@ -152,6 +171,29 @@ function captureSnapshot(state: StudioSessionState): DesignHistorySnapshot {
   };
 }
 
+function buildExecutionContext(
+  state: StudioSessionState,
+  overrides?: Omit<DesignActionExecutionContext, 'currentRevision'>,
+): DesignActionExecutionContext {
+  return {
+    source: overrides?.source ?? 'manual',
+    expectedRevision: overrides?.expectedRevision,
+    currentRevision: state.revision,
+    supportedRegions: overrides?.supportedRegions,
+    availableTextureAssetIds:
+      overrides?.availableTextureAssetIds ?? DEFAULT_PHYSICAL_TEXTURE_ASSET_IDS,
+    availablePrintAssetIds: overrides?.availablePrintAssetIds ?? [
+      ...STARTER_PRINT_ASSETS.map((a) => a.id),
+      ...state.uploadedPrintAssets.map((a) => a.id),
+    ],
+    availablePatternAssetIds: overrides?.availablePatternAssetIds ?? [
+      ...CATALOG_PATTERN_ASSETS.map((a) => a.id),
+      ...state.uploadedPatternAssets.map((a) => a.id),
+    ],
+    supportedPrintPositions: overrides?.supportedPrintPositions,
+  };
+}
+
 /**
  * Zustand store for editor history, save shell controls, and serializable design customization
  * state (ADR-004). Never stores Three.js objects or DOM refs.
@@ -173,6 +215,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
   uploadedPatternAssets: [],
   historyPast: [],
   historyFuture: [],
+  lastAction: null,
 
   recordStubEdit: () =>
     set((state) => {
@@ -187,25 +230,87 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       };
     }),
 
-  applyColorAction: (action, supportedRegions = COLOR_CUSTOMIZATION_REGIONS) => {
+  executeAction: (action, context) => {
     const current = get();
-    const result = executeColorAction(current.colors, action, supportedRegions);
+    const snapshot = captureSnapshot(current);
+    const result = executeDesignAction(snapshot, action, buildExecutionContext(current, context));
     if (!result.ok) {
       return result;
     }
+
     const nextRevision = current.revision + 1;
     const isDirty = nextRevision !== current.savedRevision;
     set({
-      colors: result.state,
-      historyPast: [...current.historyPast, captureSnapshot(current)],
+      colors: result.state.colors,
+      materials: result.state.materials,
+      pbrOverrides: result.state.pbrOverrides,
+      textures: result.state.textures,
+      prints: result.state.prints,
+      pattern: result.state.pattern,
+      historyPast: [...current.historyPast, snapshot],
       historyFuture: [],
       revision: nextRevision,
       undoCount: current.undoCount + 1,
       redoCount: 0,
       isDirty,
       saveStatus: isDirty ? 'unsaved' : 'saved',
+      lastAction: {
+        type: result.actionType,
+        source: result.source,
+        revision: nextRevision,
+      },
     });
     return result;
+  },
+
+  executeActions: (actions, context) => {
+    const current = get();
+    const snapshot = captureSnapshot(current);
+    const result = executeDesignActionBatch(
+      snapshot,
+      actions,
+      buildExecutionContext(current, context),
+    );
+    if (!result.ok) {
+      return result;
+    }
+
+    const nextRevision = current.revision + 1;
+    const isDirty = nextRevision !== current.savedRevision;
+    set({
+      colors: result.state.colors,
+      materials: result.state.materials,
+      pbrOverrides: result.state.pbrOverrides,
+      textures: result.state.textures,
+      prints: result.state.prints,
+      pattern: result.state.pattern,
+      historyPast: [...current.historyPast, snapshot],
+      historyFuture: [],
+      revision: nextRevision,
+      undoCount: current.undoCount + 1,
+      redoCount: 0,
+      isDirty,
+      saveStatus: isDirty ? 'unsaved' : 'saved',
+      lastAction: {
+        type: result.actionTypes[result.actionTypes.length - 1] ?? 'batch',
+        source: result.source,
+        revision: nextRevision,
+      },
+    });
+    return result;
+  },
+
+  applyColorAction: (action, supportedRegions = COLOR_CUSTOMIZATION_REGIONS) => {
+    const result = get().executeAction(action, { supportedRegions });
+    if (!result.ok) {
+      return {
+        ok: false,
+        state: result.state.colors,
+        code: result.code === 'UNSUPPORTED_REGION' ? 'UNSUPPORTED_REGION' : 'VALIDATION_ERROR',
+        message: result.message,
+      };
+    }
+    return { ok: true, state: result.state.colors };
   },
 
   applyBaseColor: (color) => {
@@ -225,34 +330,25 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       redoCount: 0,
       isDirty,
       saveStatus: isDirty ? 'unsaved' : 'saved',
+      lastAction: { type: 'set_color', source: 'manual', revision: nextRevision },
     });
     return result;
   },
 
   applyMaterialAction: (action, supportedRegions = MATERIAL_CUSTOMIZATION_REGIONS) => {
-    const current = get();
-    const result = executeMaterialAction(current.materials, action, supportedRegions);
+    const result = get().executeAction(action, { supportedRegions });
     if (!result.ok) {
-      return result;
+      return {
+        ok: false,
+        state: result.state.materials,
+        code:
+          result.code === 'UNSUPPORTED_REGION' || result.code === 'INVALID_MATERIAL_ID'
+            ? result.code
+            : 'INVALID_MATERIAL_ID',
+        message: result.message,
+      };
     }
-    const nextPbrOverrides =
-      action.type === 'reset_material'
-        ? resetRegionPbrOverrides(current.pbrOverrides, action.region)
-        : current.pbrOverrides;
-    const nextRevision = current.revision + 1;
-    const isDirty = nextRevision !== current.savedRevision;
-    set({
-      materials: result.state,
-      pbrOverrides: nextPbrOverrides,
-      historyPast: [...current.historyPast, captureSnapshot(current)],
-      historyFuture: [],
-      revision: nextRevision,
-      undoCount: current.undoCount + 1,
-      redoCount: 0,
-      isDirty,
-      saveStatus: isDirty ? 'unsaved' : 'saved',
-    });
-    return result;
+    return { ok: true, state: result.state.materials };
   },
 
   applyBaseMaterial: (materialId) => {
@@ -272,33 +368,28 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       redoCount: 0,
       isDirty,
       saveStatus: isDirty ? 'unsaved' : 'saved',
+      lastAction: { type: 'set_material', source: 'manual', revision: nextRevision },
     });
     return result;
   },
 
   applyMaterialPropertiesAction: (action, supportedRegions = MATERIAL_CUSTOMIZATION_REGIONS) => {
-    const current = get();
-    const result = executeSetMaterialPropertiesAction(
-      current.pbrOverrides,
-      action,
-      supportedRegions,
-    );
+    const result = get().executeAction(action, { supportedRegions });
     if (!result.ok) {
-      return result;
+      return {
+        ok: false,
+        state: result.state.pbrOverrides,
+        code:
+          result.code === 'UNSUPPORTED_REGION' ||
+          result.code === 'VALUE_OUT_OF_RANGE' ||
+          result.code === 'UNSUPPORTED_OPERATION' ||
+          result.code === 'VALIDATION_ERROR'
+            ? result.code
+            : 'VALIDATION_ERROR',
+        message: result.message,
+      };
     }
-    const nextRevision = current.revision + 1;
-    const isDirty = nextRevision !== current.savedRevision;
-    set({
-      pbrOverrides: result.state,
-      historyPast: [...current.historyPast, captureSnapshot(current)],
-      historyFuture: [],
-      revision: nextRevision,
-      undoCount: current.undoCount + 1,
-      redoCount: 0,
-      isDirty,
-      saveStatus: isDirty ? 'unsaved' : 'saved',
-    });
-    return result;
+    return { ok: true, state: result.state.pbrOverrides };
   },
 
   applyTextureAction: (
@@ -306,24 +397,25 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     supportedRegions = MATERIAL_CUSTOMIZATION_REGIONS,
     validAssetIds = DEFAULT_PHYSICAL_TEXTURE_ASSET_IDS,
   ) => {
-    const current = get();
-    const result = executeTextureAction(current.textures, action, supportedRegions, validAssetIds);
-    if (!result.ok) {
-      return result;
-    }
-    const nextRevision = current.revision + 1;
-    const isDirty = nextRevision !== current.savedRevision;
-    set({
-      textures: result.state,
-      historyPast: [...current.historyPast, captureSnapshot(current)],
-      historyFuture: [],
-      revision: nextRevision,
-      undoCount: current.undoCount + 1,
-      redoCount: 0,
-      isDirty,
-      saveStatus: isDirty ? 'unsaved' : 'saved',
+    const result = get().executeAction(action, {
+      supportedRegions,
+      availableTextureAssetIds: validAssetIds,
     });
-    return result;
+    if (!result.ok) {
+      return {
+        ok: false,
+        state: result.state.textures,
+        code:
+          result.code === 'UNSUPPORTED_REGION' ||
+          result.code === 'INVALID_ASSET_ID' ||
+          result.code === 'VALUE_OUT_OF_RANGE' ||
+          result.code === 'VALIDATION_ERROR'
+            ? result.code
+            : 'VALIDATION_ERROR',
+        message: result.message,
+      };
+    }
+    return { ok: true, state: result.state.textures };
   },
 
   registerUploadedPrintAsset: (asset) =>
@@ -335,28 +427,23 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     })),
 
   applyPrintAction: (action) => {
-    const current = get();
-    const availableAssetIds = [
-      ...STARTER_PRINT_ASSETS.map((a) => a.id),
-      ...current.uploadedPrintAssets.map((a) => a.id),
-    ];
-    const result = executePrintAction(current.prints, action, availableAssetIds);
+    const result = get().executeAction(action);
     if (!result.ok) {
-      return result;
+      return {
+        ok: false,
+        prints: result.state.prints,
+        code:
+          result.code === 'INVALID_ASSET_ID' ||
+          result.code === 'UNSUPPORTED_REGION' ||
+          result.code === 'VALUE_OUT_OF_RANGE' ||
+          result.code === 'NOT_FOUND' ||
+          result.code === 'VALIDATION_ERROR'
+            ? result.code
+            : 'VALIDATION_ERROR',
+        message: result.message,
+      };
     }
-    const nextRevision = current.revision + 1;
-    const isDirty = nextRevision !== current.savedRevision;
-    set({
-      prints: result.prints,
-      historyPast: [...current.historyPast, captureSnapshot(current)],
-      historyFuture: [],
-      revision: nextRevision,
-      undoCount: current.undoCount + 1,
-      redoCount: 0,
-      isDirty,
-      saveStatus: isDirty ? 'unsaved' : 'saved',
-    });
-    return result;
+    return { ok: true, prints: result.state.prints, printId: result.printId };
   },
 
   cleanupOrphanPrintAssets: () => {
@@ -381,28 +468,22 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     })),
 
   applyPatternAction: (action) => {
-    const current = get();
-    const availableAssetIds = [
-      ...CATALOG_PATTERN_ASSETS.map((a) => a.id),
-      ...current.uploadedPatternAssets.map((a) => a.id),
-    ];
-    const result = executePatternAction(current.pattern, action, availableAssetIds);
+    const result = get().executeAction(action);
     if (!result.ok) {
-      return result;
+      return {
+        ok: false,
+        pattern: result.state.pattern,
+        code:
+          result.code === 'INVALID_ASSET_ID' ||
+          result.code === 'VALUE_OUT_OF_RANGE' ||
+          result.code === 'NOT_FOUND' ||
+          result.code === 'VALIDATION_ERROR'
+            ? result.code
+            : 'VALIDATION_ERROR',
+        message: result.message,
+      };
     }
-    const nextRevision = current.revision + 1;
-    const isDirty = nextRevision !== current.savedRevision;
-    set({
-      pattern: result.pattern,
-      historyPast: [...current.historyPast, captureSnapshot(current)],
-      historyFuture: [],
-      revision: nextRevision,
-      undoCount: current.undoCount + 1,
-      redoCount: 0,
-      isDirty,
-      saveStatus: isDirty ? 'unsaved' : 'saved',
-    });
-    return result;
+    return { ok: true, pattern: result.state.pattern };
   },
 
   cleanupOrphanPatternAssets: () => {
@@ -518,6 +599,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       uploadedPrintAssets: [],
       pattern: INITIAL_GARMENT_PATTERN,
       uploadedPatternAssets: [],
+      lastAction: null,
       isDirty: false,
       saveStatus: 'saved',
     })),

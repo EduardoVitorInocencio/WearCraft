@@ -23,7 +23,7 @@ Status: TODO | Owner: Antigravity | Milestone: P09 proposed; GitHub milestone no
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P09-T001](P09-T001.md) | Complete desktop, tablet and mobile interactions | TODO | [P08-T008](P08-T008.md) | Antigravity | [#36](https://github.com/EduardoVitorInocencio/WearCraft/issues/36) |
+| [P09-T001](P09-T001.md) | Complete desktop, tablet and mobile interactions | TODO | [P08-T008](../P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/P08-T008.md) | Antigravity | [#36](https://github.com/EduardoVitorInocencio/WearCraft/issues/36) |
 | [P09-T002](P09-T002.md) | Audit accessibility and localization | TODO | [P09-T001](P09-T001.md) | Antigravity | [#37](https://github.com/EduardoVitorInocencio/WearCraft/issues/37) |
 | [P09-T003](P09-T003.md) | Measure rendering and asset performance | TODO | [P09-T002](P09-T002.md) | Antigravity | [#38](https://github.com/EduardoVitorInocencio/WearCraft/issues/38) |
 | [P09-T004](P09-T004.md) | Validate complete mocked frontend milestone | TODO | [P09-T003](P09-T003.md) | Antigravity | [#39](https://github.com/EduardoVitorInocencio/WearCraft/issues/39) |

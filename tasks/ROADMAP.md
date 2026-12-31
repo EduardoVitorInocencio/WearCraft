@@ -12,7 +12,7 @@ No AI capability is available until its underlying manual customization operatio
 
 ## Backlog summary
 
-Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation (two IN_REVIEW, one BLOCKED, one DONE). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. No implementation task is DONE. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; pending decisions remain blockers.
+Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation (one IN_REVIEW, one BLOCKED, two DONE). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. No implementation task is DONE. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; pending decisions remain blockers.
 
 | Phase | Tasks | Phase file |
 | --- | ---: | --- |
@@ -42,7 +42,7 @@ Objective/scope: approved documentation. Prerequisites: brief and repo. Delivera
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P00-T001](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T001.md) | Review master and detailed specifications | IN_REVIEW | None | Codex | [#1](https://github.com/EduardoVitorInocencio/WearCraft/issues/1) |
+| [P00-T001](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T001.md) | Review master and detailed specifications | DONE | None | Codex | [#1](https://github.com/EduardoVitorInocencio/WearCraft/issues/1) |
 | [P00-T002](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T002.md) | Resolve reference and architecture decisions | BLOCKED | P00-T001; human review of assets and ADRs | Codex and human developer | [#2](https://github.com/EduardoVitorInocencio/WearCraft/issues/2) |
 | [P00-T003](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T003.md) | Validate scaffold and scoped agent instructions | IN_REVIEW | P00-T001 | Codex | [#3](https://github.com/EduardoVitorInocencio/WearCraft/issues/3) |
 | [P00-T004](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T004.md) | Reconcile frontend planning and AI capability traceability | DONE | P00-T003 review evidence | Codex | [#95](https://github.com/EduardoVitorInocencio/WearCraft/issues/95) |

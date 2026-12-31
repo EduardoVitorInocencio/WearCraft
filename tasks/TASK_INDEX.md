@@ -8,7 +8,7 @@ Phase renumbering (P01–P09): P01 unchanged; P02 = Frontend Setup & Dependencie
 
 | Task | Title | Phase file | Status | Depends on | Owner | Issue |
 | --- | --- | --- | --- | --- | --- | --- |
-| [P00-T001](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T001.md) | Review master and detailed specifications | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) | IN_REVIEW | None | Codex | [#1](https://github.com/EduardoVitorInocencio/WearCraft/issues/1) |
+| [P00-T001](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T001.md) | Review master and detailed specifications | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) | DONE | None | Codex | [#1](https://github.com/EduardoVitorInocencio/WearCraft/issues/1) |
 | [P00-T002](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T002.md) | Resolve reference and architecture decisions | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) | BLOCKED | P00-T001 | Codex and human developer | [#2](https://github.com/EduardoVitorInocencio/WearCraft/issues/2) |
 | [P00-T003](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T003.md) | Validate scaffold and scoped agent instructions | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) | IN_REVIEW | P00-T001 | Codex | [#3](https://github.com/EduardoVitorInocencio/WearCraft/issues/3) |
 | [P00-T004](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T004.md) | Reconcile frontend planning and AI capability traceability | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) | DONE | P00-T003 review evidence | Codex | [#95](https://github.com/EduardoVitorInocencio/WearCraft/issues/95) |

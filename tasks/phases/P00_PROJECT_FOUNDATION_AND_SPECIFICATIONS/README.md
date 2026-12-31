@@ -22,7 +22,7 @@ Status: IN_REVIEW | Owner: Codex and human developer | Milestone: P00 proposed; 
 
 | Task | Title | Status | Dependencies | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P00-T001](P00-T001.md) | Review master and detailed specifications | IN_REVIEW | None | Codex | [#1](https://github.com/EduardoVitorInocencio/WearCraft/issues/1) |
+| [P00-T001](P00-T001.md) | Review master and detailed specifications | DONE | None | Codex | [#1](https://github.com/EduardoVitorInocencio/WearCraft/issues/1) |
 | [P00-T002](P00-T002.md) | Resolve reference and architecture decisions | BLOCKED | P00-T001; human review of assets and ADRs | Codex and human developer | [#2](https://github.com/EduardoVitorInocencio/WearCraft/issues/2) |
 | [P00-T003](P00-T003.md) | Validate scaffold and scoped agent instructions | IN_REVIEW | [P00-T001](P00-T001.md) | Codex | [#3](https://github.com/EduardoVitorInocencio/WearCraft/issues/3) |
 | [P00-T004](P00-T004.md) | Reconcile frontend planning and AI capability traceability | DONE | P00-T003 review evidence | Codex | [#95](https://github.com/EduardoVitorInocencio/WearCraft/issues/95) |

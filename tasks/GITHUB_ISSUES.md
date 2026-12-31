@@ -45,7 +45,7 @@ The Issue number in this historical table identifies the original discussion. Sp
 
 | Task | Issue | URL | Task status |
 | --- | --- | --- | --- |
-| P00-T001 | #1 | https://github.com/EduardoVitorInocencio/WearCraft/issues/1 | IN_REVIEW |
+| P00-T001 | #1 | https://github.com/EduardoVitorInocencio/WearCraft/issues/1 | DONE (Issue closed) |
 | P00-T002 | #2 | https://github.com/EduardoVitorInocencio/WearCraft/issues/2 | BLOCKED |
 | P00-T003 | #3 | https://github.com/EduardoVitorInocencio/WearCraft/issues/3 | IN_REVIEW |
 | P00-T004 | #95 | https://github.com/EduardoVitorInocencio/WearCraft/issues/95 | DONE (Issue closed) |

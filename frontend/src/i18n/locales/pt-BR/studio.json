@@ -113,6 +113,30 @@
       "resetRegion": "Redefinir material da região",
       "resetAll": "Redefinir todos os materiais"
     },
+    "printPanel": {
+      "starterTitle": "Ícones prontos",
+      "clickToPlaceHint": "Clique diretamente na camiseta 3D para mover a estampa ativa.",
+      "armedUploadHint": "Imagem pronta — clique em qualquer ponto da camiseta 3D para aplicar.",
+      "uploadLabel": "Enviar imagem própria",
+      "uploadHint": "PNG, JPEG ou WebP de até 10 MB.",
+      "uploadErrorTitle": "Erro no envio da imagem",
+      "applyUpload": "Aplicar estampa",
+      "replaceActive": "Substituir ativa",
+      "createWithAi": "Criar estampa com IA",
+      "placementLabel": "Lado da estampa",
+      "positions": {
+        "front_center": "Frente",
+        "back_center": "Costas"
+      },
+      "activePrintsTitle": "Estampas aplicadas ({{count}})",
+      "scale": "Tamanho da estampa",
+      "offsetX": "Posição horizontal (X)",
+      "offsetY": "Posição vertical (Y)",
+      "centerPosition": "Centralizar",
+      "rotation": "Rotação da estampa",
+      "visible": "Visível",
+      "remove": "Remover"
+    },
     "garmentLabel": "Camiseta vista de {{angle}}",
     "temporary": "Prévia temporária",
     "replacement": "A visualização 3D substituirá esta prévia na P06.",
@@ -153,7 +177,7 @@
       },
       "prints": {
         "title": "Estampas",
-        "summary": "O posicionamento e envio de estampas chegam na P07."
+        "summary": "Aplique um ícone pronto, envie sua imagem PNG/JPEG/WebP ou peça ao assistente de IA para criar uma."
       },
       "patterns": { "title": "Padrões", "summary": "Os ajustes de padrões chegam na P07." },
       "lighting": {

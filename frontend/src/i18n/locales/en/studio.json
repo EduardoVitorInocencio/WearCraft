@@ -113,6 +113,30 @@
       "resetRegion": "Reset region material",
       "resetAll": "Reset all materials"
     },
+    "printPanel": {
+      "starterTitle": "Starter graphics",
+      "clickToPlaceHint": "Click directly on the 3D T-shirt to move the active print.",
+      "armedUploadHint": "Image ready — click anywhere on the 3D T-shirt to place it.",
+      "uploadLabel": "Upload custom image",
+      "uploadHint": "PNG, JPEG, or WebP up to 10 MB.",
+      "uploadErrorTitle": "Invalid image upload",
+      "applyUpload": "Add print",
+      "replaceActive": "Replace active",
+      "createWithAi": "Create custom print with AI",
+      "placementLabel": "Print placement",
+      "positions": {
+        "front_center": "Front",
+        "back_center": "Back"
+      },
+      "activePrintsTitle": "Applied prints ({{count}})",
+      "scale": "Print size",
+      "offsetX": "Horizontal position (X)",
+      "offsetY": "Vertical position (Y)",
+      "centerPosition": "Center",
+      "rotation": "Print rotation",
+      "visible": "Visible",
+      "remove": "Remove"
+    },
     "garmentLabel": "T-shirt {{angle}} view",
     "temporary": "Temporary preview",
     "replacement": "The 3D garment viewport replaces this preview in P06.",
@@ -151,7 +175,10 @@
         "title": "Materials",
         "summary": "Select a catalog fabric (Cotton, Ribbed knit, or Piqué) for the whole garment or a specific region."
       },
-      "prints": { "title": "Prints", "summary": "Print placement and upload arrive in P07." },
+      "prints": {
+        "title": "Prints",
+        "summary": "Stamp a starter emblem, upload your own PNG/JPEG/WebP artwork, or ask the AI assistant to generate one."
+      },
       "patterns": { "title": "Patterns", "summary": "Pattern settings arrive in P07." },
       "lighting": {
         "title": "Lighting",

@@ -5,10 +5,12 @@ import { MockAccountCard, PreferencesControls } from '../../features/account/ind
 import {
   ColorCustomizationPanel,
   MaterialCatalogPanel,
+  PrintsCustomizationPanel,
   RegionSelectorPanel,
   resolveEffectiveRegionColors,
   resolveEffectiveRegionMaterials,
   resolveEffectiveRegionPbr,
+  STARTER_PRINT_ASSETS,
 } from '../../features/customization/index.ts';
 import {
   applyCameraCommand,
@@ -24,6 +26,7 @@ import {
   type GarmentRegionId,
   type GarmentSceneFacadeProps,
   type LightingPresetId,
+  type SurfacePrintHit,
 } from '../../rendering/index.ts';
 import { useStudioSessionStore } from '../../store/index.ts';
 import {
@@ -159,6 +162,8 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
   const garmentRecord = getActiveGarmentRecord('tshirt');
   const regionCatalog = useMemo(() => buildGarmentRegionCatalog(garmentRecord), [garmentRecord]);
   const [selectedRegion, setSelectedRegion] = useState<GarmentRegionId | null>(null);
+  const [selectedPrintId, setSelectedPrintId] = useState<string | null>(null);
+  const [armedPrintAssetId, setArmedPrintAssetId] = useState<string | null>(null);
   const [cameraState, setCameraState] = useState<CameraViewState>(DEFAULT_CAMERA_STATE);
   const [lightingPreset, setLightingPreset] = useState<LightingPresetId>(
     DEFAULT_LIGHTING_PRESET_ID,
@@ -197,6 +202,50 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
   const materials = useStudioSessionStore((state) => state.materials);
   const pbrOverrides = useStudioSessionStore((state) => state.pbrOverrides);
   const textures = useStudioSessionStore((state) => state.textures);
+  const prints = useStudioSessionStore((state) => state.prints);
+  const uploadedPrintAssets = useStudioSessionStore((state) => state.uploadedPrintAssets);
+  const applyPrintAction = useStudioSessionStore((state) => state.applyPrintAction);
+  const allPrintAssets = useMemo(
+    () => [...STARTER_PRINT_ASSETS, ...uploadedPrintAssets],
+    [uploadedPrintAssets],
+  );
+  const activePrintId = useMemo(
+    () =>
+      prints.find((p) => p.id === selectedPrintId)?.id ??
+      (prints.length > 0 ? prints[prints.length - 1].id : null),
+    [prints, selectedPrintId],
+  );
+  const isPrintPlacementActive =
+    activePanel === 'prints' && Boolean(armedPrintAssetId || activePrintId);
+
+  const handlePlacePrintAtSurface = useCallback(
+    (hit: SurfacePrintHit) => {
+      if (armedPrintAssetId) {
+        const res = applyPrintAction({
+          type: 'add_print',
+          assetId: armedPrintAssetId,
+          position: hit.position,
+          offsetX: hit.offsetX,
+          offsetY: hit.offsetY,
+        });
+        if (res.ok && res.printId) {
+          setSelectedPrintId(res.printId);
+          setArmedPrintAssetId(null);
+        }
+        return;
+      }
+      if (activePrintId) {
+        applyPrintAction({
+          type: 'set_print_position',
+          printId: activePrintId,
+          position: hit.position,
+          offsetX: hit.offsetX,
+          offsetY: hit.offsetY,
+        });
+      }
+    },
+    [activePrintId, applyPrintAction, armedPrintAssetId],
+  );
   const effectiveRegionColors = useMemo(() => resolveEffectiveRegionColors(colors), [colors]);
   const effectiveRegionMaterials = useMemo(
     () => resolveEffectiveRegionMaterials(materials),
@@ -489,6 +538,10 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
                 regionMaterials={effectiveRegionMaterials}
                 regionPbr={effectiveRegionPbr}
                 regionTextures={textures}
+                prints={prints}
+                printAssets={allPrintAssets}
+                printPlacementActive={isPrintPlacementActive}
+                onPlacePrintAtSurface={handlePlacePrintAtSurface}
                 onSelectRegion={handleSelectRegion}
                 cameraState={cameraState}
                 onCameraCommand={handleCameraCommand}
@@ -575,6 +628,14 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
                         : null
                     }
                     onSelectRegion={handleSelectRegion}
+                  />
+                ) : activePanel === 'prints' ? (
+                  <PrintsCustomizationPanel
+                    selectedPrintId={selectedPrintId}
+                    onSelectPrintId={setSelectedPrintId}
+                    armedAssetId={armedPrintAssetId}
+                    onArmAssetId={setArmedPrintAssetId}
+                    onOpenAssistant={() => selectPanel('assistant')}
                   />
                 ) : activePanel === 'preferences' ? (
                   <div className="flex flex-col gap-3">

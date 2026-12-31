@@ -45,117 +45,803 @@ components:
       type: object
       required: [id, type, availableRegions]
       properties:
-        id: {$ref: '#/components/schemas/Id'}
-        type: {type: string, enum: [tshirt]}
+        id:
+          $ref: '#/components/schemas/Id'
+        type:
+          type: string
+          enum: [tshirt]
+          example: tshirt
         availableRegions:
           type: array
-          items: {type: string, enum: [body, collar, sleeves]}
+          items:
+            type: string
+            enum: [body, collar, sleeves]
+          example: [body, collar, sleeves]
+      example:
+        id: 'garment-tshirt-001'
+        type: tshirt
+        availableRegions: [body, collar, sleeves]
+
     Material:
       type: object
       required: [id, name]
       properties:
-        id: {$ref: '#/components/schemas/Id'}
-        name: {type: string}
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          example: cotton
+      example:
+        id: 'material-cotton'
+        name: cotton
+
     DesignConfiguration:
       type: object
       required: [schemaVersion, garmentId, regions, prints]
       properties:
-        schemaVersion: {type: string, const: '1.0'}
-        garmentId: {$ref: '#/components/schemas/Id'}
+        schemaVersion:
+          type: string
+          const: '1.0'
+          example: '1.0'
+        garmentId:
+          $ref: '#/components/schemas/Id'
         regions:
           type: object
           additionalProperties:
             type: object
             properties:
-              color: {type: string, pattern: '^#[0-9A-Fa-f]{6}$'}
-              materialId: {type: string}
-        pattern: {type: [object, 'null'], additionalProperties: true}
-        prints: {type: array, items: {type: object, additionalProperties: true}}
+              color:
+                type: string
+                pattern: '^#[0-9A-Fa-f]{6}$'
+                example: '#B96C52'
+              materialId:
+                type: string
+                example: 'material-cotton'
+            additionalProperties: false
+        pattern:
+          type: [object, 'null']
+          additionalProperties: true
+          example: null
+        prints:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+          example: []
+      example:
+        schemaVersion: '1.0'
+        garmentId: 'garment-tshirt-001'
+        regions:
+          body:
+            color: '#B96C52'
+            materialId: 'material-cotton'
+          collar:
+            color: '#153D32'
+            materialId: 'material-cotton'
+          sleeves:
+            color: '#B96C52'
+            materialId: 'material-cotton'
+        pattern: null
+        prints: []
     Design:
       type: object
       required: [id, name, revision, configuration]
       properties:
-        id: {$ref: '#/components/schemas/Id'}
-        name: {type: string, minLength: 1, maxLength: 120}
-        revision: {type: integer, minimum: 1}
-        configuration: {$ref: '#/components/schemas/DesignConfiguration'}
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+          example: 'My Terracotta T-Shirt'
+        revision:
+          type: integer
+          minimum: 1
+          example: 2
+        configuration:
+          $ref: '#/components/schemas/DesignConfiguration'
+      example:
+        id: 'design-001'
+        name: 'My Terracotta T-Shirt'
+        revision: 2
+        configuration:
+          schemaVersion: '1.0'
+          garmentId: 'garment-tshirt-001'
+          regions:
+            body:
+              color: '#B96C52'
+              materialId: 'material-cotton'
+            collar:
+              color: '#153D32'
+              materialId: 'material-cotton'
+            sleeves:
+              color: '#B96C52'
+              materialId: 'material-cotton'
+          pattern: null
+          prints: []
+
     DesignInput:
       type: object
       required: [name, configuration]
       properties:
-        name: {type: string, minLength: 1, maxLength: 120}
-        expectedRevision: {type: integer, minimum: 1}
-        configuration: {$ref: '#/components/schemas/DesignConfiguration'}
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+          example: 'My Terracotta T-Shirt'
+        expectedRevision:
+          type: integer
+          minimum: 1
+          example: 1
+        configuration:
+          $ref: '#/components/schemas/DesignConfiguration'
+      example:
+        name: 'My Terracotta T-Shirt'
+        expectedRevision: 1
+        configuration:
+          schemaVersion: '1.0'
+          garmentId: 'garment-tshirt-001'
+          regions:
+            body:
+              color: '#B96C52'
+              materialId: 'material-cotton'
+            collar:
+              color: '#153D32'
+              materialId: 'material-cotton'
+            sleeves:
+              color: '#B96C52'
+              materialId: 'material-cotton'
+          pattern: null
+          prints: []
+
     Asset:
       type: object
       required: [id, mime, sizeBytes]
       properties:
-        id: {$ref: '#/components/schemas/Id'}
-        mime: {type: string}
-        sizeBytes: {type: integer, minimum: 1}
+        id:
+          $ref: '#/components/schemas/Id'
+        mime:
+          type: string
+          example: 'image/png'
+        sizeBytes:
+          type: integer
+          minimum: 1
+          example: 1048576
+      example:
+        id: 'asset-print-001'
+        mime: 'image/png'
+        sizeBytes: 1048576
     DesignAction:
+      discriminator:
+        propertyName: type
+        mapping:
+          set_color: '#/components/schemas/SetColorAction'
+          reset_color: '#/components/schemas/ResetColorAction'
+          set_material: '#/components/schemas/SetMaterialAction'
+          reset_material: '#/components/schemas/ResetMaterialAction'
+          set_material_properties: '#/components/schemas/SetMaterialPropertiesAction'
+          set_texture: '#/components/schemas/SetTextureAction'
+          set_texture_scale: '#/components/schemas/SetTextureScaleAction'
+          set_texture_repeat: '#/components/schemas/SetTextureRepeatAction'
+          set_normal_scale: '#/components/schemas/SetNormalScaleAction'
+          remove_texture: '#/components/schemas/RemoveTextureAction'
+          add_print: '#/components/schemas/AddPrintAction'
+          replace_print: '#/components/schemas/ReplacePrintAction'
+          set_print_position: '#/components/schemas/SetPrintPositionAction'
+          set_print_scale: '#/components/schemas/SetPrintScaleAction'
+          set_print_rotation: '#/components/schemas/SetPrintRotationAction'
+          set_print_visibility: '#/components/schemas/SetPrintVisibilityAction'
+          remove_print: '#/components/schemas/RemovePrintAction'
+          set_pattern: '#/components/schemas/SetPatternAction'
+          set_pattern_repeat: '#/components/schemas/SetPatternRepeatAction'
+          set_pattern_scale: '#/components/schemas/SetPatternScaleAction'
+          set_pattern_rotation: '#/components/schemas/SetPatternRotationAction'
+          remove_pattern: '#/components/schemas/RemovePatternAction'
+          reset_design: '#/components/schemas/ResetDesignAction'
+          reset_region: '#/components/schemas/ResetRegionAction'
+          reset_property: '#/components/schemas/ResetPropertyAction'
+      oneOf:
+        - $ref: '#/components/schemas/SetColorAction'
+        - $ref: '#/components/schemas/ResetColorAction'
+        - $ref: '#/components/schemas/SetMaterialAction'
+        - $ref: '#/components/schemas/ResetMaterialAction'
+        - $ref: '#/components/schemas/SetMaterialPropertiesAction'
+        - $ref: '#/components/schemas/SetTextureAction'
+        - $ref: '#/components/schemas/SetTextureScaleAction'
+        - $ref: '#/components/schemas/SetTextureRepeatAction'
+        - $ref: '#/components/schemas/SetNormalScaleAction'
+        - $ref: '#/components/schemas/RemoveTextureAction'
+        - $ref: '#/components/schemas/AddPrintAction'
+        - $ref: '#/components/schemas/ReplacePrintAction'
+        - $ref: '#/components/schemas/SetPrintPositionAction'
+        - $ref: '#/components/schemas/SetPrintScaleAction'
+        - $ref: '#/components/schemas/SetPrintRotationAction'
+        - $ref: '#/components/schemas/SetPrintVisibilityAction'
+        - $ref: '#/components/schemas/RemovePrintAction'
+        - $ref: '#/components/schemas/SetPatternAction'
+        - $ref: '#/components/schemas/SetPatternRepeatAction'
+        - $ref: '#/components/schemas/SetPatternScaleAction'
+        - $ref: '#/components/schemas/SetPatternRotationAction'
+        - $ref: '#/components/schemas/RemovePatternAction'
+        - $ref: '#/components/schemas/ResetDesignAction'
+        - $ref: '#/components/schemas/ResetRegionAction'
+        - $ref: '#/components/schemas/ResetPropertyAction'
       type: object
       required: [type]
       properties:
         type:
           type: string
           enum: [set_color, reset_color, set_material, reset_material, set_material_properties, set_texture, set_texture_scale, set_texture_repeat, set_normal_scale, remove_texture, add_print, replace_print, set_print_position, set_print_scale, set_print_rotation, set_print_visibility, remove_print, set_pattern, set_pattern_repeat, set_pattern_scale, set_pattern_rotation, remove_pattern, reset_design, reset_region, reset_property]
-        region:
-          type: string
-          enum: [body, collar, sleeves, all]
-        color:
-          type: string
-          pattern: '^#[0-9A-Fa-f]{6}$'
-        materialId:
-          type: string
-        assetId:
-          type: string
-        printId:
-          type: string
-        position:
-          type: string
-          enum: [front_center, back_center]
-        scale:
-          type: number
-          exclusiveMinimum: 0
-        rotation:
-          type: number
-        visible:
-          type: boolean
-        properties:
-          type: object
-          properties:
-            roughness:
-              type: number
-              minimum: 0
-              maximum: 1
-            metalness:
-              type: number
-              minimum: 0
-              maximum: 1
-            normalScale:
-              type: number
-              minimum: 0
-            opacity:
-              type: number
-              minimum: 0
-              maximum: 1
-            transmission:
-              type: number
-              minimum: 0
-              maximum: 1
-        repeat:
-          type: object
-          properties:
-            u:
-              type: number
-              exclusiveMinimum: 0
-            v:
-              type: number
-              exclusiveMinimum: 0
-        requiresConfirmation:
-          type: boolean
       additionalProperties: false
+
+    # --- Color actions ---
+
+    SetColorAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region, color]
+          properties:
+            type:
+              type: string
+              enum: [set_color]
+            region:
+              type: string
+              enum: [body, collar, sleeves]
+            color:
+              type: string
+              pattern: '^#[0-9A-Fa-f]{6}$'
+              example: '#B96C52'
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    ResetColorAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region]
+          properties:
+            type:
+              type: string
+              enum: [reset_color]
+            region:
+              type: string
+              enum: [body, collar, sleeves, all]
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    # --- Material actions ---
+
+    SetMaterialAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region, materialId]
+          properties:
+            type:
+              type: string
+              enum: [set_material]
+            region:
+              type: string
+              enum: [body, collar, sleeves]
+            materialId:
+              type: string
+              example: 'cotton'
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    ResetMaterialAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region]
+          properties:
+            type:
+              type: string
+              enum: [reset_material]
+            region:
+              type: string
+              enum: [body, collar, sleeves, all]
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    # --- PBR property actions ---
+
+    SetMaterialPropertiesAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region, properties]
+          properties:
+            type:
+              type: string
+              enum: [set_material_properties]
+            region:
+              type: string
+              enum: [body, collar, sleeves]
+            properties:
+              type: object
+              required: [roughness]
+              properties:
+                roughness:
+                  type: number
+                  minimum: 0
+                  maximum: 1
+                  example: 0.6
+                metalness:
+                  type: number
+                  minimum: 0
+                  maximum: 1
+                  example: 0.0
+                normalScale:
+                  type: number
+                  minimum: 0
+                  example: 1.0
+                opacity:
+                  type: number
+                  minimum: 0
+                  maximum: 1
+                  example: 1.0
+                transmission:
+                  type: number
+                  minimum: 0
+                  maximum: 1
+                  example: 0.0
+              additionalProperties: false
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    # --- Texture actions ---
+
+    SetTextureAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region, textureType, assetId]
+          properties:
+            type:
+              type: string
+              enum: [set_texture]
+            region:
+              type: string
+              enum: [body, collar, sleeves]
+            textureType:
+              type: string
+              enum: [baseColor, normal, roughness]
+            assetId:
+              type: string
+              example: 'asset-001'
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    SetTextureScaleAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region, textureType, scale]
+          properties:
+            type:
+              type: string
+              enum: [set_texture_scale]
+            region:
+              type: string
+              enum: [body, collar, sleeves]
+            textureType:
+              type: string
+              enum: [baseColor, normal, roughness]
+            scale:
+              type: number
+              exclusiveMinimum: 0
+              example: 1.5
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    SetTextureRepeatAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region, textureType, repeat]
+          properties:
+            type:
+              type: string
+              enum: [set_texture_repeat]
+            region:
+              type: string
+              enum: [body, collar, sleeves]
+            textureType:
+              type: string
+              enum: [baseColor, normal, roughness]
+            repeat:
+              type: object
+              required: [u, v]
+              properties:
+                u:
+                  type: number
+                  exclusiveMinimum: 0
+                  example: 1
+                v:
+                  type: number
+                  exclusiveMinimum: 0
+                  example: 1
+              additionalProperties: false
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    SetNormalScaleAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region, scale]
+          properties:
+            type:
+              type: string
+              enum: [set_normal_scale]
+            region:
+              type: string
+              enum: [body, collar, sleeves]
+            scale:
+              type: number
+              minimum: 0
+              example: 1.0
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    RemoveTextureAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region, textureType]
+          properties:
+            type:
+              type: string
+              enum: [remove_texture]
+            region:
+              type: string
+              enum: [body, collar, sleeves]
+            textureType:
+              type: string
+              enum: [baseColor, normal, roughness]
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    # --- Print (localized decal) actions ---
+
+    AddPrintAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, assetId, position]
+          properties:
+            type:
+              type: string
+              enum: [add_print]
+            assetId:
+              type: string
+              example: 'asset-print-001'
+            position:
+              type: string
+              enum: [front_center, back_center]
+              example: 'front_center'
+            scale:
+              type: number
+              exclusiveMinimum: 0
+              example: 1.0
+            rotation:
+              type: number
+              example: 0
+            visible:
+              type: boolean
+              example: true
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    ReplacePrintAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, printId, assetId]
+          properties:
+            type:
+              type: string
+              enum: [replace_print]
+            printId:
+              type: string
+              example: 'print-001'
+            assetId:
+              type: string
+              example: 'asset-print-002'
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    SetPrintPositionAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, printId, position]
+          properties:
+            type:
+              type: string
+              enum: [set_print_position]
+            printId:
+              type: string
+              example: 'print-001'
+            position:
+              type: string
+              enum: [front_center, back_center]
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    SetPrintScaleAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, printId, scale]
+          properties:
+            type:
+              type: string
+              enum: [set_print_scale]
+            printId:
+              type: string
+              example: 'print-001'
+            scale:
+              type: number
+              exclusiveMinimum: 0
+              example: 1.2
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    SetPrintRotationAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, printId, rotation]
+          properties:
+            type:
+              type: string
+              enum: [set_print_rotation]
+            printId:
+              type: string
+              example: 'print-001'
+            rotation:
+              type: number
+              example: 45
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    SetPrintVisibilityAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, printId, visible]
+          properties:
+            type:
+              type: string
+              enum: [set_print_visibility]
+            printId:
+              type: string
+              example: 'print-001'
+            visible:
+              type: boolean
+              example: true
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    RemovePrintAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, printId]
+          properties:
+            type:
+              type: string
+              enum: [remove_print]
+            printId:
+              type: string
+              example: 'print-001'
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    # --- Surface pattern actions ---
+
+    SetPatternAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, assetId]
+          properties:
+            type:
+              type: string
+              enum: [set_pattern]
+            assetId:
+              type: string
+              example: 'asset-pattern-001'
+            repeat:
+              type: object
+              required: [u, v]
+              properties:
+                u:
+                  type: number
+                  exclusiveMinimum: 0
+                  example: 1
+                v:
+                  type: number
+                  exclusiveMinimum: 0
+                  example: 1
+              additionalProperties: false
+            scale:
+              type: number
+              exclusiveMinimum: 0
+              example: 1.0
+            rotation:
+              type: number
+              example: 0
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    SetPatternRepeatAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, repeat]
+          properties:
+            type:
+              type: string
+              enum: [set_pattern_repeat]
+            repeat:
+              type: object
+              required: [u, v]
+              properties:
+                u:
+                  type: number
+                  exclusiveMinimum: 0
+                  example: 2
+                v:
+                  type: number
+                  exclusiveMinimum: 0
+                  example: 2
+              additionalProperties: false
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    SetPatternScaleAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, scale]
+          properties:
+            type:
+              type: string
+              enum: [set_pattern_scale]
+            scale:
+              type: number
+              exclusiveMinimum: 0
+              example: 1.5
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    SetPatternRotationAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, rotation]
+          properties:
+            type:
+              type: string
+              enum: [set_pattern_rotation]
+            rotation:
+              type: number
+              example: 90
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    RemovePatternAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type]
+          properties:
+            type:
+              type: string
+              enum: [remove_pattern]
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    # --- Reset actions ---
+
+    ResetDesignAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type]
+          properties:
+            type:
+              type: string
+              enum: [reset_design]
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    ResetRegionAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region]
+          properties:
+            type:
+              type: string
+              enum: [reset_region]
+            region:
+              type: string
+              enum: [body, collar, sleeves]
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
+
+    ResetPropertyAction:
+      allOf:
+        - $ref: '#/components/schemas/DesignAction'
+        - type: object
+          required: [type, region, property]
+          properties:
+            type:
+              type: string
+              enum: [reset_property]
+            region:
+              type: string
+              enum: [body, collar, sleeves]
+            property:
+              type: string
+              enum: [color, material, pbr, texture, print, pattern]
+            requiresConfirmation:
+              type: boolean
+              example: true
+          additionalProperties: false
     Capability:
       type: object
       required: [id, action, description, availableToAi]
@@ -208,15 +894,43 @@ components:
       type: object
       required: [id, designId, baseRevision, status, actions, requiresConfirmation]
       properties:
-        id: {$ref: '#/components/schemas/Id'}
-        designId: {$ref: '#/components/schemas/Id'}
-        baseRevision: {type: integer, minimum: 1}
-        status: {type: string, enum: [pending, confirmed, rejected, stale]}
+        id:
+          $ref: '#/components/schemas/Id'
+        designId:
+          $ref: '#/components/schemas/Id'
+        baseRevision:
+          type: integer
+          minimum: 1
+          example: 1
+        status:
+          type: string
+          enum: [pending, confirmed, rejected, stale]
+          example: pending
         actions:
           type: array
           items: {$ref: '#/components/schemas/DesignAction'}
         requiresConfirmation:
           type: boolean
+          example: true
+      example:
+        id: 'proposal-001'
+        designId: 'design-001'
+        baseRevision: 1
+        status: pending
+        actions:
+          - type: set_color
+            region: body
+            color: '#B96C52'
+            requiresConfirmation: true
+          - type: set_color
+            region: collar
+            color: '#153D32'
+            requiresConfirmation: true
+          - type: add_print
+            assetId: 'asset-print-001'
+            position: front_center
+            requiresConfirmation: true
+        requiresConfirmation: true
   responses:
     BadRequest: {description: Invalid request, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
     Unauthorized: {description: Authentication required, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
@@ -273,6 +987,13 @@ paths:
     get:
       operationId: listMaterials
       summary: Fabric catalog
+      description: |
+        Serves the get_available_materials catalog query. This is a read-only
+        operation that lists supported fabric materials (cotton, ribbed-knit,
+        piqué). It is NOT a mutating DesignAction and is therefore not part of
+        the DesignAction discriminated union. The AI assistant may call this
+        endpoint to enumerate available materials before proposing set_material
+        actions.
       security: []
       responses:
         '200': {description: Catalog, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Material'}}}}}

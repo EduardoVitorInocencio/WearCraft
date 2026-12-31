@@ -4,7 +4,7 @@ ID: WC-BE-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
 Related requirements: FR-AUTH-001–002, FR-DESIGN-002, FR-AI-001–003 | ADRs: ADR-008–ADR-012 | Tasks: P10–P16
 Change: initial modular monolith and use-case contract.
 
-Stack: Python, uv, FastAPI, Pydantic/Settings, SQLAlchemy, Alembic, SQLite, Ruff, Mypy, Pytest. Proposed organization is vertical modules (`identity`, `catalog`, `designs`, `assets`, `ai`, `export`) each with domain, application, infrastructure, and presentation as needed. Shared code holds only true cross-cutting concerns. Domain imports no FastAPI/ORM/AI packages; application invokes domain and ports; infrastructure implements ports; presentation validates HTTP and maps errors. Cross-module calls use application interfaces rather than tables or HTTP calls inside the monolith. This balances understandable boundaries with project size; ADR-009 records the tradeoff.
+Stack: Python, uv, FastAPI, Pydantic/Settings, SQLAlchemy, Alembic, SQLite, Ruff, Mypy, Pytest. ADR-009 approves vertical modules (`identity`, `catalog`, `designs`, `assets`, `ai`, `export`) each with domain, application, infrastructure, and presentation as needed. Shared code holds only true cross-cutting concerns. Domain imports no FastAPI/ORM/AI packages; application invokes domain and ports; infrastructure implements ports; presentation validates HTTP and maps errors. Cross-module calls use application interfaces rather than tables or HTTP calls inside the monolith. This balances understandable boundaries with project size; ADR-009 records the tradeoff.
 
 | Use case (actor) | Input → output / main flow | Rules, alternatives, transaction, authorization, tests |
 | --- | --- | --- |

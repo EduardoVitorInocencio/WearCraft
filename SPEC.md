@@ -1,7 +1,7 @@
 # WearCraft — Project Specification
 
 **Specification ID:** WC-SPEC-001
-**Version:** 0.2.2
+**Version:** 0.2.3
 **Status:** APPROVED — specification baseline; unresolved decisions remain tracked in P00-T002
 **Last updated:** 2026-12-29
 **Product:** WearCraft — *Imagine. Design. Wear.*
@@ -44,7 +44,7 @@ Other garment implementations, user-uploaded 3D models, generated 3D geometry, p
 
 ## 4. Delivery strategy and gates
 
-1. **P00 — Foundation:** Inspect references, establish specifications, ADRs, agent guidance, roadmap, tasks, and traceability. The specification baseline was approved during P00-T001; reference, design-detail, and architecture decision closure remain pending in P00-T002, so the phase is still IN_REVIEW.
+1. **P00 — Foundation:** Inspect references, establish specifications, ADRs, agent guidance, roadmap, tasks, and traceability. The specification baseline was approved during P00-T001 and all ADRs were subsequently approved. Reference, asset, and implementation-detail checks remain pending in P00-T002, so the phase is still IN_REVIEW.
 2. **P01 — Contracts and mocks:** Define versioned OpenAPI contracts and fixtures before application implementation. Mock Service Worker (MSW) simulates HTTP behavior, including failures and latency.
 3. **P02–P09 — Frontend:** Build and validate the complete frontend with functional 3D rendering, IndexedDB persistence, simulated authentication and AI proposals, and local export. It must run without Python services. **P09 is a formal approval gate** before backend implementation.
 4. **P10–P13 — Backend:** Implement a FastAPI modular monolith against the established contracts, including identity, persistence, assets, and design ownership.
@@ -171,9 +171,9 @@ Related P00 artifacts are indexed from `docs/architecture/README.md`, `docs/adr/
 | --- | --- | --- |
 | MVP and sequencing | Approved specification baseline; frontend and mocks precede backend | P00-T002 decisions and the later P09 gate |
 | UI design | Official Figma is authoritative; listed colors and fonts are provisional | Inspect approved frames, variables, interactions, and mobile states |
-| T-shirt asset | One licensed, region-capable GLB is required | Verify license, UVs, meshes, size and material slots |
-| Auth mechanism | Backend auth and ownership are required; mechanism undecided | Authentication ADR and API threat review |
-| Backend module layout | Modular monolith selected; vertical modules versus shared layers undecided | Backend architecture ADR |
+| T-shirt asset | The user provided and authorized `t_shirt.glb`; structural findings are in `design/references/T_SHIRT_MODEL.md` | P06-T001 validates rendered regions, UV suitability, anchors, scale and mobile performance before import |
+| Auth mechanism | ADR-012 approves an opaque server-side session in a secure HttpOnly cookie with CSRF protection | Confirm same-site deployment, cookie and CSRF details during API threat review |
+| Backend module layout | ADR-008/009 approve a modular monolith with vertical domain modules | Validate concrete module boundaries during backend implementation |
 | Tailwind version and supporting libraries | Mandatory stack identified; versions and optional libraries undecided | Pin compatible versions before frontend implementation |
 | API and schemas | Contract-first approach selected; endpoint details undecided | P01 OpenAPI and schema review |
 | Anonymous-to-account designs | Local drafts required; migration behavior undecided | Design lifecycle and integration specification |
@@ -182,7 +182,7 @@ Related P00 artifacts are indexed from `docs/architecture/README.md`, `docs/adr/
 
 ## 12. Immediate next step
 
-Resolve the P00-T002 reference and architecture decisions, then complete the remaining P00 review gates before approving P01 implementation. P00-T001 has human approval; other tasks still require their own validation.
+Resolve the P00-T002 reference, asset, Tailwind-version and import-policy details, then complete the remaining P00 review gates before approving P01 implementation. P00-T001 has human approval; other tasks still require their own validation.
 
 ## 13. Specification governance
 

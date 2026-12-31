@@ -2,7 +2,7 @@
 
 Status: IN_REVIEW | Updated: 2026-12-29 | Related: `SPEC.md`, ADR-001, ADR-008, ADR-009
 
-The monorepo has one frontend workspace and one backend workspace. The directories below are scaffolding only; `.gitkeep` tracks empty locations without implying implementation. Feature internals and backend internal layers are created when a task needs them. ADR-009 proposes module-first backend organization and still awaits human approval.
+The monorepo has one frontend workspace and one backend workspace. The directories below are scaffolding only; `.gitkeep` tracks empty locations without implying implementation. Feature internals and backend internal layers are created when a task needs them. ADR-009 approves module-first backend organization; concrete module boundaries remain subject to domain evidence.
 
 | Path | Responsibility |
 | --- | --- |

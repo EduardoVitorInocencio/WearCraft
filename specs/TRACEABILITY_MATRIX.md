@@ -2,7 +2,7 @@
 
 ID: WC-TRACE-001 | Version: 0.4.0 | Status: APPROVED | Updated: 2026-12-29
 
-All 20 MVP functional requirements map to planned tasks, candidate acceptance checks and tests. The specification baseline is approved; five detailed decision documents remain PROPOSED. ADR-001–ADR-017 are PROPOSED and ADR-018 is APPROVED. GitHub issue numbers come from confirmed creation/reuse; actual implementation commits and PRs are empty. Phase renumbering mapping is in `../tasks/ROADMAP.md` (P01 unchanged; P02 = Frontend Setup; P03 = Design System & Component Playground; P04 = Reusable UI & Domain Components; P05 = Application Shell; P06 = 3D Rendering; P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G; P08 = Mock AI Assistant, Design Persistence & Export; P09 = Frontend Integration & Quality).
+All 20 MVP functional requirements map to planned tasks, candidate acceptance checks and tests. The specification baseline and all 18 ADRs are approved; five detailed decision documents remain PROPOSED pending their phase contracts or operational details. GitHub issue numbers come from confirmed creation/reuse; actual implementation commits and PRs are empty. Phase renumbering mapping is in `../tasks/ROADMAP.md` (P01 unchanged; P02 = Frontend Setup; P03 = Design System & Component Playground; P04 = Reusable UI & Domain Components; P05 = Application Shell; P06 = 3D Rendering; P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G; P08 = Mock AI Assistant, Design Persistence & Export; P09 = Frontend Integration & Quality).
 
 | Requirement | Specification | ADR | Phase | Tasks | Acceptance/test evidence | Issues | Planned branch/commit | Actual commit/PR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

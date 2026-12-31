@@ -14,7 +14,7 @@ Status: DONE | Owner: Codex and human developer | Milestone: P00 complete; human
 - Required libraries: none.
 - Learning objective: practice evidence-based specification and decision governance.
 - Risk: unverified GLB/license, unresolved Figma details, Tailwind version and draft-import policy.
-- Sequence: T001 and T004 are DONE; T002 is resolved with human approval; T003 remains IN_REVIEW awaiting its own validation.
+- Sequence: T001, T002, and T003 are DONE; T004 is DONE. All P00 tasks complete; P01 gated on P00 acceptance.
 - Testing: document inventory, link/ID review and instruction mirror check.
 - Phase acceptance and Definition of Done: evidence and human approval recorded; P01 remains gated until then.
 

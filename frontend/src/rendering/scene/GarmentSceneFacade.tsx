@@ -17,6 +17,12 @@ import {
   type CameraViewState,
 } from '../camera/index.ts';
 import {
+  DEFAULT_LIGHTING_PRESET_ID,
+  mapLightingKeyToPreset,
+  StudioLightingRig,
+  type LightingPresetId,
+} from '../lighting/index.ts';
+import {
   GarmentLoadError,
   getActiveGarmentRecord,
   resolveModelAssetUrl,
@@ -39,6 +45,9 @@ export interface GarmentSceneFacadeProps {
   readonly assetUrlOverride?: string;
   readonly cameraState?: CameraViewState;
   readonly onCameraCommand?: (command: CameraCommand) => void;
+  readonly lightingPreset?: LightingPresetId;
+  readonly shadowsEnabled?: boolean;
+  readonly onLightingPresetChange?: (preset: LightingPresetId) => void;
   readonly checkWebGL?: () => WebGLCapabilityReport;
   readonly loader?: GarmentLoaderFn;
   readonly onDiagnosticChange?: (diagnostic: SceneDiagnosticState) => void;
@@ -83,6 +92,9 @@ export function GarmentSceneFacade({
   assetUrlOverride,
   cameraState = DEFAULT_CAMERA_STATE,
   onCameraCommand,
+  lightingPreset = DEFAULT_LIGHTING_PRESET_ID,
+  shadowsEnabled = true,
+  onLightingPresetChange,
   checkWebGL = detectWebGLSupport,
   loader,
   onDiagnosticChange,
@@ -131,22 +143,31 @@ export function GarmentSceneFacade({
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
+      if (onLightingPresetChange) {
+        const nextPreset = mapLightingKeyToPreset(event.key, lightingPreset);
+        if (nextPreset) {
+          event.preventDefault();
+          onLightingPresetChange(nextPreset);
+          return;
+        }
+      }
       if (!onCameraCommand) return;
       const command = mapCameraKeyToCommand(event.key);
       if (!command) return;
       event.preventDefault();
       onCameraCommand(command);
     },
-    [onCameraCommand],
+    [lightingPreset, onCameraCommand, onLightingPresetChange],
   );
 
   return (
     <div
-      tabIndex={onCameraCommand ? 0 : undefined}
+      tabIndex={onCameraCommand || onLightingPresetChange ? 0 : undefined}
       onKeyDown={handleKeyDown}
       data-scene-status={diagnostic.status}
       data-garment-id={record.id}
       data-camera-view={cameraState.view}
+      data-lighting-preset={lightingPreset}
       className={
         className ??
         'relative h-full min-h-[360px] w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
@@ -155,11 +176,13 @@ export function GarmentSceneFacade({
       {webglReport.supported && diagnostic.status !== 'error' ? (
         <CanvasErrorBoundary onRenderError={handleRenderError}>
           <Canvas
+            shadows={shadowsEnabled}
             dpr={[1, 2]}
             camera={{ position: [0, 0, cameraState.distance], fov: 35, near: 0.1, far: 50 }}
             gl={{ antialias: true, preserveDrawingBuffer: true }}
           >
             <GarmentCameraRig cameraState={cameraState} />
+            <StudioLightingRig presetId={lightingPreset} shadowsEnabled={shadowsEnabled} />
             <GarmentSceneContent
               record={record}
               assetUrl={assetUrl}

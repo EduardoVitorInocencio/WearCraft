@@ -74,12 +74,5 @@ export function GarmentSceneContent({
     };
   }, [assetUrl, loader, onError, onLoaded, record]);
 
-  return (
-    <>
-      <ambientLight intensity={0.9} />
-      <directionalLight position={[2.5, 3.5, 4]} intensity={1.1} />
-      <directionalLight position={[-2.5, 2, -3]} intensity={0.45} />
-      {model ? <primitive object={model.root} /> : null}
-    </>
-  );
+  return model ? <primitive object={model.root} /> : null;
 }

@@ -114,6 +114,8 @@ export function prepareGarmentScene(
       // never mutate another region during customization.
       const clonedMat = cloneMaterialInstance(mesh.material);
       mesh.material = clonedMat;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
 
       if (Array.isArray(clonedMat)) {
         for (const mat of clonedMat) {

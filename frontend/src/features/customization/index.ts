@@ -60,6 +60,30 @@ export {
   type PbrPropertySpec,
   type RegionPbrOverride,
 } from './pbrCustomization.ts';
+export {
+  executePrintAction,
+  findOrphanUploadedPrintAssets,
+  INITIAL_GARMENT_PRINTS,
+  isAllowedPrintMime,
+  MAX_PRINT_FILE_BYTES,
+  PRINT_OFFSET_BOUNDS,
+  PRINT_ROTATION_BOUNDS,
+  PRINT_SCALE_BOUNDS,
+  readUploadedPrintFile,
+  STARTER_PRINT_ASSETS,
+  validatePrintImageFile,
+  type GarmentPrintLayer,
+  type PrintAction,
+  type PrintActionErrorCode,
+  type PrintActionExecutionResult,
+  type PrintAssetRecord,
+  type PrintFileValidationResult,
+  type PrintUploadErrorCode,
+} from './printCustomization.ts';
+export {
+  PrintsCustomizationPanel,
+  type PrintsCustomizationPanelProps,
+} from './PrintsCustomizationPanel.tsx';
 export { RegionSelectorPanel, type RegionSelectorPanelProps } from './RegionSelectorPanel.tsx';
 export {
   DEFAULT_PHYSICAL_TEXTURE_ASSET_IDS,

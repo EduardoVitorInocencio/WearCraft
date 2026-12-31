@@ -26,6 +26,16 @@ import {
   type PbrActionExecutionResult,
 } from '../features/customization/pbrCustomization.ts';
 import {
+  executePrintAction,
+  findOrphanUploadedPrintAssets,
+  INITIAL_GARMENT_PRINTS,
+  STARTER_PRINT_ASSETS,
+  type GarmentPrintLayer,
+  type PrintAction,
+  type PrintActionExecutionResult,
+  type PrintAssetRecord,
+} from '../features/customization/printCustomization.ts';
+import {
   DEFAULT_PHYSICAL_TEXTURE_ASSET_IDS,
   executeTextureAction,
   INITIAL_GARMENT_TEXTURES_STATE,
@@ -45,6 +55,7 @@ export interface DesignHistorySnapshot {
   readonly materials: GarmentMaterialState;
   readonly pbrOverrides: GarmentPbrOverridesState;
   readonly textures: GarmentTexturesState;
+  readonly prints: readonly GarmentPrintLayer[];
 }
 
 export interface StudioSessionState {
@@ -60,6 +71,8 @@ export interface StudioSessionState {
   readonly materials: GarmentMaterialState;
   readonly pbrOverrides: GarmentPbrOverridesState;
   readonly textures: GarmentTexturesState;
+  readonly prints: readonly GarmentPrintLayer[];
+  readonly uploadedPrintAssets: readonly PrintAssetRecord[];
   readonly historyPast: readonly DesignHistorySnapshot[];
   readonly historyFuture: readonly DesignHistorySnapshot[];
 }
@@ -92,6 +105,12 @@ export interface StudioSessionActions {
     supportedRegions?: readonly ApiGarmentRegionId[],
     validAssetIds?: readonly string[],
   ) => TextureActionExecutionResult;
+  /** Registers a validated user-uploaded image asset for localized print placement. */
+  readonly registerUploadedPrintAsset: (asset: PrintAssetRecord) => void;
+  /** Applies validated localized print actions (`add_print`..`remove_print`) with undo tracking. */
+  readonly applyPrintAction: (action: PrintAction) => PrintActionExecutionResult;
+  /** Removes uploaded print assets no longer referenced by any active print layer. */
+  readonly cleanupOrphanPrintAssets: () => readonly string[];
   readonly undo: () => void;
   readonly redo: () => void;
   /** Stub save transition until P08-T006 connects IndexedDB persistence. */
@@ -109,6 +128,7 @@ function captureSnapshot(state: StudioSessionState): DesignHistorySnapshot {
     materials: state.materials,
     pbrOverrides: state.pbrOverrides,
     textures: state.textures,
+    prints: state.prints,
   };
 }
 
@@ -127,6 +147,8 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
   materials: INITIAL_GARMENT_MATERIAL_STATE,
   pbrOverrides: INITIAL_GARMENT_PBR_OVERRIDES,
   textures: INITIAL_GARMENT_TEXTURES_STATE,
+  prints: INITIAL_GARMENT_PRINTS,
+  uploadedPrintAssets: [],
   historyPast: [],
   historyFuture: [],
 
@@ -282,6 +304,52 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     return result;
   },
 
+  registerUploadedPrintAsset: (asset) =>
+    set((state) => ({
+      uploadedPrintAssets: [
+        ...state.uploadedPrintAssets.filter((existing) => existing.id !== asset.id),
+        asset,
+      ],
+    })),
+
+  applyPrintAction: (action) => {
+    const current = get();
+    const availableAssetIds = [
+      ...STARTER_PRINT_ASSETS.map((a) => a.id),
+      ...current.uploadedPrintAssets.map((a) => a.id),
+    ];
+    const result = executePrintAction(current.prints, action, availableAssetIds);
+    if (!result.ok) {
+      return result;
+    }
+    const nextRevision = current.revision + 1;
+    const isDirty = nextRevision !== current.savedRevision;
+    set({
+      prints: result.prints,
+      historyPast: [...current.historyPast, captureSnapshot(current)],
+      historyFuture: [],
+      revision: nextRevision,
+      undoCount: current.undoCount + 1,
+      redoCount: 0,
+      isDirty,
+      saveStatus: isDirty ? 'unsaved' : 'saved',
+    });
+    return result;
+  },
+
+  cleanupOrphanPrintAssets: () => {
+    const current = get();
+    const orphanIds = findOrphanUploadedPrintAssets(current.uploadedPrintAssets, current.prints);
+    if (orphanIds.length === 0) {
+      return [];
+    }
+    const orphanSet = new Set(orphanIds);
+    set({
+      uploadedPrintAssets: current.uploadedPrintAssets.filter((asset) => !orphanSet.has(asset.id)),
+    });
+    return orphanIds;
+  },
+
   undo: () =>
     set((state) => {
       if (state.undoCount <= 0) {
@@ -296,6 +364,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
           materials: previous.materials,
           pbrOverrides: previous.pbrOverrides,
           textures: previous.textures,
+          prints: previous.prints,
           historyPast: state.historyPast.slice(0, -1),
           historyFuture: [captureSnapshot(state), ...state.historyFuture],
           revision: nextRevision,
@@ -328,6 +397,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
           materials: next.materials,
           pbrOverrides: next.pbrOverrides,
           textures: next.textures,
+          prints: next.prints,
           historyPast: [...state.historyPast, captureSnapshot(state)],
           historyFuture: state.historyFuture.slice(1),
           revision: nextRevision,
@@ -369,6 +439,8 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       materials: INITIAL_GARMENT_MATERIAL_STATE,
       pbrOverrides: INITIAL_GARMENT_PBR_OVERRIDES,
       textures: INITIAL_GARMENT_TEXTURES_STATE,
+      prints: INITIAL_GARMENT_PRINTS,
+      uploadedPrintAssets: [],
       isDirty: false,
       saveStatus: 'saved',
     })),

@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-ID: WC-TRACE-001 | Version: 0.4.3 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-TRACE-001 | Version: 0.4.4 | Status: APPROVED | Updated: 2026-12-31
 
 All 20 MVP functional requirements map to planned tasks, candidate acceptance checks and tests. The specification baseline and all 18 ADRs are approved; five detailed decision documents remain PROPOSED pending their phase contracts or operational details. GitHub issue numbers come from confirmed creation/reuse; actual implementation commits and PRs are empty. Phase renumbering mapping is in `../tasks/ROADMAP.md` (P01 unchanged; P02 = Frontend Setup; P03 = Design System & Component Playground; P04 = Reusable UI & Domain Components; P05 = Application Shell; P06 = 3D Rendering; P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G; P08 = Mock AI Assistant, Design Persistence & Export; P09 = Frontend Integration & Quality).
 
@@ -115,5 +115,10 @@ operations not in the approved contract.
 
 - **Workspace & toolchain**: `frontend/package.json`, `frontend/package-lock.json`, `frontend/vite.config.ts`, `frontend/tsconfig.json` / `tsconfig.app.json` / `tsconfig.node.json`, `frontend/index.html`, `frontend/src/vite-env.d.ts`, `frontend/src/main.tsx`, and `frontend/src/app/App.tsx`. Package manager (`npm`) and Tailwind CSS major version (**Tailwind CSS v4** with `@tailwindcss/vite`, to be installed in P02-T002) are pinned by human approval.
 - **Verification evidence**: `npm --prefix frontend install` (0 vulnerabilities), `npm --prefix frontend run typecheck` (0 errors), `npm --prefix frontend run build` (passed), Vite dev server smoke check (`HTTP 200`), and `npm --prefix frontend run test:contracts` (**34/34 passing**; validated and approved by human developer).
+
+### P02-T002 Tailwind CSS v4, Radix UI, and i18n foundation (IN_REVIEW)
+
+- **Toolchain & localization foundation**: Tailwind CSS v4 (`tailwindcss` + `@tailwindcss/vite`) wired in `frontend/vite.config.ts` and `frontend/src/styles/index.css`; unified tree-shakeable `radix-ui` primitives re-exported via `frontend/src/components/ui/radixPrimitives.ts`; `i18next` v27 + `react-i18next` v18 configured in `frontend/src/i18n/config.ts` with `en`/`pt-BR` empty namespace placeholders (`common`, `studio`, `ai`, `designs`, `export`, `account`, `errors`), English fallback (`fallbackLng: 'en'`), and missing-key logging.
+- **Verification evidence**: `npm --prefix frontend run build` (0 TS errors, compiled Tailwind CSS bundle emitted) and `npm --prefix frontend run test:contracts` (**41/41 passing**; awaiting human approval before DONE).
 
 Nonfunctional requirements map through `NON_FUNCTIONAL_REQUIREMENTS.md`, `TESTING_SPEC.md` and relevant P09/P18 tasks. Development prerequisites map to P00/P01/P10/P18. The complete task and Issue mapping is in `../tasks/TASK_INDEX.md` and `../tasks/GITHUB_ISSUES.md`; repository-relative paths are not claimed to be published remotely.

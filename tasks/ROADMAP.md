@@ -88,7 +88,7 @@ Objective/scope: implement WearCraft-specific UI primitives and domain component
 | --- | --- | --- | --- | --- | --- |
 | [P04-T001](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T001.md) | Implement reusable UI primitives | DONE | P03-T004 | Antigravity | [#80](https://github.com/EduardoVitorInocencio/WearCraft/issues/80) |
 | [P04-T002](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T002.md) | Implement WearCraft-specific components | DONE | P04-T001 | Antigravity | [#81](https://github.com/EduardoVitorInocencio/WearCraft/issues/81) |
-| P04-T003 | Register components in `/dev/components` page | TODO | P04-T002 | Antigravity | [#82](https://github.com/EduardoVitorInocencio/WearCraft/issues/82) |
+| [P04-T003](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T003.md) | Register components in `/dev/components` page | IN_PROGRESS | P04-T002 | Antigravity | [#82](https://github.com/EduardoVitorInocencio/WearCraft/issues/82) |
 | P04-T004 | Add static garment placeholder for shell building | TODO | P04-T002 | Antigravity | [#83](https://github.com/EduardoVitorInocencio/WearCraft/issues/83) |
 
 ## P05 — Application Shell & Screen Composition

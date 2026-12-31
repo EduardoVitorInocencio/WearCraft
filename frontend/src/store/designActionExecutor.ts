@@ -51,6 +51,7 @@ import {
   type ResettableProperty,
   type SetMaterialPropertiesAction,
 } from '../types/api.ts';
+import { validateActionAgainstRegistry } from './designActionRegistry.ts';
 
 export type DesignActionSource = 'manual' | 'ai';
 
@@ -211,6 +212,18 @@ export function executeDesignAction(
       state: snapshot,
       code: 'VALIDATION_ERROR',
       message: 'Design action must be a valid object with a string "type" discriminator.',
+      source,
+    };
+  }
+
+  const registryCheck = validateActionAgainstRegistry(action.type, source);
+  if (!registryCheck.ok) {
+    return {
+      ok: false,
+      state: snapshot,
+      code: registryCheck.code,
+      message: registryCheck.message,
+      actionType: action.type,
       source,
     };
   }

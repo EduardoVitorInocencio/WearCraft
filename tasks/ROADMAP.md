@@ -1,8 +1,8 @@
 # WearCraft Roadmap
 
-ID: WC-ROADMAP-001 | Version: 0.3.18 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-ROADMAP-001 | Version: 0.3.20 | Status: APPROVED | Updated: 2026-12-31
 
-P00, P01, P02, P03, P04, P05, and P06 are DONE (`P06-T001`–`P06-T008` approved), and the remaining phases (P07–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, UI primitive, locale parity, domain component, garment registry, GLB/scene facade, camera controls, studio lighting, resource disposal, mobile rendering, and Vitest suites exist for P01–P06-T007; later feature and E2E suites remain planned.
+P00, P01, P02, P03, P04, P05, and P06 are DONE (`P06-T001`–`P06-T008` approved), P07 is IN_PROGRESS (`P07-T001` DONE), and the remaining phases (P08–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, UI primitive, locale parity, domain component, garment registry, GLB/scene facade, camera controls, studio lighting, resource disposal, mobile rendering, and Vitest suites exist for P01–P06-T007; later feature and E2E suites remain planned.
 
 ## Mandatory dependency order
 
@@ -23,7 +23,7 @@ Planning preserves three original P00 tasks and adds P00-T004 for Issue/capabili
 | P04 | 4 | DONE | [P04](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/README.md) |
 | P05 | 4 | DONE | [P05](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/README.md) |
 | P06 | 8 | DONE | [P06](phases/P06_3D_RENDERING_ENGINE/README.md) |
-| P07 | 11 | TODO | [P07](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/README.md) |
+| P07 | 11 | IN_PROGRESS | [P07](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/README.md) |
 | P08 | 8 | TODO | [P08](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/README.md) |
 | P09 | 4 | TODO | [P09](phases/P09_FRONTEND_INTEGRATION_AND_QUALITY/README.md) |
 | P10 | 4 | TODO | [P10](phases/P10_BACKEND_FOUNDATION/README.md) |
@@ -123,7 +123,7 @@ Objective/scope: after validating the 3D renderer, implement manual garment cust
 
 | Task | Title | Milestone | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- | --- |
-| [P07-T001](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-A_COLORS_AND_GARMENT_REGIONS/P07-T001.md) | Implement garment region system and stable region identifiers | P07-A | TODO | P06-T008 | Antigravity | [#88](https://github.com/EduardoVitorInocencio/WearCraft/issues/88) |
+| [P07-T001](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-A_COLORS_AND_GARMENT_REGIONS/P07-T001.md) | Implement garment region system and stable region identifiers | P07-A | DONE | P06-T008 | Antigravity | [#88](https://github.com/EduardoVitorInocencio/WearCraft/issues/88) |
 | [P07-T002](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-A_COLORS_AND_GARMENT_REGIONS/P07-T002.md) | Implement base and region color customization (set_color, reset_color) | P07-A | TODO | P07-T001 | Antigravity | [#21](https://github.com/EduardoVitorInocencio/WearCraft/issues/21) |
 | [P07-T003](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-B_MATERIALS_AND_PBR_PROPERTIES/P07-T003.md) | Implement fabric material catalog and PBR application (get_available_materials, set_material, reset_material) | P07-B | TODO | P07-T002 | Antigravity | [#22](https://github.com/EduardoVitorInocencio/WearCraft/issues/22) |
 | [P07-T004](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/P07-B_MATERIALS_AND_PBR_PROPERTIES/P07-T004.md) | Implement PBR property customization (set_material_properties) | P07-B | TODO | P07-T003 | Antigravity | [#23](https://github.com/EduardoVitorInocencio/WearCraft/issues/23) |

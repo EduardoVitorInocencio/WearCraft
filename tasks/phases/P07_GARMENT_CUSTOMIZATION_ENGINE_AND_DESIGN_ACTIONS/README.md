@@ -1,6 +1,6 @@
 # P07 — Garment Customization Engine & Design Actions
 
-Status: TODO | Owner: Antigravity | Milestone: P07 proposed; GitHub milestone not verified
+Status: IN_PROGRESS | Owner: Antigravity | Milestone: P07 proposed; GitHub milestone not verified
 
 ## Phase contract
 
@@ -31,7 +31,7 @@ Status: TODO | Owner: Antigravity | Milestone: P07 proposed; GitHub milestone no
 
 | Task | Title | Milestone | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- | --- |
-| [P07-T001](P07-A_COLORS_AND_GARMENT_REGIONS/P07-T001.md) | Implement garment region system and stable region identifiers | P07-A | TODO | [P06-T008](../P06_3D_RENDERING_ENGINE/P06-T008.md) | Antigravity | [#88](https://github.com/EduardoVitorInocencio/WearCraft/issues/88) |
+| [P07-T001](P07-A_COLORS_AND_GARMENT_REGIONS/P07-T001.md) | Implement garment region system and stable region identifiers | P07-A | DONE | [P06-T008](../P06_3D_RENDERING_ENGINE/P06-T008.md) | Antigravity | [#88](https://github.com/EduardoVitorInocencio/WearCraft/issues/88) (closed) |
 | [P07-T002](P07-A_COLORS_AND_GARMENT_REGIONS/P07-T002.md) | Implement base and region color customization (set_color, reset_color) | P07-A | TODO | [P07-T001](P07-A_COLORS_AND_GARMENT_REGIONS/P07-T001.md) | Antigravity | [#21](https://github.com/EduardoVitorInocencio/WearCraft/issues/21) |
 | [P07-T003](P07-B_MATERIALS_AND_PBR_PROPERTIES/P07-T003.md) | Implement fabric material catalog and PBR application (get_available_materials, set_material, reset_material) | P07-B | TODO | [P07-T002](P07-A_COLORS_AND_GARMENT_REGIONS/P07-T002.md) | Antigravity | [#22](https://github.com/EduardoVitorInocencio/WearCraft/issues/22) |
 | [P07-T004](P07-B_MATERIALS_AND_PBR_PROPERTIES/P07-T004.md) | Implement PBR property customization (set_material_properties) | P07-B | TODO | [P07-T003](P07-B_MATERIALS_AND_PBR_PROPERTIES/P07-T003.md) | Antigravity | [#23](https://github.com/EduardoVitorInocencio/WearCraft/issues/23) |

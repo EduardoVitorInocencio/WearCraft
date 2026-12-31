@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-ID: WC-TRACE-001 | Version: 0.4.4 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-TRACE-001 | Version: 0.4.5 | Status: APPROVED | Updated: 2026-12-31
 
 All 20 MVP functional requirements map to planned tasks, candidate acceptance checks and tests. The specification baseline and all 18 ADRs are approved; five detailed decision documents remain PROPOSED pending their phase contracts or operational details. GitHub issue numbers come from confirmed creation/reuse; actual implementation commits and PRs are empty. Phase renumbering mapping is in `../tasks/ROADMAP.md` (P01 unchanged; P02 = Frontend Setup; P03 = Design System & Component Playground; P04 = Reusable UI & Domain Components; P05 = Application Shell; P06 = 3D Rendering; P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G; P08 = Mock AI Assistant, Design Persistence & Export; P09 = Frontend Integration & Quality).
 
@@ -120,5 +120,10 @@ operations not in the approved contract.
 
 - **Toolchain & localization foundation**: Tailwind CSS v4 (`tailwindcss` + `@tailwindcss/vite`) wired in `frontend/vite.config.ts` and `frontend/src/styles/index.css`; unified tree-shakeable `radix-ui` primitives re-exported via `frontend/src/components/ui/radixPrimitives.ts`; `i18next` v27 + `react-i18next` v18 configured in `frontend/src/i18n/config.ts` with `en`/`pt-BR` empty namespace placeholders (`common`, `studio`, `ai`, `designs`, `export`, `account`, `errors`), English fallback (`fallbackLng: 'en'`), and missing-key logging.
 - **Verification evidence**: `npm --prefix frontend run build` (0 TS errors, compiled Tailwind CSS bundle emitted) and `npm --prefix frontend run test:contracts` (**41/41 passing**; validated and approved by human developer).
+
+### P02-T003 Lint, typecheck, test, and build tooling (IN_REVIEW)
+
+- **Quality tooling**: ESLint v9 flat config (`frontend/eslint.config.js`), Prettier v3 (`frontend/.prettierrc.json`, `.prettierignore`), Vitest v3 + jsdom + React Testing Library (`frontend/vitest.config.ts`, `frontend/tests/setup.ts`, `frontend/tests/unit/vitestSetup.spec.tsx`), and full npm scripts (`dev`, `lint`, `format`, `format:check`, `typecheck`, `test`, `test:watch`, `test:contracts`, `build`, `preview`).
+- **Verification evidence**: `lint` (0 errors), `format:check` (passed), `typecheck` (0 errors), `test` (Vitest 1/1 passed), `build` (passed), and `test:contracts` (**41/41 passing**; awaiting human approval before DONE).
 
 Nonfunctional requirements map through `NON_FUNCTIONAL_REQUIREMENTS.md`, `TESTING_SPEC.md` and relevant P09/P18 tasks. Development prerequisites map to P00/P01/P10/P18. The complete task and Issue mapping is in `../tasks/TASK_INDEX.md` and `../tasks/GITHUB_ISSUES.md`; repository-relative paths are not claimed to be published remotely.

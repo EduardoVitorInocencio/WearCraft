@@ -12,6 +12,7 @@ import {
 import * as THREE from 'three';
 
 import type { EffectivePbrProperties } from '../../features/customization/pbrCustomization.ts';
+import type { GarmentTexturesState } from '../../features/customization/textureCustomization.ts';
 import {
   DEFAULT_CAMERA_STATE,
   GarmentCameraRig,
@@ -50,6 +51,7 @@ export interface GarmentSceneFacadeProps {
   readonly regionColors?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly regionMaterials?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly regionPbr?: Readonly<Partial<Record<GarmentRegionId, EffectivePbrProperties>>>;
+  readonly regionTextures?: GarmentTexturesState;
   readonly onSelectRegion?: (region: GarmentRegionId) => void;
   readonly cameraState?: CameraViewState;
   readonly onCameraCommand?: (command: CameraCommand) => void;
@@ -105,6 +107,7 @@ export function GarmentSceneFacade({
   regionColors,
   regionMaterials,
   regionPbr,
+  regionTextures,
   onSelectRegion,
   cameraState = DEFAULT_CAMERA_STATE,
   onCameraCommand,
@@ -279,6 +282,21 @@ export function GarmentSceneFacade({
       data-sleeves-roughness={
         regionPbr?.sleeves ? regionPbr.sleeves.roughness.toFixed(2) : undefined
       }
+      data-body-texture={
+        regionTextures?.body?.normal?.assetId ??
+        regionTextures?.body?.baseColor?.assetId ??
+        regionTextures?.body?.roughness?.assetId
+      }
+      data-collar-texture={
+        regionTextures?.collar?.normal?.assetId ??
+        regionTextures?.collar?.baseColor?.assetId ??
+        regionTextures?.collar?.roughness?.assetId
+      }
+      data-sleeves-texture={
+        regionTextures?.sleeves?.normal?.assetId ??
+        regionTextures?.sleeves?.baseColor?.assetId ??
+        regionTextures?.sleeves?.roughness?.assetId
+      }
       data-camera-view={cameraState.view}
       data-lighting-preset={lightingPreset}
       className={
@@ -335,6 +353,7 @@ export function GarmentSceneFacade({
                 regionColors={regionColors}
                 regionMaterials={regionMaterials}
                 regionPbr={regionPbr}
+                regionTextures={regionTextures}
                 onSelectRegion={onSelectRegion}
                 loader={loader}
                 onProgress={handleProgress}

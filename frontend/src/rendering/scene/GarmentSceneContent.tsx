@@ -2,7 +2,9 @@ import { useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useState } from 'react';
 
 import type { EffectivePbrProperties } from '../../features/customization/pbrCustomization.ts';
+import type { GarmentTexturesState } from '../../features/customization/textureCustomization.ts';
 import { applyGarmentRegionMaterials, applyGarmentRegionPbr } from '../materials/index.ts';
+import { applyGarmentRegionTextures } from '../textures/index.ts';
 import {
   applyGarmentRegionColors,
   applyRegionSelectionHighlight,
@@ -27,6 +29,7 @@ export interface GarmentSceneContentProps {
   readonly regionColors?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly regionMaterials?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly regionPbr?: Readonly<Partial<Record<GarmentRegionId, EffectivePbrProperties>>>;
+  readonly regionTextures?: GarmentTexturesState;
   readonly onSelectRegion?: (region: GarmentRegionId) => void;
   readonly loader?: GarmentLoaderFn;
   readonly onProgress?: (progress01: number) => void;
@@ -46,6 +49,7 @@ export function GarmentSceneContent({
   regionColors,
   regionMaterials,
   regionPbr,
+  regionTextures,
   onSelectRegion,
   loader = loadGarmentGlb,
   onProgress,
@@ -112,8 +116,11 @@ export function GarmentSceneContent({
     if (regionPbr) {
       applyGarmentRegionPbr(model, regionPbr);
     }
+    if (regionTextures) {
+      applyGarmentRegionTextures(model, regionTextures);
+    }
     invalidate();
-  }, [invalidate, model, regionMaterials, regionPbr]);
+  }, [invalidate, model, regionMaterials, regionPbr, regionTextures]);
 
   useEffect(() => {
     if (!model) return;

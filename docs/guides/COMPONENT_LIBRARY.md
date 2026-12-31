@@ -59,6 +59,20 @@ export function RegionColorPanel({ value, onChange, swatches, regionLabel }) {
 
 ---
 
+### WearCraft Domain Components (`P04-T002`)
+
+The components in `frontend/src/components/shared/` compose the UI controls above. Their props carry T-shirt, design, viewport, and export concepts. Callers own state changes through callbacks; the components do not load a model, persist a design, execute an AI proposal, or create export files.
+
+| Component | Responsibility | Playground group |
+| --- | --- | --- |
+| `FloatingToolDock` | Single active MVP tool, arrow/Home/End keyboard movement, vertical or horizontal orientation | `wearcraft-dock-inspector` |
+| `ContextualInspector`, `MaterialControls` | Active-tool panel, supported-region warning, predefined fabrics, basic and bounded advanced PBR controls | `wearcraft-dock-inspector` |
+| `GarmentViewportFrame`, `AIAssistantTrigger` | Camera control and load/error/WebGL states; separately opens a future assistant drawer | `wearcraft-viewport-assistant` |
+| `SavedDesignCard`, `RenameDesignDialog`, `DeleteDesignDialog`, `UnsavedChangesDialog` | Gallery states and explicit rename, deletion, and unsaved-edit decisions | `wearcraft-gallery-dialogs` |
+| `ExportConfiguration` | PNG/JSON/ZIP selection, summary, unavailable assets, progress, success, and failure | `wearcraft-export` |
+
+The development examples provide English and Portuguese labels and light/dark/split surfaces. Product routes should supply translated strings from the relevant i18next namespace when composed in later phases. The static T-shirt illustration belongs to P04-T004; the viewport frame accepts it through `children`.
+
 ## 3. Canonical Figma Component Contracts (`3:5`, `3:8`, `3:11`)
 
 The table below documents exact audited dimensions, composition, variants, and prop contracts from canonical Figma symbols to guide `P04` and `P05` implementation without deviating from approved design or MVP scope.

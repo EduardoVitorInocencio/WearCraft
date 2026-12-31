@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-ID: WC-TRACE-001 | Version: 0.4.22 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-TRACE-001 | Version: 0.4.23 | Status: APPROVED | Updated: 2026-12-31
 
 All 20 MVP functional requirements map to planned tasks, candidate acceptance checks and tests. The specification baseline, all 18 ADRs, Phase P00 (`P00-T001`–`P00-T004`), Phase P01 (`P01-T001`–`P01-T004`), Phase P02 (`P02-T001`–`P02-T004`), Phase P03 (`P03-T001`–`P03-T004`), and Phase P04 (`P04-T001`–`P04-T004`) are approved/DONE. Actual commits below reflect local feature-branch history (`feature/p01-api-contracts-and-mock-architecture`, `feature/p02-frontend-setup-and-dependencies`, `feature/p03-design-system-and-component-playground`, and `feature/p04-reusable-ui-and-domain-components`); no PRs have been opened automatically. Phase renumbering mapping is in `../tasks/ROADMAP.md` (P01 unchanged; P02 = Frontend Setup; P03 = Design System & Component Playground; P04 = Reusable UI & Domain Components; P05 = Application Shell; P06 = 3D Rendering; P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G; P08 = Mock AI Assistant, Design Persistence & Export; P09 = Frontend Integration & Quality).
 
@@ -220,5 +220,10 @@ operations not in the approved contract.
 
 - **FR-STUDIO-001, FR-EXPORT-001 -> ADR-007 -> P06-T006 -> Issue [#19](https://github.com/EduardoVitorInocencio/WearCraft/issues/19)**: Added `frontend/src/rendering/scene/resourceDisposal.ts` (`disposeMaterialWithTextures`, `disposeObject3DResources`, `createResourceDisposalRegistry`, `captureCanvasPngDataUrl`), distinct error kinds (`classifySceneError`), loading progress, retry recovery, `webglcontextlost` handling, and visibility-aware frameloop in `GarmentSceneFacade.tsx`.
 - **Acceptance evidence**: `frontend/tests/unit/renderingLifecycleAndDisposal.spec.tsx` (5/5) verifies error classification, deduplicated geometry/material/texture disposal, zero-leak mount/replace/unmount cycles, and safe PNG capture. Lint, format, typecheck, Vitest (89/89), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human developer approved P06-T006 completion and authorized closing Issue #19.
+
+### P06-T007 Mobile rendering behavior (DONE; human-approved)
+
+- **FR-STUDIO-001, FR-UX-001 -> ADR-007 -> P06-T007 -> Issue [#86](https://github.com/EduardoVitorInocencio/WearCraft/issues/86)**: Added `frontend/src/rendering/scene/mobileRenderingProfile.ts` (`resolveViewportTier`, `resolveMobileRenderingProfile`) capping mobile DPR (`[1, 1.5]` / `[1, 1.25]` low-memory) and shadow maps (`512px`), configured explicit `OrbitControls` touch gestures (`ONE: ROTATE`, `TWO: DOLLY_ROTATE`) and `touch-none` on `GarmentSceneFacade.tsx`.
+- **Acceptance evidence**: `frontend/tests/unit/mobileRendering.spec.tsx` (2/2) verifies mobile/tablet/desktop/low-memory profiles, resize tier transitions (`390px` -> `1440px`), `touch-none`, and gesture-independent keyboard controls. Lint, format, typecheck, Vitest (91/91), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human developer approved P06-T007 completion and authorized closing Issue #86.
 
 Nonfunctional requirements map through `NON_FUNCTIONAL_REQUIREMENTS.md`, `TESTING_SPEC.md` and relevant P09/P18 tasks. Development prerequisites map to P00/P01/P10/P18. The complete task and Issue mapping is in `../tasks/TASK_INDEX.md` and `../tasks/GITHUB_ISSUES.md`; repository-relative paths are not claimed to be published remotely.

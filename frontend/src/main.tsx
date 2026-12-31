@@ -4,10 +4,11 @@ import { I18nextProvider } from 'react-i18next';
 
 import './styles/index.css';
 import { App } from './app/App.tsx';
-import { i18n } from './i18n/index.ts';
+import { i18n, initializeLocale } from './i18n/index.ts';
 import { initializeTheme } from './utils/index.ts';
 
 initializeTheme();
+initializeLocale(i18n);
 
 const rootElement = document.getElementById('root');
 

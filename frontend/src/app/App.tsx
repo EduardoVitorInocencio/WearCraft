@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DEV_PLAYGROUND_PATH, shouldRenderDevPlayground } from './devRoute.ts';
 
@@ -22,6 +23,7 @@ function getInitialPathname(override?: string): string {
 }
 
 export function App({ initialPathname, isDevBuild = import.meta.env.DEV }: AppProps = {}) {
+  const { t } = useTranslation('common');
   const [pathname, setPathname] = useState<string>(() => getInitialPathname(initialPathname));
 
   useEffect(() => {
@@ -64,10 +66,17 @@ export function App({ initialPathname, isDevBuild = import.meta.env.DEV }: AppPr
 
   return (
     <main className="flex min-h-screen flex-col gap-3 bg-background p-6 font-sans text-foreground">
-      <h1 className="font-display text-2xl font-bold tracking-tight text-primary">WearCraft</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-primary">
+        {t('app.name', { defaultValue: 'WearCraft' })}
+      </h1>
+      <p className="text-xs font-semibold uppercase tracking-wide text-foreground-muted">
+        {t('app.tagline', { defaultValue: 'Imagine. Design. Wear.' })}
+      </p>
       <p className="max-w-xl text-sm text-foreground-muted">
-        Frontend design tokens configured. Shared UI controls and application screens begin in
-        P03-T003 through P05.
+        {t('app.bootstrapSummary', {
+          defaultValue:
+            'Frontend design system configured. Shared UI controls, design tokens, and bilingual locales are ready for P04–P05.',
+        })}
       </p>
       {import.meta.env.DEV && isDevBuild ? (
         <div className="mt-2">

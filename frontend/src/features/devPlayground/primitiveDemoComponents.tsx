@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   ActionDropdown,
@@ -13,6 +14,7 @@ import {
   ToggleSwitch,
   type ColorSwatchOption,
 } from '../../components/ui/index.ts';
+import { getColorPickerLabels } from '../../i18n/index.ts';
 import { GARMENT_SWATCH_TOKENS } from '../../styles/tokens.ts';
 import type { PlaygroundLocale } from './playgroundCopy.ts';
 
@@ -147,6 +149,7 @@ export function IconButtonShowcaseDemo({ locale }: { readonly locale: Playground
 }
 
 export function ColorControlsShowcaseDemo({ locale }: { readonly locale: PlaygroundLocale }) {
+  const { t } = useTranslation('common');
   const swatches = getDemoSwatches(locale);
   const [selectedHex, setSelectedHex] = useState<string>(GARMENT_SWATCH_TOKENS.olive);
 
@@ -158,30 +161,14 @@ export function ColorControlsShowcaseDemo({ locale }: { readonly locale: Playgro
         onSelect={(hex) => setSelectedHex(hex)}
         ariaLabel={locale === 'pt-BR' ? 'Paleta rápida de cores' : 'Quick color palette'}
         targetLabel={locale === 'pt-BR' ? 'Alvo: Corpo' : 'Target: Body'}
-        customColorLabel={locale === 'pt-BR' ? 'Personalizada' : 'Custom'}
+        customColorLabel={t('colorPicker.customColorName')}
       />
       <ColorPicker
         value={selectedHex}
         onChange={setSelectedHex}
         swatches={swatches}
         targetLabel={locale === 'pt-BR' ? 'Alvo: Corpo' : 'Target: Body'}
-        labels={
-          locale === 'pt-BR'
-            ? {
-                paletteLabel: 'Amostras predefinidas',
-                inputLabel: 'Cor HEX ou RGB',
-                inputPlaceholder: '#153D32 ou rgb(21, 61, 50)',
-                nativePickerLabel: 'Selecionar cor visualmente',
-                applyLabel: 'Aplicar',
-                customColorName: 'Cor personalizada',
-                errors: {
-                  EMPTY: 'Informe uma cor HEX (#RRGGBB) ou RGB (rgb(r, g, b)).',
-                  INVALID_FORMAT: 'Use um HEX (#RGB / #RRGGBB) ou RGB (rgb(r, g, b)) válido.',
-                  OUT_OF_RANGE: 'Os canais RGB devem ser inteiros entre 0 e 255.',
-                },
-              }
-            : undefined
-        }
+        labels={getColorPickerLabels(t)}
       />
     </div>
   );

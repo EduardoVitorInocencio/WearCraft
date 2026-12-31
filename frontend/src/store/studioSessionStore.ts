@@ -18,13 +18,24 @@ import {
   type MaterialAction,
   type MaterialActionExecutionResult,
 } from '../features/customization/materialCatalog.ts';
-import type { GarmentRegionId as ApiGarmentRegionId } from '../types/api.ts';
+import {
+  executeSetMaterialPropertiesAction,
+  INITIAL_GARMENT_PBR_OVERRIDES,
+  resetRegionPbrOverrides,
+  type GarmentPbrOverridesState,
+  type PbrActionExecutionResult,
+} from '../features/customization/pbrCustomization.ts';
+import type {
+  GarmentRegionId as ApiGarmentRegionId,
+  SetMaterialPropertiesAction,
+} from '../types/api.ts';
 
 export type StudioSaveStatus = 'saved' | 'unsaved' | 'saving' | 'error';
 
 export interface DesignHistorySnapshot {
   readonly colors: GarmentColorState;
   readonly materials: GarmentMaterialState;
+  readonly pbrOverrides: GarmentPbrOverridesState;
 }
 
 export interface StudioSessionState {
@@ -38,6 +49,7 @@ export interface StudioSessionState {
   readonly saveStatus: StudioSaveStatus;
   readonly colors: GarmentColorState;
   readonly materials: GarmentMaterialState;
+  readonly pbrOverrides: GarmentPbrOverridesState;
   readonly historyPast: readonly DesignHistorySnapshot[];
   readonly historyFuture: readonly DesignHistorySnapshot[];
 }
@@ -59,6 +71,11 @@ export interface StudioSessionActions {
   ) => MaterialActionExecutionResult;
   /** Updates base garment fabric material from the catalog with undo snapshot tracking. */
   readonly applyBaseMaterial: (materialId: string) => MaterialActionExecutionResult;
+  /** Applies validated `set_material_properties` PBR overrides with undo snapshot tracking. */
+  readonly applyMaterialPropertiesAction: (
+    action: SetMaterialPropertiesAction,
+    supportedRegions?: readonly ApiGarmentRegionId[],
+  ) => PbrActionExecutionResult;
   readonly undo: () => void;
   readonly redo: () => void;
   /** Stub save transition until P08-T006 connects IndexedDB persistence. */
@@ -74,6 +91,7 @@ function captureSnapshot(state: StudioSessionState): DesignHistorySnapshot {
   return {
     colors: state.colors,
     materials: state.materials,
+    pbrOverrides: state.pbrOverrides,
   };
 }
 
@@ -90,6 +108,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
   saveStatus: 'saved',
   colors: INITIAL_GARMENT_COLOR_STATE,
   materials: INITIAL_GARMENT_MATERIAL_STATE,
+  pbrOverrides: INITIAL_GARMENT_PBR_OVERRIDES,
   historyPast: [],
   historyFuture: [],
 
@@ -154,10 +173,15 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     if (!result.ok) {
       return result;
     }
+    const nextPbrOverrides =
+      action.type === 'reset_material'
+        ? resetRegionPbrOverrides(current.pbrOverrides, action.region)
+        : current.pbrOverrides;
     const nextRevision = current.revision + 1;
     const isDirty = nextRevision !== current.savedRevision;
     set({
       materials: result.state,
+      pbrOverrides: nextPbrOverrides,
       historyPast: [...current.historyPast, captureSnapshot(current)],
       historyFuture: [],
       revision: nextRevision,
@@ -190,6 +214,31 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     return result;
   },
 
+  applyMaterialPropertiesAction: (action, supportedRegions = MATERIAL_CUSTOMIZATION_REGIONS) => {
+    const current = get();
+    const result = executeSetMaterialPropertiesAction(
+      current.pbrOverrides,
+      action,
+      supportedRegions,
+    );
+    if (!result.ok) {
+      return result;
+    }
+    const nextRevision = current.revision + 1;
+    const isDirty = nextRevision !== current.savedRevision;
+    set({
+      pbrOverrides: result.state,
+      historyPast: [...current.historyPast, captureSnapshot(current)],
+      historyFuture: [],
+      revision: nextRevision,
+      undoCount: current.undoCount + 1,
+      redoCount: 0,
+      isDirty,
+      saveStatus: isDirty ? 'unsaved' : 'saved',
+    });
+    return result;
+  },
+
   undo: () =>
     set((state) => {
       if (state.undoCount <= 0) {
@@ -202,6 +251,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
         return {
           colors: previous.colors,
           materials: previous.materials,
+          pbrOverrides: previous.pbrOverrides,
           historyPast: state.historyPast.slice(0, -1),
           historyFuture: [captureSnapshot(state), ...state.historyFuture],
           revision: nextRevision,
@@ -232,6 +282,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
         return {
           colors: next.colors,
           materials: next.materials,
+          pbrOverrides: next.pbrOverrides,
           historyPast: [...state.historyPast, captureSnapshot(state)],
           historyFuture: state.historyFuture.slice(1),
           revision: nextRevision,
@@ -271,6 +322,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       historyFuture: [],
       colors: INITIAL_GARMENT_COLOR_STATE,
       materials: INITIAL_GARMENT_MATERIAL_STATE,
+      pbrOverrides: INITIAL_GARMENT_PBR_OVERRIDES,
       isDirty: false,
       saveStatus: 'saved',
     })),

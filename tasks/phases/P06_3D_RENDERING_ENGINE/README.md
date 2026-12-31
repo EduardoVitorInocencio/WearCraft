@@ -24,7 +24,7 @@ Status: IN_PROGRESS | Owner: Antigravity | Milestone: P06 proposed; GitHub miles
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
 | [P06-T001](P06-T001.md) | Validate licensed T-shirt asset and registry contract | DONE | [P05-T004](../P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T004.md); licensed T-shirt asset | Antigravity | [#16](https://github.com/EduardoVitorInocencio/WearCraft/issues/16) (closed) |
-| [P06-T002](P06-T002.md) | Install Three.js, React Three Fiber, and React Three Drei | TODO | [P06-T001](P06-T001.md) | Antigravity | [#85](https://github.com/EduardoVitorInocencio/WearCraft/issues/85) |
+| [P06-T002](P06-T002.md) | Install Three.js, React Three Fiber, and React Three Drei | DONE | [P06-T001](P06-T001.md) | Antigravity | [#85](https://github.com/EduardoVitorInocencio/WearCraft/issues/85) (closed) |
 | [P06-T003](P06-T003.md) | Implement scene and GLB loading facade | TODO | [P06-T002](P06-T002.md) | Antigravity | [#17](https://github.com/EduardoVitorInocencio/WearCraft/issues/17) |
 | [P06-T004](P06-T004.md) | Implement camera controls, rotation, zoom, front/back views, reset | TODO | [P06-T003](P06-T003.md) | Antigravity | [#18](https://github.com/EduardoVitorInocencio/WearCraft/issues/18) |
 | [P06-T005](P06-T005.md) | Implement studio lighting and shadows | TODO | [P06-T003](P06-T003.md) | Antigravity | [#84](https://github.com/EduardoVitorInocencio/WearCraft/issues/84) |

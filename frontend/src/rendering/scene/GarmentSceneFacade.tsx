@@ -1,6 +1,21 @@
 import { Canvas } from '@react-three/fiber';
-import { Component, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 
+import {
+  DEFAULT_CAMERA_STATE,
+  GarmentCameraRig,
+  mapCameraKeyToCommand,
+  type CameraCommand,
+  type CameraViewState,
+} from '../camera/index.ts';
 import {
   GarmentLoadError,
   getActiveGarmentRecord,
@@ -22,6 +37,8 @@ export interface SceneDiagnosticState {
 export interface GarmentSceneFacadeProps {
   readonly garmentType?: GarmentType;
   readonly assetUrlOverride?: string;
+  readonly cameraState?: CameraViewState;
+  readonly onCameraCommand?: (command: CameraCommand) => void;
   readonly checkWebGL?: () => WebGLCapabilityReport;
   readonly loader?: GarmentLoaderFn;
   readonly onDiagnosticChange?: (diagnostic: SceneDiagnosticState) => void;
@@ -64,6 +81,8 @@ class CanvasErrorBoundary extends Component<CanvasErrorBoundaryProps, CanvasErro
 export function GarmentSceneFacade({
   garmentType = 'tshirt',
   assetUrlOverride,
+  cameraState = DEFAULT_CAMERA_STATE,
+  onCameraCommand,
   checkWebGL = detectWebGLSupport,
   loader,
   onDiagnosticChange,
@@ -110,19 +129,37 @@ export function GarmentSceneFacade({
     });
   }, []);
 
+  const handleKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLDivElement>) => {
+      if (!onCameraCommand) return;
+      const command = mapCameraKeyToCommand(event.key);
+      if (!command) return;
+      event.preventDefault();
+      onCameraCommand(command);
+    },
+    [onCameraCommand],
+  );
+
   return (
     <div
+      tabIndex={onCameraCommand ? 0 : undefined}
+      onKeyDown={handleKeyDown}
       data-scene-status={diagnostic.status}
       data-garment-id={record.id}
-      className={className ?? 'relative h-full min-h-[360px] w-full overflow-hidden'}
+      data-camera-view={cameraState.view}
+      className={
+        className ??
+        'relative h-full min-h-[360px] w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+      }
     >
       {webglReport.supported && diagnostic.status !== 'error' ? (
         <CanvasErrorBoundary onRenderError={handleRenderError}>
           <Canvas
             dpr={[1, 2]}
-            camera={{ position: [0, 0, 2.6], fov: 35, near: 0.1, far: 50 }}
+            camera={{ position: [0, 0, cameraState.distance], fov: 35, near: 0.1, far: 50 }}
             gl={{ antialias: true, preserveDrawingBuffer: true }}
           >
+            <GarmentCameraRig cameraState={cameraState} />
             <GarmentSceneContent
               record={record}
               assetUrl={assetUrl}

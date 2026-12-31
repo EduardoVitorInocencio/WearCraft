@@ -25,7 +25,7 @@ components:
             code:
               type: string
               example: REVISION_CONFLICT
-              enum: [REVISION_CONFLICT, INVALID_ACTION_TYPE, UNSUPPORTED_REGION, INVALID_MATERIAL_ID, INVALID_ASSET_ID, VALUE_OUT_OF_RANGE, UNSUPPORTED_OPERATION, UNAUTHORIZED, NOT_FOUND]
+              enum: [BAD_REQUEST, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, REVISION_CONFLICT, CONFLICT, PAYLOAD_TOO_LARGE, VALIDATION_ERROR, INVALID_ACTION_TYPE, UNSUPPORTED_REGION, INVALID_MATERIAL_ID, INVALID_ASSET_ID, VALUE_OUT_OF_RANGE, UNSUPPORTED_OPERATION, AI_INTERPRETATION_FAILED, RATE_LIMITED, IMAGE_GENERATION_FAILED, INTERNAL_ERROR]
             message:
               type: string
               example: 'Region sleeves not supported for this garment'
@@ -382,7 +382,7 @@ components:
               enum: [body, collar, sleeves]
             properties:
               type: object
-              required: [roughness]
+              minProperties: 1
               properties:
                 roughness:
                   type: number
@@ -1179,7 +1179,6 @@ paths:
         FR-PRINT-001 (Upload and place print) and FR-AI-003 (Generate imagery).
         MSW scenario: success (201), invalid MIME (400/422), oversize (413),
         no session (401), quota exceeded (429).
-      security: []
       requestBody:
         required: true
         content:
@@ -1256,7 +1255,6 @@ paths:
         required. Linked to FR-AI-001 (Request change).
         MSW scenario: success (201), invalid design ID (404), no session
         (401), invalid revision (422).
-      security: []
       requestBody:
         required: true
         content:
@@ -1379,7 +1377,6 @@ paths:
         Linked to FR-AI-003 (Generate imagery).
         MSW scenario: success (201), invalid prompt (400/422), generation
         failure (5xx), no session (401), rate limited (429).
-      security: []
       requestBody:
         required: true
         content:
@@ -1421,7 +1418,6 @@ paths:
         P16). Linked to FR-AI-003 (Generate imagery).
         MSW scenario: success (201), invalid prompt (400/422), generation
         failure (5xx), no session (401), rate limited (429).
-      security: []
       requestBody:
         required: true
         content:

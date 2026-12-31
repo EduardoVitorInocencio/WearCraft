@@ -2,7 +2,7 @@
 
 Status: APPROVED | Updated: 2026-12-29
 
-Issue-link reconciliation: IN_REVIEW pending human validation; the approved phase sequence is unchanged.
+Issue-link reconciliation: DONE after human validation; the approved phase sequence is unchanged. Issue #95 remains open under the task's closure restriction.
 
 Repository: `EduardoVitorInocencio/WearCraft`. Use existing `.github/ISSUE_TEMPLATE/tech-task.yml`, `feature.yml`, and `documentation.yml` fields. Correlate by task ID before create; never reopen a closed Issue. This mapping is updated only from actual connector responses. Issue bodies link to the existing planning-branch snapshot; the local Issue-link corrections remain unpublished until an authorized push. Labels/milestones are applied only when verified. Issue descriptions remain in English.
 
@@ -48,7 +48,7 @@ The Issue number in this historical table identifies the original discussion. Sp
 | P00-T001 | #1 | https://github.com/EduardoVitorInocencio/WearCraft/issues/1 | IN_REVIEW |
 | P00-T002 | #2 | https://github.com/EduardoVitorInocencio/WearCraft/issues/2 | BLOCKED |
 | P00-T003 | #3 | https://github.com/EduardoVitorInocencio/WearCraft/issues/3 | IN_REVIEW |
-| P00-T004 | #95 | https://github.com/EduardoVitorInocencio/WearCraft/issues/95 | IN_REVIEW |
+| P00-T004 | #95 | https://github.com/EduardoVitorInocencio/WearCraft/issues/95 | DONE (Issue open) |
 | P01-T001 | #4 | https://github.com/EduardoVitorInocencio/WearCraft/issues/4 | BLOCKED |
 | P01-T002 | #5 | https://github.com/EduardoVitorInocencio/WearCraft/issues/5 | TODO |
 | P01-T003 | #6 | https://github.com/EduardoVitorInocencio/WearCraft/issues/6 | TODO |

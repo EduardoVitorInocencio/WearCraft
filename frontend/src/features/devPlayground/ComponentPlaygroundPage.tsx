@@ -68,6 +68,7 @@ export function ComponentPlaygroundPage({
         entry.id,
         entry.name,
         entry.taskRef,
+        entry.sourcePath ?? '',
         entry.description.en,
         entry.description['pt-BR'],
         ...entry.variants.flatMap((v) => [v.id, v.label.en, v.label['pt-BR']]),
@@ -285,6 +286,11 @@ export function ComponentPlaygroundPage({
                     </span>
                   </div>
                   <p className="mt-1 text-sm text-foreground-muted">{entry.description[locale]}</p>
+                  {entry.sourcePath ? (
+                    <p className="mt-1 font-mono text-[11px] text-foreground-muted">
+                      {entry.sourcePath}
+                    </p>
+                  ) : null}
                 </div>
                 <span className="font-mono text-xs text-foreground-muted">
                   {copy.variantCount(entry.variants.length)}

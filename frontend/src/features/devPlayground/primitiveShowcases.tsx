@@ -1,3 +1,9 @@
+import {
+  PanelContainerShowcaseDemo,
+  PopoverAndTooltipShowcaseDemo,
+  SurfaceAndStatusShowcaseDemo,
+  TabsAndSelectShowcaseDemo,
+} from './p04PrimitiveDemoComponents.tsx';
 import type { PlaygroundEntry } from './playgroundRegistry.ts';
 import {
   ButtonShowcaseDemo,
@@ -15,6 +21,7 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'primitives',
     status: 'available',
     taskRef: 'P03-T003',
+    sourcePath: 'frontend/src/components/ui/Button.tsx',
     description: {
       en: 'Accessible button control with primary, secondary, destructive, ghost, disabled, loading, and Radix Slot states.',
       'pt-BR':
@@ -37,6 +44,7 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'primitives',
     status: 'available',
     taskRef: 'P03-T003',
+    sourcePath: 'frontend/src/components/ui/IconButton.tsx',
     description: {
       en: 'Icon-only button enforcing an accessible aria-label, 44px mobile touch area, active toggle, and loading state.',
       'pt-BR':
@@ -59,6 +67,7 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'primitives',
     status: 'available',
     taskRef: 'P03-T003',
+    sourcePath: 'frontend/src/components/ui/ColorPicker.tsx',
     description: {
       en: 'Theme-independent swatch selector and validated HEX/RGB color picker conveying color name and value without color alone.',
       'pt-BR':
@@ -81,6 +90,7 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'primitives',
     status: 'available',
     taskRef: 'P03-T003',
+    sourcePath: 'frontend/src/components/ui/Dialog.tsx',
     description: {
       en: 'Radix Dialog and AlertDialog primitives with managed focus, Escape dismissal, and explicit destructive confirmation.',
       'pt-BR':
@@ -103,6 +113,7 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'primitives',
     status: 'available',
     taskRef: 'P03-T003',
+    sourcePath: 'frontend/src/components/ui/DropdownMenu.tsx',
     description: {
       en: 'Radix DropdownMenu action menu supporting keyboard navigation, separators, disabled items, and destructive actions.',
       'pt-BR':
@@ -125,6 +136,7 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
     category: 'primitives',
     status: 'available',
     taskRef: 'P03-T003',
+    sourcePath: 'frontend/src/components/ui/FormControls.tsx',
     description: {
       en: 'Radix-backed accessible input, range slider, and switch controls styled with WearCraft design tokens.',
       'pt-BR':
@@ -138,6 +150,98 @@ export const PRIMITIVE_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
           'pt-BR': 'Campo rotulado, slider com limites e switch',
         },
         render: ({ locale }) => <FormControlsShowcaseDemo locale={locale} />,
+      },
+    ],
+  },
+  {
+    id: 'primitive-panel-container',
+    name: 'PanelContainer',
+    category: 'primitives',
+    status: 'available',
+    taskRef: 'P04-T001',
+    sourcePath: 'frontend/src/components/ui/PanelContainer.tsx',
+    description: {
+      en: 'Contextual floating inspector (320px/384px) and collapsible mobile bottom-sheet container.',
+      'pt-BR':
+        'Contêiner de inspetor flutuante (320px/384px) e folha móvel recolhível para painéis contextuais.',
+    },
+    variants: [
+      {
+        id: 'floating-and-sheet',
+        label: {
+          en: 'Floating panel & responsive mobile sheet',
+          'pt-BR': 'Painel flutuante e folha móvel responsiva',
+        },
+        render: ({ locale }) => <PanelContainerShowcaseDemo locale={locale} />,
+      },
+    ],
+  },
+  {
+    id: 'primitive-surface-status',
+    name: 'SurfaceCard, Badge & StatusBanner',
+    category: 'primitives',
+    status: 'available',
+    taskRef: 'P04-T001',
+    sourcePath: 'frontend/src/components/ui/SurfaceCard.tsx',
+    description: {
+      en: 'Token-driven surface cards, semantic status badges, and accessible status/alert banners.',
+      'pt-BR':
+        'Cartões de superfície guiados por tokens, badges semânticos e banners acessíveis de status/alerta.',
+    },
+    variants: [
+      {
+        id: 'cards-badges-banners',
+        label: {
+          en: 'Card tones, semantic badges & loading/error banners',
+          'pt-BR': 'Superfícies, badges semânticos e banners de status',
+        },
+        render: ({ locale }) => <SurfaceAndStatusShowcaseDemo locale={locale} />,
+      },
+    ],
+  },
+  {
+    id: 'primitive-tabs-select',
+    name: 'SegmentedTabs & SelectField',
+    category: 'primitives',
+    status: 'available',
+    taskRef: 'P04-T001',
+    sourcePath: 'frontend/src/components/ui/Tabs.tsx',
+    description: {
+      en: 'Radix Tabs segmented switcher and Radix Select labeled dropdown with keyboard navigation.',
+      'pt-BR':
+        'Abas segmentadas Radix Tabs e seleção rotulada Radix Select com navegação completa por teclado.',
+    },
+    variants: [
+      {
+        id: 'tabs-and-select',
+        label: {
+          en: 'Segmented tabs & labeled select',
+          'pt-BR': 'Abas segmentadas e campo de seleção',
+        },
+        render: ({ locale }) => <TabsAndSelectShowcaseDemo locale={locale} />,
+      },
+    ],
+  },
+  {
+    id: 'primitive-popover-tooltip',
+    name: 'PopoverPanel & Tooltip',
+    category: 'primitives',
+    status: 'available',
+    taskRef: 'P04-T001',
+    sourcePath: 'frontend/src/components/ui/Popover.tsx',
+    description: {
+      en: 'Anchored Radix Popover container and Radix Tooltip helper for compact icon triggers.',
+      'pt-BR':
+        'Popover ancorado Radix Popover e dica acessível Radix Tooltip para botões compactos.',
+    },
+    variants: [
+      {
+        id: 'popover-and-tooltip',
+        label: {
+          en: 'Anchored popover & icon tooltip',
+          'pt-BR': 'Popover ancorado e tooltip de ícone',
+        },
+        render: ({ locale }) => <PopoverAndTooltipShowcaseDemo locale={locale} />,
       },
     ],
   },

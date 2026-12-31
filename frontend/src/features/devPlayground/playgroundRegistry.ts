@@ -31,6 +31,7 @@ export interface PlaygroundEntry {
   readonly category: PlaygroundCategory;
   readonly status: 'available' | 'planned';
   readonly taskRef: string;
+  readonly sourcePath?: string;
   readonly description: Readonly<Record<PlaygroundLocale, string>>;
   readonly variants: readonly PlaygroundVariant[];
 }

@@ -1,11 +1,88 @@
-export function App() {
+import { Suspense, lazy, useEffect, useState } from 'react';
+
+import { DEV_PLAYGROUND_PATH, shouldRenderDevPlayground } from './devRoute.ts';
+
+const LazyComponentPlayground = import.meta.env.DEV
+  ? lazy(() => import('../features/devPlayground/ComponentPlaygroundPage.tsx'))
+  : null;
+
+export interface AppProps {
+  readonly initialPathname?: string;
+  readonly isDevBuild?: boolean;
+}
+
+function getInitialPathname(override?: string): string {
+  if (override !== undefined) {
+    return override;
+  }
+  if (typeof window !== 'undefined') {
+    return window.location.pathname;
+  }
+  return '/';
+}
+
+export function App({ initialPathname, isDevBuild = import.meta.env.DEV }: AppProps = {}) {
+  const [pathname, setPathname] = useState<string>(() => getInitialPathname(initialPathname));
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const handlePopState = () => {
+      setPathname(window.location.pathname);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, []);
+
+  function navigateTo(nextPath: string): void {
+    if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setPathname(nextPath);
+  }
+
+  if (
+    import.meta.env.DEV &&
+    LazyComponentPlayground &&
+    shouldRenderDevPlayground(pathname, isDevBuild)
+  ) {
+    return (
+      <Suspense
+        fallback={
+          <main className="min-h-screen bg-background p-6 text-sm text-foreground-muted">
+            Loading WearCraft Component Playground...
+          </main>
+        }
+      >
+        <LazyComponentPlayground onBackToApp={() => navigateTo('/')} />
+      </Suspense>
+    );
+  }
+
   return (
-    <main className="min-h-screen bg-background text-foreground font-sans p-6 flex flex-col gap-2">
+    <main className="flex min-h-screen flex-col gap-3 bg-background p-6 font-sans text-foreground">
       <h1 className="font-display text-2xl font-bold tracking-tight text-primary">WearCraft</h1>
-      <p className="text-sm text-foreground-muted">
-        Frontend design tokens configured. Component Playground and shared controls begin in
-        P03-T002 and P03-T003.
+      <p className="max-w-xl text-sm text-foreground-muted">
+        Frontend design tokens configured. Shared UI controls and application screens begin in
+        P03-T003 through P05.
       </p>
+      {import.meta.env.DEV && isDevBuild ? (
+        <div className="mt-2">
+          <a
+            href={DEV_PLAYGROUND_PATH}
+            onClick={(event) => {
+              event.preventDefault();
+              navigateTo(DEV_PLAYGROUND_PATH);
+            }}
+            className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-xs font-semibold text-primary shadow-sm transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Open Dev Component Playground ({DEV_PLAYGROUND_PATH})
+          </a>
+        </div>
+      ) : null}
     </main>
   );
 }

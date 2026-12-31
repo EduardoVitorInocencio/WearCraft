@@ -1,9 +1,9 @@
 # Mock API and Local Persistence
 
-ID: WC-MOCK-001 | Version: 0.1.0 | Status: APPROVED | Updated: 2026-12-29
+ID: WC-MOCK-001 | Version: 0.2.0 | Status: APPROVED | Updated: 2026-12-31
 Related requirements: FR-AI-001–003, FR-DESIGN-002, FR-AUTH-001 | ADRs: ADR-003, ADR-005–ADR-006 | Tasks: P01/P08–P09/P17
-Change: initial simulation contract.
+Change: specify MSW handler delegation, fixture catalog, and scenario control protocol.
 
-MSW intercepts only contract-defined `/api/v1` requests. JSON fixtures cover users/sessions, garments, materials, sample prints/patterns, designs, conversations/proposals, export results, and explicit errors. Scenario controls simulate success, validation, 401/403, 404, 5xx, latency, offline, AI parsing failure, and delayed/failed image generation. Handlers must parse and validate requests and emit the same schema/status codes as `contracts/openapi.yaml`; contract tests run against handlers and later real API.
+MSW intercepts only contract-defined `/api/v1` requests and delegates to pure contract-validated route handlers under `frontend/src/mocks/handlers/`. JSON fixtures in `frontend/src/mocks/fixtures/` (`catalog.json`, `users.json`, `designs.json`, `assets.json`, `proposals.json`, `errors.json`) mirror `contracts/examples/` and cover users/sessions, garments, materials, sample prints/patterns, owned designs, AI conversations/proposals, and standardized errors. Scenario controls (`x-mock-scenario` and `x-mock-delay-ms` headers or programmatic test overrides) simulate success, validation (400/422), 401/403, non-disclosing 404 on foreign IDs, 409 revision/reference conflict, 413 oversize upload, 429 rate limit, 5xx server failure, latency, AI parsing failure, and failed image generation without mutating committed mock state on error. Handlers validate requests and responses against `contracts/openapi.yaml` rules; contract tests run against the handler core and later the real API.
 
 IndexedDB stores anonymous design JSON, thumbnails, asset blobs, and schema version under stable IDs. Local writes are transactional where the browser API permits; failed writes report quota/storage errors without claiming success. Mock auth stores only a simulated session marker and is labeled as such in development. Real production mode starts no MSW worker, does not use mock credentials, and fails closed if API configuration is missing. Switching mode changes service configuration, not feature components. Anonymous-to-account import requires explicit user action and collision/ownership rules in `DATABASE_SPEC.md`.

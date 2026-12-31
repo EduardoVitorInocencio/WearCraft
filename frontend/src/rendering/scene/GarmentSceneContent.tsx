@@ -1,8 +1,17 @@
 import { useThree, type ThreeEvent } from '@react-three/fiber';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import type { EffectivePbrProperties } from '../../features/customization/pbrCustomization.ts';
+import type {
+  GarmentPrintLayer,
+  PrintAssetRecord,
+} from '../../features/customization/printCustomization.ts';
 import type { GarmentTexturesState } from '../../features/customization/textureCustomization.ts';
+import {
+  GarmentDecalLayer,
+  resolvePrintOffsetFromWorldPoint,
+  type SurfacePrintHit,
+} from '../decals/index.ts';
 import { applyGarmentRegionMaterials, applyGarmentRegionPbr } from '../materials/index.ts';
 import { applyGarmentRegionTextures } from '../textures/index.ts';
 import {
@@ -30,6 +39,10 @@ export interface GarmentSceneContentProps {
   readonly regionMaterials?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly regionPbr?: Readonly<Partial<Record<GarmentRegionId, EffectivePbrProperties>>>;
   readonly regionTextures?: GarmentTexturesState;
+  readonly prints?: readonly GarmentPrintLayer[];
+  readonly printAssets?: readonly PrintAssetRecord[];
+  readonly printPlacementActive?: boolean;
+  readonly onPlacePrintAtSurface?: (hit: SurfacePrintHit) => void;
   readonly onSelectRegion?: (region: GarmentRegionId) => void;
   readonly loader?: GarmentLoaderFn;
   readonly onProgress?: (progress01: number) => void;
@@ -50,6 +63,10 @@ export function GarmentSceneContent({
   regionMaterials,
   regionPbr,
   regionTextures,
+  prints = [],
+  printAssets = [],
+  printPlacementActive = false,
+  onPlacePrintAtSurface,
   onSelectRegion,
   loader = loadGarmentGlb,
   onProgress,
@@ -128,14 +145,34 @@ export function GarmentSceneContent({
     invalidate();
   }, [invalidate, model, selectedRegion]);
 
+  const printAssetsById = useMemo(
+    () => new Map(printAssets.map((asset) => [asset.id, asset])),
+    [printAssets],
+  );
+
   function handleMeshClick(event: ThreeEvent<MouseEvent>): void {
-    if (!model || !onSelectRegion) return;
+    if (!model || event.delta > 6) return;
     event.stopPropagation();
+
+    if (printPlacementActive && onPlacePrintAtSurface) {
+      const hit = resolvePrintOffsetFromWorldPoint(model, event.point, event.object.name);
+      onPlacePrintAtSurface(hit);
+      return;
+    }
+
+    if (!onSelectRegion) return;
     const region = resolveRegionForMeshName(model.record, event.object.name);
     if (region) {
       onSelectRegion(region);
     }
   }
 
-  return model ? <primitive object={model.root} onClick={handleMeshClick} /> : null;
+  return model ? (
+    <>
+      <primitive object={model.root} onClick={handleMeshClick} />
+      {prints.length > 0 ? (
+        <GarmentDecalLayer model={model} prints={prints} assetsById={printAssetsById} />
+      ) : null}
+    </>
+  ) : null;
 }

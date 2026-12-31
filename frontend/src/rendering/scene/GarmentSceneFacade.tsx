@@ -12,6 +12,10 @@ import {
 import * as THREE from 'three';
 
 import type { EffectivePbrProperties } from '../../features/customization/pbrCustomization.ts';
+import type {
+  GarmentPrintLayer,
+  PrintAssetRecord,
+} from '../../features/customization/printCustomization.ts';
 import type { GarmentTexturesState } from '../../features/customization/textureCustomization.ts';
 import {
   DEFAULT_CAMERA_STATE,
@@ -20,6 +24,7 @@ import {
   type CameraCommand,
   type CameraViewState,
 } from '../camera/index.ts';
+import type { SurfacePrintHit } from '../decals/index.ts';
 import {
   DEFAULT_LIGHTING_PRESET_ID,
   mapLightingKeyToPreset,
@@ -52,6 +57,10 @@ export interface GarmentSceneFacadeProps {
   readonly regionMaterials?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly regionPbr?: Readonly<Partial<Record<GarmentRegionId, EffectivePbrProperties>>>;
   readonly regionTextures?: GarmentTexturesState;
+  readonly prints?: readonly GarmentPrintLayer[];
+  readonly printAssets?: readonly PrintAssetRecord[];
+  readonly printPlacementActive?: boolean;
+  readonly onPlacePrintAtSurface?: (hit: SurfacePrintHit) => void;
   readonly onSelectRegion?: (region: GarmentRegionId) => void;
   readonly cameraState?: CameraViewState;
   readonly onCameraCommand?: (command: CameraCommand) => void;
@@ -108,6 +117,10 @@ export function GarmentSceneFacade({
   regionMaterials,
   regionPbr,
   regionTextures,
+  prints,
+  printAssets,
+  printPlacementActive = false,
+  onPlacePrintAtSurface,
   onSelectRegion,
   cameraState = DEFAULT_CAMERA_STATE,
   onCameraCommand,
@@ -297,11 +310,14 @@ export function GarmentSceneFacade({
         regionTextures?.sleeves?.baseColor?.assetId ??
         regionTextures?.sleeves?.roughness?.assetId
       }
+      data-prints-count={prints ? String(prints.length) : '0'}
+      data-visible-prints-count={prints ? String(prints.filter((p) => p.visible).length) : '0'}
+      data-print-placement-mode={printPlacementActive ? 'active' : 'idle'}
       data-camera-view={cameraState.view}
       data-lighting-preset={lightingPreset}
       className={
         className ??
-        'relative flex h-full min-h-[320px] w-full flex-1 touch-none overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-[420px]'
+        `relative flex h-full min-h-[320px] w-full flex-1 touch-none overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-[420px]${printPlacementActive ? ' cursor-crosshair' : ''}`
       }
     >
       {webglReport.supported && diagnostic.status !== 'error' ? (
@@ -354,6 +370,10 @@ export function GarmentSceneFacade({
                 regionMaterials={regionMaterials}
                 regionPbr={regionPbr}
                 regionTextures={regionTextures}
+                prints={prints}
+                printAssets={printAssets}
+                printPlacementActive={printPlacementActive}
+                onPlacePrintAtSurface={onPlacePrintAtSurface}
                 onSelectRegion={onSelectRegion}
                 loader={loader}
                 onProgress={handleProgress}

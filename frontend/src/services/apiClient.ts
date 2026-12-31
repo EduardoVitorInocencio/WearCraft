@@ -1,8 +1,4 @@
-import {
-  ALLOWED_IMAGE_MIMES,
-  API_BASE_PATH,
-  ERROR_CODES,
-} from '../types/api.ts';
+import { ALLOWED_IMAGE_MIMES, API_BASE_PATH, ERROR_CODES } from '../types/api.ts';
 import type {
   AiMessageInput,
   AiSessionInput,
@@ -80,10 +76,7 @@ function headersToRecord(headers: Headers): Record<string, string> {
 }
 
 function isErrorCode(value: unknown): value is ErrorCode {
-  return (
-    typeof value === 'string' &&
-    (ERROR_CODES as readonly string[]).includes(value)
-  );
+  return typeof value === 'string' && (ERROR_CODES as readonly string[]).includes(value);
 }
 
 function fallbackErrorCodeForStatus(status: number): ErrorCode {
@@ -126,9 +119,7 @@ function extractSafeErrorPayload(
     (body as { error?: unknown }).error !== null
   ) {
     const raw = (body as { error: Record<string, unknown> }).error;
-    const code = isErrorCode(raw.code)
-      ? raw.code
-      : fallbackErrorCodeForStatus(status);
+    const code = isErrorCode(raw.code) ? raw.code : fallbackErrorCodeForStatus(status);
     const message =
       typeof raw.message === 'string' && raw.message.trim().length > 0
         ? raw.message
@@ -138,9 +129,7 @@ function extractSafeErrorPayload(
         ? raw.requestId
         : requestIdFromHeader;
     const details =
-      typeof raw.details === 'object' &&
-      raw.details !== null &&
-      !Array.isArray(raw.details)
+      typeof raw.details === 'object' && raw.details !== null && !Array.isArray(raw.details)
         ? (raw.details as Record<string, unknown>)
         : undefined;
 
@@ -168,14 +157,8 @@ export interface WearCraftApiClient {
     get(options?: ApiRequestOptions): Promise<ApiResult<HealthResponse>>;
   };
   readonly auth: {
-    register(
-      credentials: Credentials,
-      options?: ApiRequestOptions,
-    ): Promise<ApiResult<User>>;
-    login(
-      credentials: Credentials,
-      options?: ApiRequestOptions,
-    ): Promise<ApiResult<User>>;
+    register(credentials: Credentials, options?: ApiRequestOptions): Promise<ApiResult<User>>;
+    login(credentials: Credentials, options?: ApiRequestOptions): Promise<ApiResult<User>>;
     logout(options?: ApiRequestOptions): Promise<ApiResult<void>>;
     getCurrentUser(options?: ApiRequestOptions): Promise<ApiResult<User>>;
   };
@@ -184,31 +167,15 @@ export interface WearCraftApiClient {
     listMaterials(options?: ApiRequestOptions): Promise<ApiResult<Material[]>>;
   };
   readonly designs: {
-    list(
-      query?: ListDesignsQuery,
-      options?: ApiRequestOptions,
-    ): Promise<ApiResult<Design[]>>;
-    create(
-      input: DesignInput,
-      options?: ApiRequestOptions,
-    ): Promise<ApiResult<Design>>;
+    list(query?: ListDesignsQuery, options?: ApiRequestOptions): Promise<ApiResult<Design[]>>;
+    create(input: DesignInput, options?: ApiRequestOptions): Promise<ApiResult<Design>>;
     get(id: Id, options?: ApiRequestOptions): Promise<ApiResult<Design>>;
-    update(
-      id: Id,
-      input: DesignInput,
-      options?: ApiRequestOptions,
-    ): Promise<ApiResult<Design>>;
+    update(id: Id, input: DesignInput, options?: ApiRequestOptions): Promise<ApiResult<Design>>;
     delete(id: Id, options?: ApiRequestOptions): Promise<ApiResult<void>>;
   };
   readonly assets: {
-    upload(
-      file: Blob | File,
-      options?: ApiRequestOptions,
-    ): Promise<ApiResult<Asset>>;
-    get(
-      id: Id,
-      options?: ApiRequestOptions,
-    ): Promise<ApiResult<AssetBinaryResponse>>;
+    upload(file: Blob | File, options?: ApiRequestOptions): Promise<ApiResult<Asset>>;
+    get(id: Id, options?: ApiRequestOptions): Promise<ApiResult<AssetBinaryResponse>>;
     delete(id: Id, options?: ApiRequestOptions): Promise<ApiResult<void>>;
   };
   readonly ai: {
@@ -221,14 +188,8 @@ export interface WearCraftApiClient {
       input: AiMessageInput,
       options?: ApiRequestOptions,
     ): Promise<ApiResult<Proposal>>;
-    confirmProposal(
-      proposalId: Id,
-      options?: ApiRequestOptions,
-    ): Promise<ApiResult<Design>>;
-    rejectProposal(
-      proposalId: Id,
-      options?: ApiRequestOptions,
-    ): Promise<ApiResult<void>>;
+    confirmProposal(proposalId: Id, options?: ApiRequestOptions): Promise<ApiResult<Design>>;
+    rejectProposal(proposalId: Id, options?: ApiRequestOptions): Promise<ApiResult<void>>;
   };
   readonly images: {
     generatePrint(
@@ -418,25 +379,19 @@ export function createApiClient(config: ApiClientConfig = {}): WearCraftApiClien
       login: (credentialsPayload, options) =>
         requestJson<User>('POST', '/auth/login', credentialsPayload, options),
       logout: (options) => requestEmpty('POST', '/auth/logout', options),
-      getCurrentUser: (options) =>
-        requestJson<User>('GET', '/auth/me', undefined, options),
+      getCurrentUser: (options) => requestJson<User>('GET', '/auth/me', undefined, options),
     },
     catalog: {
-      listGarments: (options) =>
-        requestJson<Garment[]>('GET', '/garments', undefined, options),
-      listMaterials: (options) =>
-        requestJson<Material[]>('GET', '/materials', undefined, options),
+      listGarments: (options) => requestJson<Garment[]>('GET', '/garments', undefined, options),
+      listMaterials: (options) => requestJson<Material[]>('GET', '/materials', undefined, options),
     },
     designs: {
       list: (query, options) => {
         const suffix =
-          query?.limit !== undefined
-            ? `?limit=${encodeURIComponent(String(query.limit))}`
-            : '';
+          query?.limit !== undefined ? `?limit=${encodeURIComponent(String(query.limit))}` : '';
         return requestJson<Design[]>('GET', `/designs${suffix}`, undefined, options);
       },
-      create: (input, options) =>
-        requestJson<Design>('POST', '/designs', input, options),
+      create: (input, options) => requestJson<Design>('POST', '/designs', input, options),
       get: (id, options) =>
         requestJson<Design>('GET', `/designs/${encodeURIComponent(id)}`, undefined, options),
       update: (id, input, options) =>
@@ -466,10 +421,8 @@ export function createApiClient(config: ApiClientConfig = {}): WearCraftApiClien
         const data = (await response.json()) as Asset;
         return { ok: true, status: response.status, data, headers };
       },
-      get: (id, options) =>
-        requestBinary(`/assets/${encodeURIComponent(id)}`, options),
-      delete: (id, options) =>
-        requestEmpty('DELETE', `/assets/${encodeURIComponent(id)}`, options),
+      get: (id, options) => requestBinary(`/assets/${encodeURIComponent(id)}`, options),
+      delete: (id, options) => requestEmpty('DELETE', `/assets/${encodeURIComponent(id)}`, options),
     },
     ai: {
       createSession: (input, options) =>
@@ -489,11 +442,7 @@ export function createApiClient(config: ApiClientConfig = {}): WearCraftApiClien
           options,
         ),
       rejectProposal: (proposalId, options) =>
-        requestEmpty(
-          'POST',
-          `/ai/proposals/${encodeURIComponent(proposalId)}/reject`,
-          options,
-        ),
+        requestEmpty('POST', `/ai/proposals/${encodeURIComponent(proposalId)}/reject`, options),
     },
     images: {
       generatePrint: (input, options) =>

@@ -1,7 +1,4 @@
-import {
-  assertMockModeAllowed,
-  type ResolvedApiModeConfig,
-} from '../../config/apiMode.ts';
+import { assertMockModeAllowed, type ResolvedApiModeConfig } from '../../config/apiMode.ts';
 import type { WearCraftApiClient } from '../../services/apiClient.ts';
 import type { LocalDesignStorage } from '../../services/localDesignStorage.ts';
 import type { LocalMockSessionMarker } from '../../services/localStorageSchema.ts';
@@ -87,14 +84,8 @@ export function applyAiSimulationProfile(
     profile.aiMessageScenario,
     `${API_BASE_PATH}/ai/sessions/:id/messages`,
   );
-  runtime.scenarios.setScenario(
-    profile.imagePrintScenario,
-    `${API_BASE_PATH}/images/prints`,
-  );
-  runtime.scenarios.setScenario(
-    profile.imagePatternScenario,
-    `${API_BASE_PATH}/images/patterns`,
-  );
+  runtime.scenarios.setScenario(profile.imagePrintScenario, `${API_BASE_PATH}/images/prints`);
+  runtime.scenarios.setScenario(profile.imagePatternScenario, `${API_BASE_PATH}/images/patterns`);
   return profile;
 }
 

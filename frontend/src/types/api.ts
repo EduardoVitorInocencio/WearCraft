@@ -96,11 +96,7 @@ export const RESETTABLE_PROPERTIES = [
 ] as const;
 export type ResettableProperty = (typeof RESETTABLE_PROPERTIES)[number];
 
-export const ALLOWED_IMAGE_MIMES = [
-  'image/png',
-  'image/jpeg',
-  'image/webp',
-] as const;
+export const ALLOWED_IMAGE_MIMES = ['image/png', 'image/jpeg', 'image/webp'] as const;
 export type AllowedImageMime = (typeof ALLOWED_IMAGE_MIMES)[number];
 
 export interface RepeatUV {
@@ -203,11 +199,7 @@ export const DESIGN_ACTION_TYPES = [
 
 export type DesignActionType = (typeof DESIGN_ACTION_TYPES)[number];
 
-export const UI_ONLY_ACTION_TYPES = [
-  'reset_design',
-  'reset_region',
-  'reset_property',
-] as const;
+export const UI_ONLY_ACTION_TYPES = ['reset_design', 'reset_region', 'reset_property'] as const;
 
 export interface SetColorAction {
   type: 'set_color';
@@ -427,12 +419,7 @@ export interface Capability {
   relatedTests?: string;
 }
 
-export const PROPOSAL_STATUSES = [
-  'pending',
-  'confirmed',
-  'rejected',
-  'stale',
-] as const;
+export const PROPOSAL_STATUSES = ['pending', 'confirmed', 'rejected', 'stale'] as const;
 export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];
 
 export interface Proposal {

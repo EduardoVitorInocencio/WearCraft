@@ -12,14 +12,8 @@ import type {
   MockProposalRecord,
   MockUserRecord,
 } from '../fixtures/index.ts';
-import {
-  validateDesignAction,
-  type ValidationResult,
-} from './contractValidator.ts';
-import {
-  GARMENT_REGIONS,
-  SESSION_COOKIE_NAME,
-} from '../../types/api.ts';
+import { validateDesignAction, type ValidationResult } from './contractValidator.ts';
+import { GARMENT_REGIONS, SESSION_COOKIE_NAME } from '../../types/api.ts';
 import type {
   Asset,
   Design,
@@ -89,16 +83,9 @@ export interface MockStateStore {
   revokeSession(token: string | null): void;
   isAssetReferenced(assetId: string): boolean;
   getOwnedAssetIds(ownerId: string): Set<string>;
-  applyProposalActions(
-    record: MockDesignRecord,
-    actions: DesignAction[],
-  ): ValidationResult<Design>;
+  applyProposalActions(record: MockDesignRecord, actions: DesignAction[]): ValidationResult<Design>;
   listOwnedDesigns(ownerId: string, limit: number): Design[];
-  createOwnedAsset(
-    ownerId: string,
-    asset: Asset,
-    sampleBase64: string,
-  ): Asset;
+  createOwnedAsset(ownerId: string, asset: Asset, sampleBase64: string): Asset;
   createProposalRecord(ownerId: string, proposal: Proposal): Proposal;
 }
 
@@ -124,8 +111,9 @@ export function createMockState(): MockStateStore {
       reqSeq = 1;
       (this as { garments: Garment[] }).garments = cloneDeep(catalogFixtures.garments);
       (this as { materials: Material[] }).materials = cloneDeep(catalogFixtures.materials);
-      (this as { defaultRegionConfiguration: { color: string; materialId: string } })
-        .defaultRegionConfiguration = cloneDeep(catalogFixtures.defaultRegionConfiguration);
+      (
+        this as { defaultRegionConfiguration: { color: string; materialId: string } }
+      ).defaultRegionConfiguration = cloneDeep(catalogFixtures.defaultRegionConfiguration);
 
       this.usersById.clear();
       this.usersByEmail.clear();

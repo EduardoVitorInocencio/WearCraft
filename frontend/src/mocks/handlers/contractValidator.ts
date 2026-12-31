@@ -127,10 +127,7 @@ export function isValidEmail(value: unknown): value is string {
   return typeof value === 'string' && EMAIL_RE.test(value);
 }
 
-function isOneOf<T extends string>(
-  value: unknown,
-  allowed: readonly T[],
-): value is T {
+function isOneOf<T extends string>(value: unknown, allowed: readonly T[]): value is T {
   return typeof value === 'string' && (allowed as readonly string[]).includes(value);
 }
 
@@ -148,13 +145,8 @@ function checkAllowedKeys(
   return null;
 }
 
-function checkOptionalRequiresConfirmation(
-  obj: Record<string, unknown>,
-): ValidationFailure | null {
-  if (
-    obj.requiresConfirmation !== undefined &&
-    typeof obj.requiresConfirmation !== 'boolean'
-  ) {
+function checkOptionalRequiresConfirmation(obj: Record<string, unknown>): ValidationFailure | null {
+  if (obj.requiresConfirmation !== undefined && typeof obj.requiresConfirmation !== 'boolean') {
     return fail(422, 'VALIDATION_ERROR', 'requiresConfirmation must be a boolean.');
   }
   return null;
@@ -243,12 +235,10 @@ export function validateCredentials(input: unknown): ValidationResult<Credential
     });
   }
   if (typeof input.password !== 'string' || input.password.length < 8) {
-    return fail(
-      422,
-      'VALIDATION_ERROR',
-      'Password must be at least 8 characters long.',
-      { field: 'password', minLength: 8 },
-    );
+    return fail(422, 'VALIDATION_ERROR', 'Password must be at least 8 characters long.', {
+      field: 'password',
+      minLength: 8,
+    });
   }
   return ok({ email: input.email, password: input.password });
 }
@@ -346,7 +336,11 @@ export function validateDesignConfiguration(
     if (!isPlainObject(regionVal)) {
       return fail(422, 'VALIDATION_ERROR', `Region ${regionKey} configuration must be an object.`);
     }
-    const regionKeyErr = checkAllowedKeys(regionVal, ['color', 'materialId'], `regions.${regionKey}`);
+    const regionKeyErr = checkAllowedKeys(
+      regionVal,
+      ['color', 'materialId'],
+      `regions.${regionKey}`,
+    );
     if (regionKeyErr) return regionKeyErr;
 
     if (regionVal.color !== undefined && !isValidHexColor(regionVal.color)) {
@@ -412,20 +406,15 @@ export function validateDesignInput(
   if (keyErr) return keyErr;
 
   if (typeof input.name !== 'string' || input.name.trim().length < 1 || input.name.length > 120) {
-    return fail(
-      422,
-      'VALIDATION_ERROR',
-      'Design name must be between 1 and 120 characters.',
-      { field: 'name' },
-    );
+    return fail(422, 'VALIDATION_ERROR', 'Design name must be between 1 and 120 characters.', {
+      field: 'name',
+    });
   }
   if (input.expectedRevision !== undefined && !isPositiveInteger(input.expectedRevision)) {
-    return fail(
-      422,
-      'VALUE_OUT_OF_RANGE',
-      'expectedRevision must be an integer >= 1.',
-      { field: 'expectedRevision', value: input.expectedRevision },
-    );
+    return fail(422, 'VALUE_OUT_OF_RANGE', 'expectedRevision must be an integer >= 1.', {
+      field: 'expectedRevision',
+      value: input.expectedRevision,
+    });
   }
 
   const configResult = validateDesignConfiguration(input.configuration, context);
@@ -433,9 +422,7 @@ export function validateDesignInput(
 
   return ok({
     name: input.name,
-    ...(input.expectedRevision !== undefined
-      ? { expectedRevision: input.expectedRevision }
-      : {}),
+    ...(input.expectedRevision !== undefined ? { expectedRevision: input.expectedRevision } : {}),
     configuration: configResult.value,
   });
 }
@@ -447,11 +434,7 @@ export function validateDesign(
   if (!isPlainObject(input)) {
     return fail(422, 'VALIDATION_ERROR', 'Design must be an object.');
   }
-  const keyErr = checkAllowedKeys(
-    input,
-    ['id', 'name', 'revision', 'configuration'],
-    'Design',
-  );
+  const keyErr = checkAllowedKeys(input, ['id', 'name', 'revision', 'configuration'], 'Design');
   if (keyErr) return keyErr;
 
   if (!isNonEmptyString(input.id)) {
@@ -536,10 +519,7 @@ export function validateDesignAction(
   }
   const type: DesignActionType = input.type;
 
-  if (
-    context.forbidUiOnlyActions &&
-    (UI_ONLY_ACTION_TYPES as readonly string[]).includes(type)
-  ) {
+  if (context.forbidUiOnlyActions && (UI_ONLY_ACTION_TYPES as readonly string[]).includes(type)) {
     return fail(
       422,
       'UNSUPPORTED_OPERATION',
@@ -555,14 +535,23 @@ export function validateDesignAction(
 
   switch (type) {
     case 'set_color': {
-      const keyErr = checkAllowedKeys(input, ['type', 'region', 'color', 'requiresConfirmation'], type);
+      const keyErr = checkAllowedKeys(
+        input,
+        ['type', 'region', 'color', 'requiresConfirmation'],
+        type,
+      );
       if (keyErr) return keyErr;
       const region = validateRegionField(input.region, supportedRegions);
       if (!region.ok) return region;
       if (!isValidHexColor(input.color)) {
-        return fail(422, 'VALUE_OUT_OF_RANGE', 'color must be a valid 6-digit HEX string (#RRGGBB).', {
-          color: input.color,
-        });
+        return fail(
+          422,
+          'VALUE_OUT_OF_RANGE',
+          'color must be a valid 6-digit HEX string (#RRGGBB).',
+          {
+            color: input.color,
+          },
+        );
       }
       return ok(input as unknown as DesignAction);
     }
@@ -679,7 +668,11 @@ export function validateDesignAction(
       const region = validateRegionField(input.region, supportedRegions);
       if (!region.ok) return region;
       if (!isOneOf<TextureType>(input.textureType, TEXTURE_TYPES)) {
-        return fail(422, 'VALIDATION_ERROR', `Unsupported textureType: ${String(input.textureType)}.`);
+        return fail(
+          422,
+          'VALIDATION_ERROR',
+          `Unsupported textureType: ${String(input.textureType)}.`,
+        );
       }
       if (!isNonEmptyString(input.assetId) || !hasId(context.existingAssetIds, input.assetId)) {
         return fail(422, 'INVALID_ASSET_ID', `Asset ${String(input.assetId)} does not exist.`, {
@@ -699,7 +692,11 @@ export function validateDesignAction(
       const region = validateRegionField(input.region, supportedRegions);
       if (!region.ok) return region;
       if (!isOneOf<TextureType>(input.textureType, TEXTURE_TYPES)) {
-        return fail(422, 'VALIDATION_ERROR', `Unsupported textureType: ${String(input.textureType)}.`);
+        return fail(
+          422,
+          'VALIDATION_ERROR',
+          `Unsupported textureType: ${String(input.textureType)}.`,
+        );
       }
       if (!isPositiveNumber(input.scale)) {
         return fail(422, 'VALUE_OUT_OF_RANGE', 'Texture scale must be > 0.', {
@@ -719,7 +716,11 @@ export function validateDesignAction(
       const region = validateRegionField(input.region, supportedRegions);
       if (!region.ok) return region;
       if (!isOneOf<TextureType>(input.textureType, TEXTURE_TYPES)) {
-        return fail(422, 'VALIDATION_ERROR', `Unsupported textureType: ${String(input.textureType)}.`);
+        return fail(
+          422,
+          'VALIDATION_ERROR',
+          `Unsupported textureType: ${String(input.textureType)}.`,
+        );
       }
       const repeat = validateRepeatUV(input.repeat, 'repeat');
       if (!repeat.ok) return repeat;
@@ -753,7 +754,11 @@ export function validateDesignAction(
       const region = validateRegionField(input.region, supportedRegions);
       if (!region.ok) return region;
       if (!isOneOf<TextureType>(input.textureType, TEXTURE_TYPES)) {
-        return fail(422, 'VALIDATION_ERROR', `Unsupported textureType: ${String(input.textureType)}.`);
+        return fail(
+          422,
+          'VALIDATION_ERROR',
+          `Unsupported textureType: ${String(input.textureType)}.`,
+        );
       }
       return ok(input as unknown as DesignAction);
     }
@@ -771,10 +776,15 @@ export function validateDesignAction(
         });
       }
       if (!isOneOf<PrintPosition>(input.position, PRINT_POSITIONS)) {
-        return fail(422, 'VALUE_OUT_OF_RANGE', `Unsupported print position: ${String(input.position)}.`, {
-          position: input.position,
-          supportedPositions: [...PRINT_POSITIONS],
-        });
+        return fail(
+          422,
+          'VALUE_OUT_OF_RANGE',
+          `Unsupported print position: ${String(input.position)}.`,
+          {
+            position: input.position,
+            supportedPositions: [...PRINT_POSITIONS],
+          },
+        );
       }
       if (input.scale !== undefined && !isPositiveNumber(input.scale)) {
         return fail(422, 'VALUE_OUT_OF_RANGE', 'Print scale must be > 0.', { scale: input.scale });
@@ -819,7 +829,11 @@ export function validateDesignAction(
         return fail(422, 'VALIDATION_ERROR', `Print ${String(input.printId)} does not exist.`);
       }
       if (!isOneOf<PrintPosition>(input.position, PRINT_POSITIONS)) {
-        return fail(422, 'VALUE_OUT_OF_RANGE', `Unsupported print position: ${String(input.position)}.`);
+        return fail(
+          422,
+          'VALUE_OUT_OF_RANGE',
+          `Unsupported print position: ${String(input.position)}.`,
+        );
       }
       return ok(input as unknown as DesignAction);
     }
@@ -898,7 +912,9 @@ export function validateDesignAction(
         if (!repeat.ok) return repeat;
       }
       if (input.scale !== undefined && !isPositiveNumber(input.scale)) {
-        return fail(422, 'VALUE_OUT_OF_RANGE', 'Pattern scale must be > 0.', { scale: input.scale });
+        return fail(422, 'VALUE_OUT_OF_RANGE', 'Pattern scale must be > 0.', {
+          scale: input.scale,
+        });
       }
       if (input.rotation !== undefined && !isFiniteNumber(input.rotation)) {
         return fail(422, 'VALUE_OUT_OF_RANGE', 'Pattern rotation must be a finite number.');
@@ -918,7 +934,9 @@ export function validateDesignAction(
       const keyErr = checkAllowedKeys(input, ['type', 'scale', 'requiresConfirmation'], type);
       if (keyErr) return keyErr;
       if (!isPositiveNumber(input.scale)) {
-        return fail(422, 'VALUE_OUT_OF_RANGE', 'Pattern scale must be > 0.', { scale: input.scale });
+        return fail(422, 'VALUE_OUT_OF_RANGE', 'Pattern scale must be > 0.', {
+          scale: input.scale,
+        });
       }
       return ok(input as unknown as DesignAction);
     }
@@ -957,7 +975,11 @@ export function validateDesignAction(
       const region = validateRegionField(input.region, supportedRegions);
       if (!region.ok) return region;
       if (!isOneOf<ResettableProperty>(input.property, RESETTABLE_PROPERTIES)) {
-        return fail(422, 'VALIDATION_ERROR', `Unsupported reset property: ${String(input.property)}.`);
+        return fail(
+          422,
+          'VALIDATION_ERROR',
+          `Unsupported reset property: ${String(input.property)}.`,
+        );
       }
       return ok(input as unknown as DesignAction);
     }
@@ -1104,7 +1126,11 @@ export function validateErrorEnvelope(input: unknown): ValidationResult<ApiError
     return fail(422, 'VALIDATION_ERROR', 'Error message must be a non-empty string.');
   }
   if (input.error.requestId !== undefined && !isNonEmptyString(input.error.requestId)) {
-    return fail(422, 'VALIDATION_ERROR', 'Error requestId must be a non-empty string when present.');
+    return fail(
+      422,
+      'VALIDATION_ERROR',
+      'Error requestId must be a non-empty string when present.',
+    );
   }
   if (input.error.details !== undefined && !isPlainObject(input.error.details)) {
     return fail(422, 'VALIDATION_ERROR', 'Error details must be an object when present.');

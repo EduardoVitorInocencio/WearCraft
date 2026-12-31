@@ -26,11 +26,7 @@ import {
   validateUser,
 } from '../../src/mocks/handlers/index.ts';
 import { errorFixtures } from '../../src/mocks/fixtures/index.ts';
-import {
-  API_BASE_PATH,
-  DESIGN_ACTION_TYPES,
-  UI_ONLY_ACTION_TYPES,
-} from '../../src/types/api.ts';
+import { API_BASE_PATH, DESIGN_ACTION_TYPES, UI_ONLY_ACTION_TYPES } from '../../src/types/api.ts';
 
 const currentDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(currentDir, '../../..');
@@ -259,12 +255,12 @@ test('every OpenAPI path and HTTP operation has a registered mock route descript
     if (/^[a-zA-Z#]/.test(line) && !line.startsWith('#')) {
       break;
     }
-    const pathMatch = line.match(/^  (\/[^\s:]+):$/);
+    const pathMatch = line.match(/^ {2}(\/[^\s:]+):$/);
     if (pathMatch) {
       currentPath = pathMatch[1]!.replace(/\{([^}]+)\}/g, ':$1');
       continue;
     }
-    const methodMatch = line.match(/^    (get|post|put|delete):$/);
+    const methodMatch = line.match(/^ {4}(get|post|put|delete):$/);
     if (methodMatch && currentPath) {
       openapiOperations.add(`${methodMatch[1]!.toUpperCase()} ${API_BASE_PATH}${currentPath}`);
     }

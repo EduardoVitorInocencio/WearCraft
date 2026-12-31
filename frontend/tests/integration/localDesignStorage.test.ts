@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import {
-  ApiModeConfigurationError,
-  resolveApiModeConfig,
-} from '../../src/config/index.ts';
+import { ApiModeConfigurationError, resolveApiModeConfig } from '../../src/config/index.ts';
 import {
   applyAiSimulationProfile,
   createLabeledMockAuthController,
@@ -386,7 +383,6 @@ test('browser IndexedDB driver reports STORAGE_UNAVAILABLE cleanly when indexedD
   const storage = createLocalDesignStorage(unavailableDriver);
   await assert.rejects(
     () => storage.initialize(),
-    (err: unknown) =>
-      err instanceof LocalStorageError && err.code === 'STORAGE_UNAVAILABLE',
+    (err: unknown) => err instanceof LocalStorageError && err.code === 'STORAGE_UNAVAILABLE',
   );
 });

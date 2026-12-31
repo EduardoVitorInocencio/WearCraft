@@ -1,9 +1,5 @@
 import { DESIGN_SCHEMA_VERSION } from '../types/api.ts';
-import type {
-  AllowedImageMime,
-  DesignConfiguration,
-  Id,
-} from '../types/api.ts';
+import type { AllowedImageMime, DesignConfiguration, Id } from '../types/api.ts';
 
 export const LOCAL_DB_NAME = 'wearcraft_local' as const;
 export const LOCAL_DB_VERSION = 2 as const;
@@ -14,8 +10,7 @@ export const LOCAL_STORE_NAMES = {
   meta: 'meta',
 } as const;
 
-export type LocalStoreName =
-  (typeof LOCAL_STORE_NAMES)[keyof typeof LOCAL_STORE_NAMES];
+export type LocalStoreName = (typeof LOCAL_STORE_NAMES)[keyof typeof LOCAL_STORE_NAMES];
 
 export const LOCAL_IMPORT_STATUSES = ['local_only', 'imported'] as const;
 export type LocalImportStatus = (typeof LOCAL_IMPORT_STATUSES)[number];
@@ -28,13 +23,8 @@ export const LOCAL_ASSET_SOURCES = [
 ] as const;
 export type LocalAssetSource = (typeof LOCAL_ASSET_SOURCES)[number];
 
-export const LOCAL_ASSET_LIFECYCLE_STATUSES = [
-  'active',
-  'pending_proposal',
-  'orphaned',
-] as const;
-export type LocalAssetLifecycleStatus =
-  (typeof LOCAL_ASSET_LIFECYCLE_STATUSES)[number];
+export const LOCAL_ASSET_LIFECYCLE_STATUSES = ['active', 'pending_proposal', 'orphaned'] as const;
+export type LocalAssetLifecycleStatus = (typeof LOCAL_ASSET_LIFECYCLE_STATUSES)[number];
 
 export interface LocalDesignRecord {
   id: Id;
@@ -110,11 +100,7 @@ export class LocalStorageError extends Error {
   readonly code: LocalStorageErrorCode;
   readonly details?: Record<string, unknown>;
 
-  constructor(
-    code: LocalStorageErrorCode,
-    message: string,
-    details?: Record<string, unknown>,
-  ) {
+  constructor(code: LocalStorageErrorCode, message: string, details?: Record<string, unknown>) {
     super(message);
     this.name = 'LocalStorageError';
     this.code = code;
@@ -235,15 +221,13 @@ export function runLocalSchemaMigrations(
       ...record,
       thumbnailAssetId:
         typeof record.thumbnailAssetId === 'string' ? record.thumbnailAssetId : null,
-      importStatus:
-        record.importStatus === 'imported' ? 'imported' : 'local_only',
+      importStatus: record.importStatus === 'imported' ? 'imported' : 'local_only',
     }));
 
     ctx.transformAll(LOCAL_STORE_NAMES.assets, (record) => ({
       ...record,
       lifecycleStatus:
-        record.lifecycleStatus === 'pending_proposal' ||
-        record.lifecycleStatus === 'orphaned'
+        record.lifecycleStatus === 'pending_proposal' || record.lifecycleStatus === 'orphaned'
           ? record.lifecycleStatus
           : 'active',
       expiresAt: typeof record.expiresAt === 'string' ? record.expiresAt : null,

@@ -205,10 +205,7 @@ export function createMswHandlers<THandler, TResponse>(
   });
 }
 
-function matchPathPattern(
-  pattern: string,
-  actualPath: string,
-): Record<string, string> | null {
+function matchPathPattern(pattern: string, actualPath: string): Record<string, string> | null {
   const patternParts = pattern.split('/').filter(Boolean);
   const actualParts = actualPath.split('/').filter(Boolean);
   if (patternParts.length !== actualParts.length) return null;
@@ -230,9 +227,7 @@ function matchPathPattern(
  * Fetch-compatible dispatcher backed by the exact same pure route handlers as MSW.
  * Enables contract integration testing in Node.js before Vite/MSW installation in P02.
  */
-export function createMockFetch(
-  runtime: MockRuntime = createMockRuntime(),
-): typeof fetch {
+export function createMockFetch(runtime: MockRuntime = createMockRuntime()): typeof fetch {
   const ctx: MockRouteContext = {
     state: runtime.state,
     scenarios: runtime.scenarios,
@@ -251,8 +246,7 @@ export function createMockFetch(
           ? input.toString()
           : input.url;
 
-    const request =
-      input instanceof Request ? input : new Request(urlStr, init);
+    const request = input instanceof Request ? input : new Request(urlStr, init);
     const url = new URL(request.url, 'http://localhost');
     const method = request.method.toUpperCase() as HttpMethod;
 

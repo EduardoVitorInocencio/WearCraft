@@ -80,9 +80,7 @@ export function normalizeLocale(rawLocale?: string | null): SupportedLocale {
   return 'en';
 }
 
-export function defaultMissingTranslationLogger(
-  event: MissingTranslationEvent,
-): void {
+export function defaultMissingTranslationLogger(event: MissingTranslationEvent): void {
   const suffix = event.fellBackToEnglish
     ? ` (fell back to "${FALLBACK_LOCALE}")`
     : ' (no English fallback found)';
@@ -99,9 +97,7 @@ export interface CreateI18nOptions {
 
 const FALLBACK_LOGGER_PROCESSOR = 'wearcraftMissingFallbackLogger' as const;
 
-export function createWearCraftI18nSync(
-  options: CreateI18nOptions = {},
-): I18nInstance {
+export function createWearCraftI18nSync(options: CreateI18nOptions = {}): I18nInstance {
   const instance = i18next.createInstance();
   const logger = options.onMissingTranslation ?? defaultMissingTranslationLogger;
   const initialLocale = normalizeLocale(options.initialLocale);
@@ -191,17 +187,12 @@ export function createWearCraftI18nSync(
     },
   };
 
-  void instance
-    .use(initReactI18next)
-    .use(fallbackPostProcessor)
-    .init(initOptions);
+  void instance.use(initReactI18next).use(fallbackPostProcessor).init(initOptions);
 
   return instance;
 }
 
-export async function createWearCraftI18n(
-  options: CreateI18nOptions = {},
-): Promise<I18nInstance> {
+export async function createWearCraftI18n(options: CreateI18nOptions = {}): Promise<I18nInstance> {
   return createWearCraftI18nSync(options);
 }
 

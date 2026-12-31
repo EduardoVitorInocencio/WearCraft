@@ -17,11 +17,7 @@ import {
   type MswResolver,
   type MswResponseFactory,
 } from '../../src/mocks/handlers/index.ts';
-import {
-  ApiClientError,
-  createApiClient,
-  unwrapApiResult,
-} from '../../src/services/index.ts';
+import { ApiClientError, createApiClient, unwrapApiResult } from '../../src/services/index.ts';
 import { MOCK_HEADERS, SESSION_COOKIE_NAME } from '../../src/types/api.ts';
 
 function setupClient() {
@@ -546,4 +542,3 @@ test('malformed JSON requests and non-JSON upstream error responses normalize sa
   assert.equal(gatewayResult.error.requestId, 'proxy-502');
   assert.equal(validateErrorEnvelope({ error: gatewayResult.error }).ok, true);
 });
-

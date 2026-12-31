@@ -25,10 +25,7 @@ const SCENARIO_TO_FIXTURE_KEY: Partial<Record<MockScenario, string>> = {
 const MAX_SIMULATED_DELAY_MS = 30_000;
 
 export function isValidMockScenario(value: unknown): value is MockScenario {
-  return (
-    typeof value === 'string' &&
-    (MOCK_SCENARIOS as readonly string[]).includes(value)
-  );
+  return typeof value === 'string' && (MOCK_SCENARIOS as readonly string[]).includes(value);
 }
 
 export function normalizeHeaders(
@@ -62,10 +59,7 @@ export interface MockScenarioController {
   reset(): void;
   resolveScenario(headers: Record<string, string>, routePath: string): MockScenario;
   resolveDelayMs(headers: Record<string, string>): number;
-  buildErrorForScenario(
-    scenario: MockScenario,
-    requestId: string,
-  ): MockScenarioError | null;
+  buildErrorForScenario(scenario: MockScenario, requestId: string): MockScenarioError | null;
 }
 
 export function createScenarioController(): MockScenarioController {
@@ -119,10 +113,7 @@ export function createScenarioController(): MockScenarioController {
       return globalDelayMs;
     },
 
-    buildErrorForScenario(
-      scenario: MockScenario,
-      requestId: string,
-    ): MockScenarioError | null {
+    buildErrorForScenario(scenario: MockScenario, requestId: string): MockScenarioError | null {
       const fixtureKey = SCENARIO_TO_FIXTURE_KEY[scenario];
       if (!fixtureKey) return null;
       const fixture = errorFixtures[fixtureKey];

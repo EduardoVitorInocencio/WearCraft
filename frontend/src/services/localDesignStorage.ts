@@ -1,19 +1,7 @@
-import {
-  assertMockModeAllowed,
-  type ResolvedApiModeConfig,
-} from '../config/apiMode.ts';
-import {
-  validateAssetUpload,
-  validateDesignInput,
-} from '../mocks/handlers/contractValidator.ts';
-import {
-  DESIGN_SCHEMA_VERSION,
-  GARMENT_REGIONS,
-} from '../types/api.ts';
-import type {
-  DesignConfiguration,
-  Id,
-} from '../types/api.ts';
+import { assertMockModeAllowed, type ResolvedApiModeConfig } from '../config/apiMode.ts';
+import { validateAssetUpload, validateDesignInput } from '../mocks/handlers/contractValidator.ts';
+import { DESIGN_SCHEMA_VERSION, GARMENT_REGIONS } from '../types/api.ts';
+import type { DesignConfiguration, Id } from '../types/api.ts';
 import {
   LOCAL_DB_NAME,
   LOCAL_DB_VERSION,
@@ -105,9 +93,7 @@ function computeTotalBytes(
  * Contract-compliant in-memory IndexedDB driver with transactional rollback,
  * quota enforcement, index tracking, and versioned schema upgrades.
  */
-export function createInMemoryLocalDbDriver(
-  options: InMemoryDriverOptions = {},
-): LocalDbDriver {
+export function createInMemoryLocalDbDriver(options: InMemoryDriverOptions = {}): LocalDbDriver {
   let version = options.initialVersion ?? 0;
   const quotaBytes = options.quotaBytes ?? Number.POSITIVE_INFINITY;
   const keyPaths = new Map<LocalStoreName, string>();
@@ -450,15 +436,11 @@ export function createBrowserIndexedDbDriver(
 
     async getApproximateUsageBytes() {
       if (!db) return 0;
-      const designs = await this.runTransaction(
-        [LOCAL_STORE_NAMES.designs],
-        'readonly',
-        (tx) => tx.getAll<Record<string, unknown>>(LOCAL_STORE_NAMES.designs),
+      const designs = await this.runTransaction([LOCAL_STORE_NAMES.designs], 'readonly', (tx) =>
+        tx.getAll<Record<string, unknown>>(LOCAL_STORE_NAMES.designs),
       );
-      const assets = await this.runTransaction(
-        [LOCAL_STORE_NAMES.assets],
-        'readonly',
-        (tx) => tx.getAll<Record<string, unknown>>(LOCAL_STORE_NAMES.assets),
+      const assets = await this.runTransaction([LOCAL_STORE_NAMES.assets], 'readonly', (tx) =>
+        tx.getAll<Record<string, unknown>>(LOCAL_STORE_NAMES.assets),
       );
       return (
         designs.reduce((acc, r) => acc + estimateRecordBytes(r), 0) +
@@ -523,9 +505,7 @@ export interface LocalDesignStorage {
     marker: Omit<LocalMockSessionMarker, 'isSimulated' | 'label'>,
     apiModeConfig: ResolvedApiModeConfig,
   ): Promise<LocalMockSessionMarker>;
-  getMockSession(
-    apiModeConfig: ResolvedApiModeConfig,
-  ): Promise<LocalMockSessionMarker | null>;
+  getMockSession(apiModeConfig: ResolvedApiModeConfig): Promise<LocalMockSessionMarker | null>;
   clearMockSession(): Promise<void>;
 }
 
@@ -534,10 +514,7 @@ function collectReferencedAssetIds(design: LocalDesignRecord): Set<Id> {
   if (design.thumbnailAssetId) {
     ids.add(design.thumbnailAssetId);
   }
-  if (
-    design.configuration.pattern &&
-    typeof design.configuration.pattern.assetId === 'string'
-  ) {
+  if (design.configuration.pattern && typeof design.configuration.pattern.assetId === 'string') {
     ids.add(design.configuration.pattern.assetId);
   }
   for (const print of design.configuration.prints) {
@@ -567,10 +544,7 @@ export function createLocalDesignStorage(
 
     async getSchemaVersion() {
       return driver.runTransaction([LOCAL_STORE_NAMES.meta], 'readonly', async (tx) => {
-        const meta = await tx.get<LocalMetaRecord>(
-          LOCAL_STORE_NAMES.meta,
-          'schemaVersion',
-        );
+        const meta = await tx.get<LocalMetaRecord>(LOCAL_STORE_NAMES.meta, 'schemaVersion');
         return typeof meta?.value === 'number' ? meta.value : driver.getVersion();
       });
     },
@@ -651,10 +625,7 @@ export function createLocalDesignStorage(
             }
           }
 
-          await tx.put(
-            LOCAL_STORE_NAMES.designs,
-            candidate as unknown as Record<string, unknown>,
-          );
+          await tx.put(LOCAL_STORE_NAMES.designs, candidate as unknown as Record<string, unknown>);
           return cloneRecord(candidate);
         },
       );
@@ -667,10 +638,8 @@ export function createLocalDesignStorage(
     },
 
     async listDesigns() {
-      const designs = await driver.runTransaction(
-        [LOCAL_STORE_NAMES.designs],
-        'readonly',
-        (tx) => tx.getAll<LocalDesignRecord>(LOCAL_STORE_NAMES.designs),
+      const designs = await driver.runTransaction([LOCAL_STORE_NAMES.designs], 'readonly', (tx) =>
+        tx.getAll<LocalDesignRecord>(LOCAL_STORE_NAMES.designs),
       );
       return designs.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     },
@@ -750,10 +719,7 @@ export function createLocalDesignStorage(
       };
 
       await driver.runTransaction([LOCAL_STORE_NAMES.assets], 'readwrite', async (tx) => {
-        await tx.put(
-          LOCAL_STORE_NAMES.assets,
-          record as unknown as Record<string, unknown>,
-        );
+        await tx.put(LOCAL_STORE_NAMES.assets, record as unknown as Record<string, unknown>);
       });
       return cloneRecord(record);
     },
@@ -775,10 +741,7 @@ export function createLocalDesignStorage(
           lifecycleStatus: 'active',
           expiresAt: null,
         };
-        await tx.put(
-          LOCAL_STORE_NAMES.assets,
-          updated as unknown as Record<string, unknown>,
-        );
+        await tx.put(LOCAL_STORE_NAMES.assets, updated as unknown as Record<string, unknown>);
         return cloneRecord(updated);
       });
     },
@@ -790,10 +753,7 @@ export function createLocalDesignStorage(
         async (tx) => {
           const asset = await tx.get<LocalAssetRecord>(LOCAL_STORE_NAMES.assets, assetId);
           if (!asset) {
-            throw new LocalStorageError(
-              'NOT_FOUND',
-              `Local asset "${assetId}" was not found.`,
-            );
+            throw new LocalStorageError('NOT_FOUND', `Local asset "${assetId}" was not found.`);
           }
 
           const designs = await tx.getAll<LocalDesignRecord>(LOCAL_STORE_NAMES.designs);
@@ -812,9 +772,7 @@ export function createLocalDesignStorage(
       );
     },
 
-    async reconcileExpiredOrOrphanAssets(
-      nowIso: string = new Date().toISOString(),
-    ): Promise<Id[]> {
+    async reconcileExpiredOrOrphanAssets(nowIso: string = new Date().toISOString()): Promise<Id[]> {
       return driver.runTransaction(
         [LOCAL_STORE_NAMES.designs, LOCAL_STORE_NAMES.assets],
         'readwrite',
@@ -853,15 +811,9 @@ export function createLocalDesignStorage(
         [LOCAL_STORE_NAMES.designs, LOCAL_STORE_NAMES.assets],
         'readwrite',
         async (tx) => {
-          const design = await tx.get<LocalDesignRecord>(
-            LOCAL_STORE_NAMES.designs,
-            designId,
-          );
+          const design = await tx.get<LocalDesignRecord>(LOCAL_STORE_NAMES.designs, designId);
           if (!design) {
-            throw new LocalStorageError(
-              'NOT_FOUND',
-              `Local design "${designId}" was not found.`,
-            );
+            throw new LocalStorageError('NOT_FOUND', `Local design "${designId}" was not found.`);
           }
 
           const importToken = design.importToken ?? nextLocalId('import');
@@ -913,10 +865,7 @@ export function createLocalDesignStorage(
       return driver.runTransaction([LOCAL_STORE_NAMES.designs], 'readwrite', async (tx) => {
         const design = await tx.get<LocalDesignRecord>(LOCAL_STORE_NAMES.designs, designId);
         if (!design) {
-          throw new LocalStorageError(
-            'NOT_FOUND',
-            `Local design "${designId}" was not found.`,
-          );
+          throw new LocalStorageError('NOT_FOUND', `Local design "${designId}" was not found.`);
         }
         const updated: LocalDesignRecord = {
           ...design,
@@ -925,10 +874,7 @@ export function createLocalDesignStorage(
           importToken,
           updatedAt: nowIso,
         };
-        await tx.put(
-          LOCAL_STORE_NAMES.designs,
-          updated as unknown as Record<string, unknown>,
-        );
+        await tx.put(LOCAL_STORE_NAMES.designs, updated as unknown as Record<string, unknown>);
         return cloneRecord(updated);
       });
     },
@@ -960,10 +906,7 @@ export function createLocalDesignStorage(
         return null;
       }
       return driver.runTransaction([LOCAL_STORE_NAMES.meta], 'readonly', async (tx) => {
-        const meta = await tx.get<LocalMetaRecord>(
-          LOCAL_STORE_NAMES.meta,
-          MOCK_SESSION_META_KEY,
-        );
+        const meta = await tx.get<LocalMetaRecord>(LOCAL_STORE_NAMES.meta, MOCK_SESSION_META_KEY);
         return meta ? (cloneRecord(meta.value) as LocalMockSessionMarker) : null;
       });
     },

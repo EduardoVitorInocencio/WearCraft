@@ -3,4 +3,4 @@
  * Pinned major version: Tailwind CSS v4 (@tailwindcss/vite).
  * Figma primitive and semantic tokens will be mapped under @theme in P03-T001.
  */
-@import "tailwindcss";
+@import 'tailwindcss';

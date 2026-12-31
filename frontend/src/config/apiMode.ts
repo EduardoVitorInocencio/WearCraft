@@ -17,11 +17,7 @@ export class ApiModeConfigurationError extends Error {
   readonly code: ApiModeErrorCode;
   readonly details?: Record<string, unknown>;
 
-  constructor(
-    code: ApiModeErrorCode,
-    message: string,
-    details?: Record<string, unknown>,
-  ) {
+  constructor(code: ApiModeErrorCode, message: string, details?: Record<string, unknown>) {
     super(message);
     this.name = 'ApiModeConfigurationError';
     this.code = code;
@@ -37,9 +33,7 @@ export interface ApiModeEnvInput {
   DEV?: boolean;
 }
 
-export type AuthBoundaryLabel =
-  | 'REAL_BACKEND_SESSION'
-  | 'SIMULATED_MOCK_SESSION_DEV_ONLY';
+export type AuthBoundaryLabel = 'REAL_BACKEND_SESSION' | 'SIMULATED_MOCK_SESSION_DEV_ONLY';
 
 export interface ResolvedApiModeConfig {
   readonly mode: ApiMode;
@@ -80,9 +74,7 @@ function isValidApiBaseUrl(rawUrl: string): boolean {
 
 function normalizeBaseUrl(rawUrl: string): string {
   const trimmed = rawUrl.trim();
-  return trimmed.length > 1 && trimmed.endsWith('/')
-    ? trimmed.slice(0, -1)
-    : trimmed;
+  return trimmed.length > 1 && trimmed.endsWith('/') ? trimmed.slice(0, -1) : trimmed;
 }
 
 function detectProduction(env: ApiModeEnvInput): boolean {
@@ -120,8 +112,7 @@ export function resolveApiModeConfig(env: ApiModeEnvInput): ResolvedApiModeConfi
     );
   }
 
-  const rawBaseUrl =
-    typeof env.VITE_API_BASE_URL === 'string' ? env.VITE_API_BASE_URL.trim() : '';
+  const rawBaseUrl = typeof env.VITE_API_BASE_URL === 'string' ? env.VITE_API_BASE_URL.trim() : '';
 
   if (rawMode === 'real') {
     if (rawBaseUrl.length === 0) {
@@ -170,9 +161,7 @@ export function resolveApiModeConfig(env: ApiModeEnvInput): ResolvedApiModeConfi
   });
 }
 
-export function safeResolveApiModeConfig(
-  env: ApiModeEnvInput,
-): ApiModeResolutionResult {
+export function safeResolveApiModeConfig(env: ApiModeEnvInput): ApiModeResolutionResult {
   try {
     return { ok: true, config: resolveApiModeConfig(env) };
   } catch (err) {

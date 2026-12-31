@@ -15,15 +15,8 @@ import {
   parseSessionCookie,
   type MockStateStore,
 } from './mockState.ts';
-import {
-  waitDelay,
-  type MockScenarioController,
-} from './scenarioControl.ts';
-import {
-  API_BASE_PATH,
-  GARMENT_REGIONS,
-  SESSION_COOKIE_NAME,
-} from '../../types/api.ts';
+import { waitDelay, type MockScenarioController } from './scenarioControl.ts';
+import { API_BASE_PATH, GARMENT_REGIONS, SESSION_COOKIE_NAME } from '../../types/api.ts';
 import type {
   AllowedImageMime,
   ApiErrorEnvelope,
@@ -111,17 +104,12 @@ function errorResponse(
   details?: Record<string, unknown>,
 ): MockHttpResponse {
   const envelope: ApiErrorEnvelope = {
-    error: details
-      ? { code, message, requestId, details }
-      : { code, message, requestId },
+    error: details ? { code, message, requestId, details } : { code, message, requestId },
   };
   return jsonResponse(status, envelope, { 'x-request-id': requestId });
 }
 
-function parseJsonRequired(
-  req: MockHttpRequest,
-  requestId: string,
-): MockHttpResponse | null {
+function parseJsonRequired(req: MockHttpRequest, requestId: string): MockHttpResponse | null {
   if (req.rawBodyError) {
     return errorResponse(
       400,
@@ -165,10 +153,7 @@ function validateDesignAssetReferences(
   return null;
 }
 
-function interpretMockPrompt(
-  message: string,
-  ownedAssetIds: Set<string>,
-): DesignAction[] {
+function interpretMockPrompt(message: string, ownedAssetIds: Set<string>): DesignAction[] {
   const lower = message.toLowerCase();
   const actions: DesignAction[] = [];
 
@@ -316,12 +301,7 @@ export function createMockRouteDescriptors(): MockRouteDescriptor[] {
 
         const user = state.usersByEmail.get(validated.value.email.toLowerCase());
         if (!user || user.mockPassword !== validated.value.password) {
-          return errorResponse(
-            401,
-            'UNAUTHORIZED',
-            'Invalid email or password.',
-            requestId,
-          );
+          return errorResponse(401, 'UNAUTHORIZED', 'Invalid email or password.', requestId);
         }
 
         const token = state.nextId('tok');
@@ -446,8 +426,8 @@ export function createMockRouteDescriptors(): MockRouteDescriptor[] {
         if (parseErr) return parseErr;
 
         const garment =
-          typeof (req.jsonBody as { configuration?: { garmentId?: unknown } } | null)
-            ?.configuration?.garmentId === 'string'
+          typeof (req.jsonBody as { configuration?: { garmentId?: unknown } } | null)?.configuration
+            ?.garmentId === 'string'
             ? state.getGarmentById(
                 (req.jsonBody as { configuration: { garmentId: string } }).configuration.garmentId,
               )
@@ -535,8 +515,8 @@ export function createMockRouteDescriptors(): MockRouteDescriptor[] {
         if (parseErr) return parseErr;
 
         const targetGarmentId =
-          typeof (req.jsonBody as { configuration?: { garmentId?: unknown } } | null)
-            ?.configuration?.garmentId === 'string'
+          typeof (req.jsonBody as { configuration?: { garmentId?: unknown } } | null)?.configuration
+            ?.garmentId === 'string'
             ? (req.jsonBody as { configuration: { garmentId: string } }).configuration.garmentId
             : record.design.configuration.garmentId;
         const garment = state.getGarmentById(targetGarmentId);
@@ -660,11 +640,7 @@ export function createMockRouteDescriptors(): MockRouteDescriptor[] {
           mime: validated.value.mime,
           sizeBytes: validated.value.sizeBytes,
         };
-        const stored = state.createOwnedAsset(
-          user.id,
-          asset,
-          encodeBytesToBase64(bytes),
-        );
+        const stored = state.createOwnedAsset(user.id, asset, encodeBytesToBase64(bytes));
         return jsonResponse(201, stored);
       },
     },
@@ -826,8 +802,8 @@ export function createMockRouteDescriptors(): MockRouteDescriptor[] {
 
         const proposalCheck = validateProposal(proposal, {
           supportedRegions:
-            state.getGarmentById(designRecord.design.configuration.garmentId)
-              ?.availableRegions ?? GARMENT_REGIONS,
+            state.getGarmentById(designRecord.design.configuration.garmentId)?.availableRegions ??
+            GARMENT_REGIONS,
           supportedMaterialIds: state.getSupportedMaterialIds(),
           existingAssetIds: ownedAssetIds,
           forbidUiOnlyActions: true,
@@ -893,10 +869,7 @@ export function createMockRouteDescriptors(): MockRouteDescriptor[] {
           );
         }
 
-        const applied = state.applyProposalActions(
-          designRecord,
-          proposalRecord.proposal.actions,
-        );
+        const applied = state.applyProposalActions(designRecord, proposalRecord.proposal.actions);
         if (!applied.ok) {
           return errorResponse(
             applied.status,

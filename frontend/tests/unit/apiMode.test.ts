@@ -17,8 +17,7 @@ test('production builds strictly reject VITE_API_MODE=mock (fail closed)', () =>
         PROD: true,
       }),
     (err: unknown) =>
-      err instanceof ApiModeConfigurationError &&
-      err.code === 'MOCK_MODE_FORBIDDEN_IN_PRODUCTION',
+      err instanceof ApiModeConfigurationError && err.code === 'MOCK_MODE_FORBIDDEN_IN_PRODUCTION',
   );
 
   assert.throws(
@@ -28,8 +27,7 @@ test('production builds strictly reject VITE_API_MODE=mock (fail closed)', () =>
         MODE: 'production',
       }),
     (err: unknown) =>
-      err instanceof ApiModeConfigurationError &&
-      err.code === 'MOCK_MODE_FORBIDDEN_IN_PRODUCTION',
+      err instanceof ApiModeConfigurationError && err.code === 'MOCK_MODE_FORBIDDEN_IN_PRODUCTION',
   );
 });
 
@@ -53,7 +51,12 @@ test('real mode requires a valid VITE_API_BASE_URL and disables all mock capabil
   assert.equal(missingUrl.ok, false);
   assert.equal(missingUrl.error.code, 'MISSING_API_BASE_URL');
 
-  for (const badUrl of ['//evil.example/api', 'javascript:alert(1)', 'not a url', 'ftp://host/api']) {
+  for (const badUrl of [
+    '//evil.example/api',
+    'javascript:alert(1)',
+    'not a url',
+    'ftp://host/api',
+  ]) {
     const badRes = safeResolveApiModeConfig({
       VITE_API_MODE: 'real',
       VITE_API_BASE_URL: badUrl,

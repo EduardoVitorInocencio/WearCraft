@@ -1,6 +1,6 @@
 # P05 — Application Shell & Screen Composition
 
-Status: TODO | Owner: Antigravity | Milestone: P05 proposed; GitHub milestone not verified
+Status: IN_PROGRESS | Owner: Antigravity | Milestone: P05 proposed; GitHub milestone not verified
 
 ## Phase contract
 
@@ -9,7 +9,7 @@ Status: TODO | Owner: Antigravity | Milestone: P05 proposed; GitHub milestone no
 - Out of scope: later phases, other garments, real Three.js rendering, garment customization, AI.
 - Related specifications: `../../../specs/UX_SPEC.md`, `../../../specs/FRONTEND_SPEC.md`, `../../../specs/DESIGN_SYSTEM_SPEC.md`; `../../../SPEC.md`.
 - Related requirements: FR-STUDIO-001, FR-PREF-001, FR-UX-001.
-- Prerequisites and phase dependency: P04 acceptance. Current specs/ADRs are not marked APPROVED; resolve relevant decisions before implementation.
+- Prerequisites and phase dependency: P04 accepted (`P04-T001`–`P04-T004` DONE); relevant specs, ADR-002 and ADR-017 are APPROVED. The phase branch starts at approved P04 because local `dev` has not integrated prior phases.
 - Responsible: Antigravity.
 - Required libraries: React Router if approved; Radix UI, Zustand, i18next. Introduce dependencies only when their task is authorized.
 - Learning objective: understand the contracts, boundaries and verification approach for application shell & screen composition.
@@ -23,7 +23,7 @@ Status: TODO | Owner: Antigravity | Milestone: P05 proposed; GitHub milestone no
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P05-T001](P05-T001.md) | Implement routes and responsive shell | TODO | [P04-T004](../P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T004.md) | Antigravity | [#12](https://github.com/EduardoVitorInocencio/WearCraft/issues/12) |
+| [P05-T001](P05-T001.md) | Implement routes and responsive shell | IN_PROGRESS | [P04-T004](../P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T004.md) | Antigravity | [#12](https://github.com/EduardoVitorInocencio/WearCraft/issues/12) |
 | [P05-T002](P05-T002.md) | Build dock and contextual panel navigation | TODO | [P05-T001](P05-T001.md) | Antigravity | [#13](https://github.com/EduardoVitorInocencio/WearCraft/issues/13) |
 | [P05-T003](P05-T003.md) | Add editor history and save controls | TODO | [P05-T002](P05-T002.md) | Antigravity | [#14](https://github.com/EduardoVitorInocencio/WearCraft/issues/14) |
 | [P05-T004](P05-T004.md) | Create mock account and preferences surfaces | TODO | [P05-T003](P05-T003.md) | Antigravity | [#15](https://github.com/EduardoVitorInocencio/WearCraft/issues/15) |

@@ -9,7 +9,9 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
+import * as THREE from 'three';
 
+import type { EffectivePbrProperties } from '../../features/customization/pbrCustomization.ts';
 import {
   DEFAULT_CAMERA_STATE,
   GarmentCameraRig,
@@ -47,6 +49,7 @@ export interface GarmentSceneFacadeProps {
   readonly selectedRegion?: GarmentRegionId | null;
   readonly regionColors?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly regionMaterials?: Readonly<Partial<Record<GarmentRegionId, string>>>;
+  readonly regionPbr?: Readonly<Partial<Record<GarmentRegionId, EffectivePbrProperties>>>;
   readonly onSelectRegion?: (region: GarmentRegionId) => void;
   readonly cameraState?: CameraViewState;
   readonly onCameraCommand?: (command: CameraCommand) => void;
@@ -101,6 +104,7 @@ export function GarmentSceneFacade({
   selectedRegion = null,
   regionColors,
   regionMaterials,
+  regionPbr,
   onSelectRegion,
   cameraState = DEFAULT_CAMERA_STATE,
   onCameraCommand,
@@ -270,6 +274,11 @@ export function GarmentSceneFacade({
       data-body-material={regionMaterials?.body}
       data-collar-material={regionMaterials?.collar}
       data-sleeves-material={regionMaterials?.sleeves}
+      data-body-roughness={regionPbr?.body ? regionPbr.body.roughness.toFixed(2) : undefined}
+      data-collar-roughness={regionPbr?.collar ? regionPbr.collar.roughness.toFixed(2) : undefined}
+      data-sleeves-roughness={
+        regionPbr?.sleeves ? regionPbr.sleeves.roughness.toFixed(2) : undefined
+      }
       data-camera-view={cameraState.view}
       data-lighting-preset={lightingPreset}
       className={
@@ -289,6 +298,8 @@ export function GarmentSceneFacade({
                 antialias: mobileProfile.antialias,
                 preserveDrawingBuffer: true,
                 powerPreference: mobileProfile.powerPreference,
+                toneMapping: THREE.ACESFilmicToneMapping,
+                toneMappingExposure: 1.05,
               }}
               onCreated={({ gl }) => {
                 const domElement = gl.domElement;
@@ -323,6 +334,7 @@ export function GarmentSceneFacade({
                 selectedRegion={selectedRegion}
                 regionColors={regionColors}
                 regionMaterials={regionMaterials}
+                regionPbr={regionPbr}
                 onSelectRegion={onSelectRegion}
                 loader={loader}
                 onProgress={handleProgress}

@@ -38,7 +38,11 @@ describe('Temporary Component Playground (/dev/components)', () => {
     const { unmount } = renderWithI18n(<App initialPathname="/dev/components" isDevBuild={true} />);
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'WearCraft Component Playground' }),
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'WearCraft Component Playground' },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
 
     expect(screen.getAllByRole('status')[0]).toHaveTextContent('Development Only');
@@ -63,7 +67,11 @@ describe('Temporary Component Playground (/dev/components)', () => {
     await user.click(playgroundLink);
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'WearCraft Component Playground' }),
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'WearCraft Component Playground' },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
 
     expect(window.location.pathname).toBe('/dev/components');

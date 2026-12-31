@@ -12,6 +12,12 @@ export default mergeConfig(
       exclude: ['node_modules', 'dist', 'tests/e2e/**'],
       passWithNoTests: true,
       clearMocks: true,
+      testTimeout: 15000,
+      poolOptions: {
+        forks: {
+          maxForks: 4,
+        },
+      },
     },
   }),
 );

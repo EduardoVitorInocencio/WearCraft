@@ -1,0 +1,220 @@
+{
+  "invalidActions": [
+    {
+      "case": "unknown action type",
+      "expectedCode": "INVALID_ACTION_TYPE",
+      "payload": {
+        "type": "generate_3d_mesh",
+        "region": "body"
+      }
+    },
+    {
+      "case": "unsupported garment region",
+      "expectedCode": "UNSUPPORTED_REGION",
+      "payload": {
+        "type": "set_color",
+        "region": "hood",
+        "color": "#B96C52"
+      }
+    },
+    {
+      "case": "invalid hex color syntax",
+      "expectedCode": "VALUE_OUT_OF_RANGE",
+      "payload": {
+        "type": "set_color",
+        "region": "body",
+        "color": "terracotta"
+      }
+    },
+    {
+      "case": "unexpected extra property on discriminated action",
+      "expectedCode": "VALIDATION_ERROR",
+      "payload": {
+        "type": "set_color",
+        "region": "body",
+        "color": "#B96C52",
+        "materialId": "material-cotton"
+      }
+    },
+    {
+      "case": "unknown material identifier",
+      "expectedCode": "INVALID_MATERIAL_ID",
+      "payload": {
+        "type": "set_material",
+        "region": "body",
+        "materialId": "material-silk-unsupported"
+      }
+    },
+    {
+      "case": "roughness above upper bound",
+      "expectedCode": "VALUE_OUT_OF_RANGE",
+      "payload": {
+        "type": "set_material_properties",
+        "region": "body",
+        "properties": {
+          "roughness": 1.5
+        }
+      }
+    },
+    {
+      "case": "negative normal scale",
+      "expectedCode": "VALUE_OUT_OF_RANGE",
+      "payload": {
+        "type": "set_normal_scale",
+        "region": "body",
+        "scale": -0.2
+      }
+    },
+    {
+      "case": "zero texture scale",
+      "expectedCode": "VALUE_OUT_OF_RANGE",
+      "payload": {
+        "type": "set_texture_scale",
+        "region": "body",
+        "textureType": "baseColor",
+        "scale": 0
+      }
+    },
+    {
+      "case": "unsupported print anchor position",
+      "expectedCode": "VALUE_OUT_OF_RANGE",
+      "payload": {
+        "type": "add_print",
+        "assetId": "asset-print-001",
+        "position": "left_pocket"
+      }
+    },
+    {
+      "case": "missing referenced assetId",
+      "expectedCode": "INVALID_ASSET_ID",
+      "payload": {
+        "type": "add_print",
+        "assetId": "asset-does-not-exist",
+        "position": "front_center"
+      }
+    },
+    {
+      "case": "non-positive pattern repeat",
+      "expectedCode": "VALUE_OUT_OF_RANGE",
+      "payload": {
+        "type": "set_pattern_repeat",
+        "repeat": {
+          "u": 0,
+          "v": 2
+        }
+      }
+    },
+    {
+      "case": "read-only catalog query submitted as mutating action",
+      "expectedCode": "INVALID_ACTION_TYPE",
+      "payload": {
+        "type": "get_available_materials"
+      }
+    }
+  ],
+  "invalidCredentials": [
+    {
+      "case": "malformed email address",
+      "expectedCode": "VALIDATION_ERROR",
+      "payload": {
+        "email": "not-an-email",
+        "password": "securePassword123"
+      }
+    },
+    {
+      "case": "password shorter than 8 characters",
+      "expectedCode": "VALIDATION_ERROR",
+      "payload": {
+        "email": "creator@example.com",
+        "password": "short"
+      }
+    }
+  ],
+  "invalidDesignInputs": [
+    {
+      "case": "empty design name",
+      "expectedCode": "VALIDATION_ERROR",
+      "payload": {
+        "name": "",
+        "configuration": {
+          "schemaVersion": "1.0",
+          "garmentId": "garment-tshirt-001",
+          "regions": {
+            "body": { "color": "#B96C52", "materialId": "material-cotton" }
+          },
+          "pattern": null,
+          "prints": []
+        }
+      }
+    },
+    {
+      "case": "unsupported schemaVersion",
+      "expectedCode": "VALIDATION_ERROR",
+      "payload": {
+        "name": "Future Schema Shirt",
+        "configuration": {
+          "schemaVersion": "2.0",
+          "garmentId": "garment-tshirt-001",
+          "regions": {
+            "body": { "color": "#B96C52", "materialId": "material-cotton" }
+          },
+          "pattern": null,
+          "prints": []
+        }
+      }
+    },
+    {
+      "case": "unsupported region inside design configuration",
+      "expectedCode": "UNSUPPORTED_REGION",
+      "payload": {
+        "name": "Invalid Region Shirt",
+        "configuration": {
+          "schemaVersion": "1.0",
+          "garmentId": "garment-tshirt-001",
+          "regions": {
+            "pocket": { "color": "#B96C52", "materialId": "material-cotton" }
+          },
+          "pattern": null,
+          "prints": []
+        }
+      }
+    },
+    {
+      "case": "invalid expectedRevision less than 1",
+      "expectedCode": "VALUE_OUT_OF_RANGE",
+      "payload": {
+        "name": "Zero Revision Shirt",
+        "expectedRevision": 0,
+        "configuration": {
+          "schemaVersion": "1.0",
+          "garmentId": "garment-tshirt-001",
+          "regions": {
+            "body": { "color": "#B96C52", "materialId": "material-cotton" }
+          },
+          "pattern": null,
+          "prints": []
+        }
+      }
+    }
+  ],
+  "invalidAssetUploads": [
+    {
+      "case": "disallowed SVG mime type",
+      "expectedStatus": 422,
+      "expectedCode": "VALIDATION_ERROR",
+      "payload": {
+        "mime": "image/svg+xml",
+        "sizeBytes": 2048
+      }
+    },
+    {
+      "case": "file size exceeds 5 MiB upload limit",
+      "expectedStatus": 413,
+      "expectedCode": "PAYLOAD_TOO_LARGE",
+      "payload": {
+        "mime": "image/png",
+        "sizeBytes": 6291456
+      }
+    }
+  ]
+}

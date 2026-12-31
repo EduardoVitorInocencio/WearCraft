@@ -157,12 +157,15 @@ describe('Temporary Component Playground (/dev/components)', () => {
     expect(screen.getByText('frontend/src/components/ui/PanelContainer.tsx')).toBeInTheDocument();
 
     // Registered WearCraft domain components (P04-T002) render with source paths
-    await user.click(screen.getByRole('button', { name: /WearCraft Components \(4\)/i }));
+    await user.click(screen.getByRole('button', { name: /WearCraft Components \(5\)/i }));
     expect(
       screen.getByRole('heading', { level: 2, name: 'ExportConfiguration' }),
     ).toBeInTheDocument();
     expect(
       screen.getByText('frontend/src/components/shared/ExportConfiguration.tsx'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'StaticGarmentPlaceholder' }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^All \(/ }));

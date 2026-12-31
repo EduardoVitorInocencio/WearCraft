@@ -55,11 +55,11 @@ test('frontend directory structure matches REPOSITORY_STRUCTURE.md', () => {
     );
   }
 
-  // No unapproved reference GLB imported into public/models before P06-T001
-  const modelFiles = readdirSync(resolve(frontendRoot, 'public/models')).filter(
-    (name) => name !== '.gitkeep',
-  );
-  assert.deepEqual(modelFiles, []);
+  // Only the P06-T001 approved T-shirt GLB and its CC-BY-4.0 attribution live in public/models
+  const modelFiles = readdirSync(resolve(frontendRoot, 'public/models'))
+    .filter((name) => name !== '.gitkeep')
+    .sort();
+  assert.deepEqual(modelFiles, ['CREDITS.md', 't_shirt.glb']);
 });
 
 test('package.json defines required P02-T001 core dependencies and scripts', () => {

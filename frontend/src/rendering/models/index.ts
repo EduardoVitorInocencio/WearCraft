@@ -1,0 +1,28 @@
+export {
+  getActiveGarmentRecord,
+  listActiveGarmentTypes,
+  resolveGarmentRegion,
+  TSHIRT_REGISTRY_RECORD,
+  validateGarmentRegistryRecord,
+} from './garmentRegistry.ts';
+export {
+  GARMENT_REGION_IDS,
+  MVP_GARMENT_TYPES,
+  REQUIRED_GARMENT_REGIONS,
+  SUPPORTED_GARMENT_VIEWS,
+  type GarmentAssetMetrics,
+  type GarmentLicenseMetadata,
+  type GarmentMaterialSlot,
+  type GarmentRegionId,
+  type GarmentRegistryRecord,
+  type GarmentRegistryValidationErrorCode,
+  type GarmentRegistryValidationIssue,
+  type GarmentRegistryValidationResult,
+  type GarmentType,
+  type GarmentUvCapabilities,
+  type GarmentViewSide,
+  type PrintAnchorDefinition,
+  type RegionResolutionResult,
+  type Vec2Tuple,
+  type Vec3Tuple,
+} from './garmentRegistryTypes.ts';

@@ -25,6 +25,14 @@ import {
   type GarmentPbrOverridesState,
   type PbrActionExecutionResult,
 } from '../features/customization/pbrCustomization.ts';
+import {
+  DEFAULT_PHYSICAL_TEXTURE_ASSET_IDS,
+  executeTextureAction,
+  INITIAL_GARMENT_TEXTURES_STATE,
+  type GarmentTexturesState,
+  type TextureAction,
+  type TextureActionExecutionResult,
+} from '../features/customization/textureCustomization.ts';
 import type {
   GarmentRegionId as ApiGarmentRegionId,
   SetMaterialPropertiesAction,
@@ -36,6 +44,7 @@ export interface DesignHistorySnapshot {
   readonly colors: GarmentColorState;
   readonly materials: GarmentMaterialState;
   readonly pbrOverrides: GarmentPbrOverridesState;
+  readonly textures: GarmentTexturesState;
 }
 
 export interface StudioSessionState {
@@ -50,6 +59,7 @@ export interface StudioSessionState {
   readonly colors: GarmentColorState;
   readonly materials: GarmentMaterialState;
   readonly pbrOverrides: GarmentPbrOverridesState;
+  readonly textures: GarmentTexturesState;
   readonly historyPast: readonly DesignHistorySnapshot[];
   readonly historyFuture: readonly DesignHistorySnapshot[];
 }
@@ -76,6 +86,12 @@ export interface StudioSessionActions {
     action: SetMaterialPropertiesAction,
     supportedRegions?: readonly ApiGarmentRegionId[],
   ) => PbrActionExecutionResult;
+  /** Applies validated physical texture actions (`set_texture`, `set_texture_scale`, `set_texture_repeat`, `set_normal_scale`, `remove_texture`). */
+  readonly applyTextureAction: (
+    action: TextureAction,
+    supportedRegions?: readonly ApiGarmentRegionId[],
+    validAssetIds?: readonly string[],
+  ) => TextureActionExecutionResult;
   readonly undo: () => void;
   readonly redo: () => void;
   /** Stub save transition until P08-T006 connects IndexedDB persistence. */
@@ -92,6 +108,7 @@ function captureSnapshot(state: StudioSessionState): DesignHistorySnapshot {
     colors: state.colors,
     materials: state.materials,
     pbrOverrides: state.pbrOverrides,
+    textures: state.textures,
   };
 }
 
@@ -109,6 +126,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
   colors: INITIAL_GARMENT_COLOR_STATE,
   materials: INITIAL_GARMENT_MATERIAL_STATE,
   pbrOverrides: INITIAL_GARMENT_PBR_OVERRIDES,
+  textures: INITIAL_GARMENT_TEXTURES_STATE,
   historyPast: [],
   historyFuture: [],
 
@@ -239,6 +257,31 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     return result;
   },
 
+  applyTextureAction: (
+    action,
+    supportedRegions = MATERIAL_CUSTOMIZATION_REGIONS,
+    validAssetIds = DEFAULT_PHYSICAL_TEXTURE_ASSET_IDS,
+  ) => {
+    const current = get();
+    const result = executeTextureAction(current.textures, action, supportedRegions, validAssetIds);
+    if (!result.ok) {
+      return result;
+    }
+    const nextRevision = current.revision + 1;
+    const isDirty = nextRevision !== current.savedRevision;
+    set({
+      textures: result.state,
+      historyPast: [...current.historyPast, captureSnapshot(current)],
+      historyFuture: [],
+      revision: nextRevision,
+      undoCount: current.undoCount + 1,
+      redoCount: 0,
+      isDirty,
+      saveStatus: isDirty ? 'unsaved' : 'saved',
+    });
+    return result;
+  },
+
   undo: () =>
     set((state) => {
       if (state.undoCount <= 0) {
@@ -252,6 +295,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
           colors: previous.colors,
           materials: previous.materials,
           pbrOverrides: previous.pbrOverrides,
+          textures: previous.textures,
           historyPast: state.historyPast.slice(0, -1),
           historyFuture: [captureSnapshot(state), ...state.historyFuture],
           revision: nextRevision,
@@ -283,6 +327,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
           colors: next.colors,
           materials: next.materials,
           pbrOverrides: next.pbrOverrides,
+          textures: next.textures,
           historyPast: [...state.historyPast, captureSnapshot(state)],
           historyFuture: state.historyFuture.slice(1),
           revision: nextRevision,
@@ -323,6 +368,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       colors: INITIAL_GARMENT_COLOR_STATE,
       materials: INITIAL_GARMENT_MATERIAL_STATE,
       pbrOverrides: INITIAL_GARMENT_PBR_OVERRIDES,
+      textures: INITIAL_GARMENT_TEXTURES_STATE,
       isDirty: false,
       saveStatus: 'saved',
     })),

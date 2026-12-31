@@ -46,7 +46,7 @@ Other garment implementations, user-uploaded 3D models, generated 3D geometry, p
 
 1. **P00 — Foundation (DONE):** Inspected references, approved specifications, ADRs, agent guidance, roadmap, tasks, and traceability (`P00-T001`–`P00-T004` DONE).
 2. **P01 — Contracts and mocks (DONE):** Versioned OpenAPI 3.1 contract, JSON Schemas, canonical valid/invalid/error examples, strict TypeScript API types, typed client, MSW route handlers, IndexedDB v2 schema/storage, and production fail-closed API mode guard (`P01-T001`–`P01-T004` DONE).
-3. **P02–P09 — Frontend (P02–P05 DONE):** Build and validate the complete frontend with functional 3D rendering, IndexedDB persistence, simulated authentication and AI proposals, and local export. It must run without Python services. **P09 is a formal approval gate** before backend implementation.
+3. **P02–P09 — Frontend (P02–P05 DONE; P06-T001 DONE):** Build and validate the complete frontend with functional 3D rendering, IndexedDB persistence, simulated authentication and AI proposals, and local export. It must run without Python services. **P09 is a formal approval gate** before backend implementation.
 4. **P10–P13 — Backend:** Implement a FastAPI modular monolith against the established contracts, including identity, persistence, assets, and design ownership.
 5. **P14–P16 — AI engineering:** Implement validated design interpretation, bounded conversation context, LangGraph orchestration where useful, and print/pattern generation.
 6. **P17–P18 — Integration and release quality:** Switch API mode explicitly from mock to real, retain mock-powered tests, validate end-to-end journeys, and prepare Docker Compose and deployment documentation.

@@ -583,6 +583,7 @@ components:
               enum: [replace_print]
             printId:
               type: string
+              minLength: 1
               example: 'print-001'
             assetId:
               type: string
@@ -604,6 +605,7 @@ components:
               enum: [set_print_position]
             printId:
               type: string
+              minLength: 1
               example: 'print-001'
             position:
               type: string
@@ -624,6 +626,7 @@ components:
               enum: [set_print_scale]
             printId:
               type: string
+              minLength: 1
               example: 'print-001'
             scale:
               type: number
@@ -645,6 +648,7 @@ components:
               enum: [set_print_rotation]
             printId:
               type: string
+              minLength: 1
               example: 'print-001'
             rotation:
               type: number
@@ -665,6 +669,7 @@ components:
               enum: [set_print_visibility]
             printId:
               type: string
+              minLength: 1
               example: 'print-001'
             visible:
               type: boolean
@@ -685,6 +690,7 @@ components:
               enum: [remove_print]
             printId:
               type: string
+              minLength: 1
               example: 'print-001'
             requiresConfirmation:
               type: boolean

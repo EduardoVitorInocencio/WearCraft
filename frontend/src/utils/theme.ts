@@ -19,7 +19,14 @@ export function isThemeMode(value: unknown): value is ThemeMode {
 function getDefaultStorage(): Storage | null {
   try {
     if (typeof window !== 'undefined' && 'localStorage' in window) {
-      return window.localStorage;
+      const candidate = window.localStorage;
+      if (
+        candidate &&
+        typeof candidate.getItem === 'function' &&
+        typeof candidate.setItem === 'function'
+      ) {
+        return candidate;
+      }
     }
   } catch {
     return null;

@@ -97,11 +97,11 @@ describe('P05-T002 contextual panel navigation', () => {
     const user = userEvent.setup();
     renderShell(390, 'pt-BR');
     await user.click(screen.getByRole('button', { name: 'Cores' }));
-    expect(screen.getByRole('region', { name: 'Cores' })).toHaveTextContent(
-      'A edição de cores por região chega na P07.',
-    );
+    expect(screen.getByRole('region', { name: 'Cores' })).toHaveTextContent('Base (Tudo)');
     await user.click(screen.getByRole('button', { name: 'Materiais' }));
-    expect(screen.getByRole('region', { name: 'Materiais' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Materiais' })).toHaveTextContent(
+      'Os ajustes de tecido e material chegam na P07.',
+    );
   });
 
   it('toggles mobile bottom-sheet between partial and expanded states and resets on panel switch', async () => {

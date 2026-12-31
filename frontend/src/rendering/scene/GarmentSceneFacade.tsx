@@ -27,6 +27,7 @@ import {
   GarmentLoadError,
   getActiveGarmentRecord,
   resolveModelAssetUrl,
+  type GarmentRegionId,
   type GarmentType,
   type PreparedGarmentModel,
 } from '../models/index.ts';
@@ -43,6 +44,8 @@ import { captureCanvasPngDataUrl } from './resourceDisposal.ts';
 export interface GarmentSceneFacadeProps {
   readonly garmentType?: GarmentType;
   readonly assetUrlOverride?: string;
+  readonly selectedRegion?: GarmentRegionId | null;
+  readonly onSelectRegion?: (region: GarmentRegionId) => void;
   readonly cameraState?: CameraViewState;
   readonly onCameraCommand?: (command: CameraCommand) => void;
   readonly lightingPreset?: LightingPresetId;
@@ -93,6 +96,8 @@ class CanvasErrorBoundary extends Component<CanvasErrorBoundaryProps, CanvasErro
 export function GarmentSceneFacade({
   garmentType = 'tshirt',
   assetUrlOverride,
+  selectedRegion = null,
+  onSelectRegion,
   cameraState = DEFAULT_CAMERA_STATE,
   onCameraCommand,
   lightingPreset = DEFAULT_LIGHTING_PRESET_ID,
@@ -254,6 +259,7 @@ export function GarmentSceneFacade({
       data-scene-error-kind={diagnostic.errorKind}
       data-viewport-tier={mobileProfile.tier}
       data-garment-id={record.id}
+      data-selected-region={selectedRegion ?? 'none'}
       data-camera-view={cameraState.view}
       data-lighting-preset={lightingPreset}
       className={
@@ -304,6 +310,8 @@ export function GarmentSceneFacade({
               <GarmentSceneContent
                 record={record}
                 assetUrl={assetUrl}
+                selectedRegion={selectedRegion}
+                onSelectRegion={onSelectRegion}
                 loader={loader}
                 onProgress={handleProgress}
                 onLoaded={handleLoaded}

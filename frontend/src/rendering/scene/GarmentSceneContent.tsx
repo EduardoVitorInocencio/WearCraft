@@ -1,8 +1,12 @@
+import { useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useState } from 'react';
 
 import {
+  applyRegionSelectionHighlight,
   GarmentLoadError,
   loadGarmentGlb,
+  resolveRegionForMeshName,
+  type GarmentRegionId,
   type GarmentRegistryRecord,
   type LoadGarmentGlbOptions,
   type PreparedGarmentModel,
@@ -16,6 +20,8 @@ export type GarmentLoaderFn = (
 export interface GarmentSceneContentProps {
   readonly record: GarmentRegistryRecord;
   readonly assetUrl?: string;
+  readonly selectedRegion?: GarmentRegionId | null;
+  readonly onSelectRegion?: (region: GarmentRegionId) => void;
   readonly loader?: GarmentLoaderFn;
   readonly onProgress?: (progress01: number) => void;
   readonly onLoaded: (model: PreparedGarmentModel) => void;
@@ -30,11 +36,14 @@ export interface GarmentSceneContentProps {
 export function GarmentSceneContent({
   record,
   assetUrl,
+  selectedRegion = null,
+  onSelectRegion,
   loader = loadGarmentGlb,
   onProgress,
   onLoaded,
   onError,
 }: GarmentSceneContentProps) {
+  const { invalidate } = useThree();
   const [model, setModel] = useState<PreparedGarmentModel | null>(null);
 
   useEffect(() => {
@@ -82,5 +91,20 @@ export function GarmentSceneContent({
     };
   }, [assetUrl, loader, onError, onLoaded, onProgress, record]);
 
-  return model ? <primitive object={model.root} /> : null;
+  useEffect(() => {
+    if (!model) return;
+    applyRegionSelectionHighlight(model, selectedRegion);
+    invalidate();
+  }, [invalidate, model, selectedRegion]);
+
+  function handleMeshClick(event: ThreeEvent<MouseEvent>): void {
+    if (!model || !onSelectRegion) return;
+    event.stopPropagation();
+    const region = resolveRegionForMeshName(model.record, event.object.name);
+    if (region) {
+      onSelectRegion(region);
+    }
+  }
+
+  return model ? <primitive object={model.root} onClick={handleMeshClick} /> : null;
 }

@@ -72,29 +72,29 @@ describe('P05-T001 studio routing and shell', () => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
     const user = userEvent.setup();
     renderApp('/studio');
-    await user.click(screen.getByRole('button', { name: 'Inspector' }));
-    expect(screen.getByRole('region', { name: 'Inspector' })).toHaveAttribute(
+    await user.click(screen.getByRole('button', { name: 'Select' }));
+    expect(screen.getByRole('region', { name: 'Select' })).toHaveAttribute(
       'data-presentation',
       'sheet',
     );
     await user.click(screen.getByRole('button', { name: 'Dismiss inspector overlay' }));
-    expect(screen.queryByRole('region', { name: 'Inspector' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Inspector' })).toHaveFocus();
-    await user.click(screen.getByRole('button', { name: 'Inspector' }));
+    expect(screen.queryByRole('region', { name: 'Select' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Select' })).toHaveFocus();
+    await user.click(screen.getByRole('button', { name: 'Select' }));
     await user.keyboard('{Escape}');
-    expect(screen.queryByRole('region', { name: 'Inspector' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Inspector' })).toHaveFocus();
-    await user.click(screen.getByRole('button', { name: 'Inspector' }));
+    expect(screen.queryByRole('region', { name: 'Select' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Select' })).toHaveFocus();
+    await user.click(screen.getByRole('button', { name: 'Select' }));
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1024 });
     window.dispatchEvent(new Event('resize'));
     await waitFor(() =>
-      expect(screen.getByRole('region', { name: 'Inspector' })).toHaveAttribute(
+      expect(screen.getByRole('region', { name: 'Select' })).toHaveAttribute(
         'data-presentation',
         'floating',
       ),
     );
     await user.click(screen.getByRole('button', { name: 'Close inspector' }));
-    expect(screen.queryByRole('region', { name: 'Inspector' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Select' })).not.toBeInTheDocument();
   });
 
   it('renders Portuguese navigation and a temporary garment label', () => {

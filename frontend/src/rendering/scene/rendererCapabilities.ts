@@ -9,6 +9,33 @@ export interface WebGLCapabilityReport {
   readonly reason?: string;
 }
 
+export type SceneFacadeStatus = 'loading' | 'ready' | 'error' | 'unsupported-webgl';
+
+export type SceneErrorKind =
+  'missing-asset' | 'load-failure' | 'unsupported-webgl' | 'render-failure';
+
+export interface SceneDiagnosticState {
+  readonly status: SceneFacadeStatus;
+  readonly message: string;
+  readonly code?: string;
+  readonly errorKind?: SceneErrorKind;
+  readonly progress?: number;
+}
+
+export function classifySceneError(code?: string): SceneErrorKind {
+  switch (code) {
+    case 'ASSET_NOT_FOUND':
+      return 'missing-asset';
+    case 'WEBGL_UNSUPPORTED':
+      return 'unsupported-webgl';
+    case 'RENDER_FAILURE':
+    case 'WEBGL_CONTEXT_LOST':
+      return 'render-failure';
+    default:
+      return 'load-failure';
+  }
+}
+
 export function detectWebGLSupport(
   doc: Document | undefined = typeof document !== 'undefined' ? document : undefined,
 ): WebGLCapabilityReport {

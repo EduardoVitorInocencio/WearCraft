@@ -17,6 +17,7 @@ export interface GarmentSceneContentProps {
   readonly record: GarmentRegistryRecord;
   readonly assetUrl?: string;
   readonly loader?: GarmentLoaderFn;
+  readonly onProgress?: (progress01: number) => void;
   readonly onLoaded: (model: PreparedGarmentModel) => void;
   readonly onError: (error: GarmentLoadError) => void;
 }
@@ -30,6 +31,7 @@ export function GarmentSceneContent({
   record,
   assetUrl,
   loader = loadGarmentGlb,
+  onProgress,
   onLoaded,
   onError,
 }: GarmentSceneContentProps) {
@@ -40,7 +42,13 @@ export function GarmentSceneContent({
     let activeModel: PreparedGarmentModel | null = null;
     let cancelled = false;
 
-    void loader(record, { assetUrl, signal: controller.signal })
+    void loader(record, {
+      assetUrl,
+      signal: controller.signal,
+      onProgress: (p) => {
+        if (!cancelled) onProgress?.(p);
+      },
+    })
       .then((prepared) => {
         if (cancelled) {
           prepared.dispose();
@@ -72,7 +80,7 @@ export function GarmentSceneContent({
       }
       setModel(null);
     };
-  }, [assetUrl, loader, onError, onLoaded, record]);
+  }, [assetUrl, loader, onError, onLoaded, onProgress, record]);
 
   return model ? <primitive object={model.root} /> : null;
 }

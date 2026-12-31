@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wearcraft.local/contracts/schemas/proposal.schema.json",
+  "title": "WearCraft AI Session, Proposal and Image Generation Schemas",
+  "description": "Standalone JSON Schema 2020-12 definitions for AI conversation, proposal confirmation and image generation contracts.",
+  "$defs": {
+    "AiSessionInput": {
+      "type": "object",
+      "required": ["designId"],
+      "additionalProperties": false,
+      "properties": {
+        "designId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "AiSessionResponse": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "AiMessageInput": {
+      "type": "object",
+      "required": ["message", "baseRevision"],
+      "additionalProperties": false,
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseRevision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "Proposal": {
+      "type": "object",
+      "required": ["id", "designId", "baseRevision", "status", "actions", "requiresConfirmation"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "designId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "rejected", "stale"]
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "design-action.schema.json"
+          }
+        },
+        "requiresConfirmation": {
+          "type": "boolean"
+        }
+      }
+    },
+    "GeneratePrintInput": {
+      "type": "object",
+      "required": ["prompt"],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "GeneratePatternInput": {
+      "type": "object",
+      "required": ["prompt"],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seamless": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

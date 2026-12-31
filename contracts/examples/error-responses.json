@@ -1,0 +1,136 @@
+{
+  "badRequest": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "BAD_REQUEST",
+        "message": "Request body could not be parsed as valid JSON.",
+        "requestId": "req-err-400"
+      }
+    }
+  },
+  "unauthorized": {
+    "status": 401,
+    "body": {
+      "error": {
+        "code": "UNAUTHORIZED",
+        "message": "Authentication is required for this resource.",
+        "requestId": "req-err-401"
+      }
+    }
+  },
+  "forbidden": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Access denied for the requested operation.",
+        "requestId": "req-err-403"
+      }
+    }
+  },
+  "notFound": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Requested resource was not found.",
+        "requestId": "req-err-404"
+      }
+    }
+  },
+  "revisionConflict": {
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "REVISION_CONFLICT",
+        "message": "Design revision mismatch; refresh before retrying.",
+        "requestId": "req-err-409-rev",
+        "details": {
+          "expectedRevision": 1,
+          "currentRevision": 2
+        }
+      }
+    }
+  },
+  "assetInUseConflict": {
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "CONFLICT",
+        "message": "Asset cannot be deleted while referenced by an existing design.",
+        "requestId": "req-err-409-asset",
+        "details": {
+          "assetId": "asset-print-001"
+        }
+      }
+    }
+  },
+  "payloadTooLarge": {
+    "status": 413,
+    "body": {
+      "error": {
+        "code": "PAYLOAD_TOO_LARGE",
+        "message": "Uploaded file exceeds the maximum permitted size.",
+        "requestId": "req-err-413",
+        "details": {
+          "maxBytes": 5242880
+        }
+      }
+    }
+  },
+  "unsupportedRegion": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "UNSUPPORTED_REGION",
+        "message": "Region sleeves not supported for this garment",
+        "requestId": "req-err-422-region",
+        "details": {
+          "region": "sleeves",
+          "supportedRegions": ["body", "collar"]
+        }
+      }
+    }
+  },
+  "aiInterpretationFailed": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "AI_INTERPRETATION_FAILED",
+        "message": "Could not produce valid garment actions from the request.",
+        "requestId": "req-err-422-ai"
+      }
+    }
+  },
+  "rateLimited": {
+    "status": 429,
+    "body": {
+      "error": {
+        "code": "RATE_LIMITED",
+        "message": "Too many requests; retry later.",
+        "requestId": "req-err-429"
+      }
+    }
+  },
+  "internalError": {
+    "status": 500,
+    "body": {
+      "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "An unexpected service error occurred.",
+        "requestId": "req-err-500"
+      }
+    }
+  },
+  "imageGenerationFailed": {
+    "status": 503,
+    "body": {
+      "error": {
+        "code": "IMAGE_GENERATION_FAILED",
+        "message": "Image generation service is temporarily unavailable.",
+        "requestId": "req-err-503"
+      }
+    }
+  }
+}

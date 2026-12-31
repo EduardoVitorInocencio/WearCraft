@@ -1,6 +1,6 @@
 # P04 — Reusable UI & Domain Components
 
-Status: TODO | Owner: Antigravity | Milestone: P04 proposed; GitHub milestone not verified
+Status: DONE | Owner: Antigravity | Milestone: P04 proposed; GitHub milestone not verified
 
 ## Phase contract
 
@@ -9,7 +9,7 @@ Status: TODO | Owner: Antigravity | Milestone: P04 proposed; GitHub milestone no
 - Out of scope: later phases, other garments, real Three.js rendering (placeholder only), AI.
 - Related specifications: `../../../specs/FRONTEND_SPEC.md`, `../../../specs/DESIGN_SYSTEM_SPEC.md`, `../../../specs/UX_SPEC.md`; `../../../SPEC.md`.
 - Related requirements: FR-STUDIO-001, FR-UX-001.
-- Prerequisites and phase dependency: P03 acceptance. Current specs/ADRs are not marked APPROVED; resolve relevant decisions before implementation.
+- Prerequisites and phase dependency: P03 accepted (`P03-T001`–`P03-T004` `DONE`, Issues `#9`, `#79`, `#10`, `#11` closed), `ADR-002` and `ADR-017` `APPROVED`, design tokens and `/dev/components` playground active.
 - Responsible: Antigravity.
 - Required libraries: React, TypeScript, Tailwind CSS, Radix UI; supporting tools after review. Introduce dependencies only when their task is authorized.
 - Learning objective: understand the contracts, boundaries and verification approach for reusable UI & domain components.
@@ -23,7 +23,9 @@ Status: TODO | Owner: Antigravity | Milestone: P04 proposed; GitHub milestone no
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P04-T001](P04-T001.md) | Implement reusable UI primitives | TODO | [P03-T004](../P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T004.md) | Antigravity | [#80](https://github.com/EduardoVitorInocencio/WearCraft/issues/80) |
-| [P04-T002](P04-T002.md) | Implement WearCraft-specific components | TODO | [P04-T001](P04-T001.md) | Antigravity | [#81](https://github.com/EduardoVitorInocencio/WearCraft/issues/81) |
-| [P04-T003](P04-T003.md) | Register components in `/dev/components` page | TODO | [P04-T002](P04-T002.md) | Antigravity | [#82](https://github.com/EduardoVitorInocencio/WearCraft/issues/82) |
-| [P04-T004](P04-T004.md) | Add static garment placeholder for shell building | TODO | [P04-T002](P04-T002.md) | Antigravity | [#83](https://github.com/EduardoVitorInocencio/WearCraft/issues/83) |
+| [P04-T001](P04-T001.md) | Implement reusable UI primitives | DONE | [P03-T004](../P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T004.md) | Antigravity | [#80](https://github.com/EduardoVitorInocencio/WearCraft/issues/80) |
+| [P04-T002](P04-T002.md) | Implement WearCraft-specific components | DONE | [P04-T001](P04-T001.md) | Antigravity | [#81](https://github.com/EduardoVitorInocencio/WearCraft/issues/81) (closed) |
+| [P04-T003](P04-T003.md) | Register components in `/dev/components` page | DONE | [P04-T002](P04-T002.md) | Antigravity | [#82](https://github.com/EduardoVitorInocencio/WearCraft/issues/82) (closed) |
+| [P04-T004](P04-T004.md) | Add static garment placeholder for shell building | DONE | [P04-T002](P04-T002.md) | Antigravity | [#83](https://github.com/EduardoVitorInocencio/WearCraft/issues/83) (closed) |
+
+Phase acceptance recorded on 2026-12-31: all four tasks have human approval, their checks and traceability are documented, and their linked Issues are closed. P05 owns studio shell integration of the temporary placeholder.

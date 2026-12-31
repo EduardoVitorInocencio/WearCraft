@@ -1,0 +1,46 @@
+{
+  "app": {
+    "name": "WearCraft",
+    "tagline": "Imagine. Crie. Vista.",
+    "bootstrapSummary": "Abra o estúdio para visualizar o layout responsivo e a camiseta temporária."
+  },
+  "actions": {
+    "apply": "Aplicar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "confirm": "Confirmar",
+    "delete": "Excluir",
+    "duplicate": "Duplicar",
+    "save": "Salvar",
+    "reset": "Redefinir",
+    "back": "Voltar"
+  },
+  "preferences": {
+    "theme": {
+      "label": "Aparência",
+      "light": "Claro",
+      "dark": "Escuro"
+    },
+    "locale": {
+      "label": "Idioma",
+      "en": "English (en)",
+      "ptBR": "Português (pt-BR)"
+    }
+  },
+  "dialog": {
+    "closeLabel": "Fechar diálogo"
+  },
+  "colorPicker": {
+    "paletteLabel": "Amostras predefinidas",
+    "inputLabel": "Cor HEX ou RGB",
+    "inputPlaceholder": "#153D32 ou rgb(21, 61, 50)",
+    "nativePickerLabel": "Selecionar cor visualmente",
+    "applyLabel": "Aplicar",
+    "customColorName": "Cor personalizada",
+    "errors": {
+      "EMPTY": "Informe uma cor HEX (#RRGGBB) ou RGB (rgb(r, g, b)).",
+      "INVALID_FORMAT": "Use um HEX (#RGB / #RRGGBB) ou RGB (rgb(r, g, b)) válido.",
+      "OUT_OF_RANGE": "Os canais RGB devem ser inteiros entre 0 e 255."
+    }
+  }
+}

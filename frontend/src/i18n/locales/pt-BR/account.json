@@ -1,0 +1,35 @@
+{
+  "page": {
+    "title": "Perfil e Preferências",
+    "subtitle": "Gerencie aparência, idioma e sua sessão local simulada.",
+    "backToStudio": "Voltar ao estúdio",
+    "backToDesigns": "Meus designs"
+  },
+  "auth": {
+    "sectionTitle": "Conta",
+    "simulatedBadge": "Sessão simulada",
+    "simulatedNotice": "Autenticação simulada apenas no frontend. Nenhuma senha é enviada ou salva; sessões reais chegam na P11.",
+    "signedOutStatus": "Desconectado (modo simulado local)",
+    "signedInStatus": "Conectado à conta simulada local",
+    "nameLabel": "Nome de exibição",
+    "emailLabel": "Endereço de e-mail",
+    "emailError": "Informe um e-mail válido para iniciar a sessão simulada.",
+    "signInAction": "Entrar (simulado)",
+    "signOutAction": "Sair"
+  },
+  "appearance": {
+    "title": "Aparência",
+    "description": "Escolha como o WearCraft aparece neste dispositivo.",
+    "currentThemeLabel": "Tema atual",
+    "light": "Claro",
+    "dark": "Escuro",
+    "garmentInvariantNote": "O tema do aplicativo nunca altera as cores da roupa."
+  },
+  "language": {
+    "title": "Idioma",
+    "description": "Alterne o idioma da interface entre português e inglês.",
+    "currentLocaleLabel": "Idioma atual",
+    "ptBR": "Português (BR)",
+    "en": "English"
+  }
+}

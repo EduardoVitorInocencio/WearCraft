@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wearcraft.local/contracts/schemas/design.schema.json",
+  "title": "WearCraft Design and DesignInput Schemas",
+  "description": "Persisted design aggregate and optimistic-concurrency design mutation payloads.",
+  "$defs": {
+    "Design": {
+      "type": "object",
+      "required": ["id", "name", "revision", "configuration"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "configuration": {
+          "$ref": "design-configuration.schema.json"
+        }
+      }
+    },
+    "DesignInput": {
+      "type": "object",
+      "required": ["name", "configuration"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "configuration": {
+          "$ref": "design-configuration.schema.json"
+        }
+      }
+    }
+  }
+}

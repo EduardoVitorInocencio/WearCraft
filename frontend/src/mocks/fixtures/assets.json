@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "ownerId": "user-001",
+      "asset": {
+        "id": "asset-print-001",
+        "mime": "image/png",
+        "sizeBytes": 1048576
+      },
+      "sampleBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+    },
+    {
+      "ownerId": "user-001",
+      "asset": {
+        "id": "asset-pattern-001",
+        "mime": "image/png",
+        "sizeBytes": 524288
+      },
+      "sampleBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+    },
+    {
+      "ownerId": "user-001",
+      "asset": {
+        "id": "asset-unused-001",
+        "mime": "image/webp",
+        "sizeBytes": 65536
+      },
+      "sampleBase64": "UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA="
+    },
+    {
+      "ownerId": "user-002",
+      "asset": {
+        "id": "asset-foreign-001",
+        "mime": "image/png",
+        "sizeBytes": 131072
+      },
+      "sampleBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+    }
+  ]
+}

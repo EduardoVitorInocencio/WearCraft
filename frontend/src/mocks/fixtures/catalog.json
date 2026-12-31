@@ -1,0 +1,27 @@
+{
+  "garments": [
+    {
+      "id": "garment-tshirt-001",
+      "type": "tshirt",
+      "availableRegions": ["body", "collar", "sleeves"]
+    }
+  ],
+  "materials": [
+    {
+      "id": "material-cotton",
+      "name": "cotton"
+    },
+    {
+      "id": "material-ribbed-knit",
+      "name": "ribbed-knit"
+    },
+    {
+      "id": "material-pique",
+      "name": "piqué"
+    }
+  ],
+  "defaultRegionConfiguration": {
+    "color": "#FFFFFF",
+    "materialId": "material-cotton"
+  }
+}

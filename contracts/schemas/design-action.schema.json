@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wearcraft.local/contracts/schemas/design-action.schema.json",
+  "title": "DesignAction",
+  "description": "Discriminated 25-variant union of validated garment design actions matching contracts/openapi.yaml.",
+  "oneOf": [
+    { "$ref": "#/$defs/SetColorAction" },
+    { "$ref": "#/$defs/ResetColorAction" },
+    { "$ref": "#/$defs/SetMaterialAction" },
+    { "$ref": "#/$defs/ResetMaterialAction" },
+    { "$ref": "#/$defs/SetMaterialPropertiesAction" },
+    { "$ref": "#/$defs/SetTextureAction" },
+    { "$ref": "#/$defs/SetTextureScaleAction" },
+    { "$ref": "#/$defs/SetTextureRepeatAction" },
+    { "$ref": "#/$defs/SetNormalScaleAction" },
+    { "$ref": "#/$defs/RemoveTextureAction" },
+    { "$ref": "#/$defs/AddPrintAction" },
+    { "$ref": "#/$defs/ReplacePrintAction" },
+    { "$ref": "#/$defs/SetPrintPositionAction" },
+    { "$ref": "#/$defs/SetPrintScaleAction" },
+    { "$ref": "#/$defs/SetPrintRotationAction" },
+    { "$ref": "#/$defs/SetPrintVisibilityAction" },
+    { "$ref": "#/$defs/RemovePrintAction" },
+    { "$ref": "#/$defs/SetPatternAction" },
+    { "$ref": "#/$defs/SetPatternRepeatAction" },
+    { "$ref": "#/$defs/SetPatternScaleAction" },
+    { "$ref": "#/$defs/SetPatternRotationAction" },
+    { "$ref": "#/$defs/RemovePatternAction" },
+    { "$ref": "#/$defs/ResetDesignAction" },
+    { "$ref": "#/$defs/ResetRegionAction" },
+    { "$ref": "#/$defs/ResetPropertyAction" }
+  ],
+  "$defs": {
+    "Region": {
+      "type": "string",
+      "enum": ["body", "collar", "sleeves"]
+    },
+    "RegionOrAll": {
+      "type": "string",
+      "enum": ["body", "collar", "sleeves", "all"]
+    },
+    "TextureType": {
+      "type": "string",
+      "enum": ["baseColor", "normal", "roughness"]
+    },
+    "PrintPosition": {
+      "type": "string",
+      "enum": ["front_center", "back_center"]
+    },
+    "RepeatUV": {
+      "type": "object",
+      "required": ["u", "v"],
+      "additionalProperties": false,
+      "properties": {
+        "u": { "type": "number", "exclusiveMinimum": 0 },
+        "v": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "SetColorAction": {
+      "type": "object",
+      "required": ["type", "region", "color"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_color" },
+        "region": { "$ref": "#/$defs/Region" },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "ResetColorAction": {
+      "type": "object",
+      "required": ["type", "region"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "reset_color" },
+        "region": { "$ref": "#/$defs/RegionOrAll" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetMaterialAction": {
+      "type": "object",
+      "required": ["type", "region", "materialId"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_material" },
+        "region": { "$ref": "#/$defs/Region" },
+        "materialId": { "type": "string", "minLength": 1 },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "ResetMaterialAction": {
+      "type": "object",
+      "required": ["type", "region"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "reset_material" },
+        "region": { "$ref": "#/$defs/RegionOrAll" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetMaterialPropertiesAction": {
+      "type": "object",
+      "required": ["type", "region", "properties"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_material_properties" },
+        "region": { "$ref": "#/$defs/Region" },
+        "properties": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
+            "metalness": { "type": "number", "minimum": 0, "maximum": 1 },
+            "normalScale": { "type": "number", "minimum": 0 },
+            "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "transmission": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetTextureAction": {
+      "type": "object",
+      "required": ["type", "region", "textureType", "assetId"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_texture" },
+        "region": { "$ref": "#/$defs/Region" },
+        "textureType": { "$ref": "#/$defs/TextureType" },
+        "assetId": { "type": "string", "minLength": 1 },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetTextureScaleAction": {
+      "type": "object",
+      "required": ["type", "region", "textureType", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_texture_scale" },
+        "region": { "$ref": "#/$defs/Region" },
+        "textureType": { "$ref": "#/$defs/TextureType" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetTextureRepeatAction": {
+      "type": "object",
+      "required": ["type", "region", "textureType", "repeat"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_texture_repeat" },
+        "region": { "$ref": "#/$defs/Region" },
+        "textureType": { "$ref": "#/$defs/TextureType" },
+        "repeat": { "$ref": "#/$defs/RepeatUV" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetNormalScaleAction": {
+      "type": "object",
+      "required": ["type", "region", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_normal_scale" },
+        "region": { "$ref": "#/$defs/Region" },
+        "scale": { "type": "number", "minimum": 0 },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "RemoveTextureAction": {
+      "type": "object",
+      "required": ["type", "region", "textureType"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "remove_texture" },
+        "region": { "$ref": "#/$defs/Region" },
+        "textureType": { "$ref": "#/$defs/TextureType" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "AddPrintAction": {
+      "type": "object",
+      "required": ["type", "assetId", "position"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "add_print" },
+        "assetId": { "type": "string", "minLength": 1 },
+        "position": { "$ref": "#/$defs/PrintPosition" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "rotation": { "type": "number" },
+        "visible": { "type": "boolean" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "ReplacePrintAction": {
+      "type": "object",
+      "required": ["type", "printId", "assetId"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "replace_print" },
+        "printId": { "type": "string", "minLength": 1 },
+        "assetId": { "type": "string", "minLength": 1 },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetPrintPositionAction": {
+      "type": "object",
+      "required": ["type", "printId", "position"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_print_position" },
+        "printId": { "type": "string", "minLength": 1 },
+        "position": { "$ref": "#/$defs/PrintPosition" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetPrintScaleAction": {
+      "type": "object",
+      "required": ["type", "printId", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_print_scale" },
+        "printId": { "type": "string", "minLength": 1 },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetPrintRotationAction": {
+      "type": "object",
+      "required": ["type", "printId", "rotation"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_print_rotation" },
+        "printId": { "type": "string", "minLength": 1 },
+        "rotation": { "type": "number" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetPrintVisibilityAction": {
+      "type": "object",
+      "required": ["type", "printId", "visible"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_print_visibility" },
+        "printId": { "type": "string", "minLength": 1 },
+        "visible": { "type": "boolean" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "RemovePrintAction": {
+      "type": "object",
+      "required": ["type", "printId"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "remove_print" },
+        "printId": { "type": "string", "minLength": 1 },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetPatternAction": {
+      "type": "object",
+      "required": ["type", "assetId"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_pattern" },
+        "assetId": { "type": "string", "minLength": 1 },
+        "repeat": { "$ref": "#/$defs/RepeatUV" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "rotation": { "type": "number" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetPatternRepeatAction": {
+      "type": "object",
+      "required": ["type", "repeat"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_pattern_repeat" },
+        "repeat": { "$ref": "#/$defs/RepeatUV" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetPatternScaleAction": {
+      "type": "object",
+      "required": ["type", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_pattern_scale" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "SetPatternRotationAction": {
+      "type": "object",
+      "required": ["type", "rotation"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set_pattern_rotation" },
+        "rotation": { "type": "number" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "RemovePatternAction": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "remove_pattern" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "ResetDesignAction": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "reset_design" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "ResetRegionAction": {
+      "type": "object",
+      "required": ["type", "region"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "reset_region" },
+        "region": { "$ref": "#/$defs/Region" },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    },
+    "ResetPropertyAction": {
+      "type": "object",
+      "required": ["type", "region", "property"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "reset_property" },
+        "region": { "$ref": "#/$defs/Region" },
+        "property": {
+          "type": "string",
+          "enum": ["color", "material", "pbr", "texture", "print", "pattern"]
+        },
+        "requiresConfirmation": { "type": "boolean" }
+      }
+    }
+  }
+}

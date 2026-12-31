@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wearcraft.local/contracts/schemas/catalog.schema.json",
+  "title": "WearCraft Identity, Catalog and Asset Schemas",
+  "description": "Standalone JSON Schema 2020-12 definitions for health, identity, garments, materials and assets.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "HealthResponse": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "ok"
+        }
+      }
+    },
+    "User": {
+      "type": "object",
+      "required": ["id", "email"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "email": {
+          "type": "string",
+          "format": "email"
+        }
+      }
+    },
+    "Credentials": {
+      "type": "object",
+      "required": ["email", "password"],
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 8
+        }
+      }
+    },
+    "GarmentRegionId": {
+      "type": "string",
+      "enum": ["body", "collar", "sleeves"]
+    },
+    "Garment": {
+      "type": "object",
+      "required": ["id", "type", "availableRegions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "type": {
+          "type": "string",
+          "enum": ["tshirt"]
+        },
+        "availableRegions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/GarmentRegionId" }
+        }
+      }
+    },
+    "Material": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Asset": {
+      "type": "object",
+      "required": ["id", "mime", "sizeBytes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "mime": {
+          "type": "string",
+          "enum": ["image/png", "image/jpeg", "image/webp"]
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

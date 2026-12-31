@@ -1,0 +1,194 @@
+{
+  "health": {
+    "status": "ok"
+  },
+  "credentials": {
+    "email": "creator@example.com",
+    "password": "securePassword123"
+  },
+  "user": {
+    "id": "user-001",
+    "email": "creator@example.com"
+  },
+  "garments": [
+    {
+      "id": "garment-tshirt-001",
+      "type": "tshirt",
+      "availableRegions": ["body", "collar", "sleeves"]
+    }
+  ],
+  "materials": [
+    {
+      "id": "material-cotton",
+      "name": "cotton"
+    },
+    {
+      "id": "material-ribbed-knit",
+      "name": "ribbed-knit"
+    },
+    {
+      "id": "material-pique",
+      "name": "piqué"
+    }
+  ],
+  "designConfiguration": {
+    "schemaVersion": "1.0",
+    "garmentId": "garment-tshirt-001",
+    "regions": {
+      "body": {
+        "color": "#B96C52",
+        "materialId": "material-cotton"
+      },
+      "collar": {
+        "color": "#153D32",
+        "materialId": "material-cotton"
+      },
+      "sleeves": {
+        "color": "#B96C52",
+        "materialId": "material-cotton"
+      }
+    },
+    "pattern": null,
+    "prints": []
+  },
+  "designInput": {
+    "name": "My Terracotta T-Shirt",
+    "expectedRevision": 1,
+    "configuration": {
+      "schemaVersion": "1.0",
+      "garmentId": "garment-tshirt-001",
+      "regions": {
+        "body": {
+          "color": "#B96C52",
+          "materialId": "material-cotton"
+        },
+        "collar": {
+          "color": "#153D32",
+          "materialId": "material-cotton"
+        },
+        "sleeves": {
+          "color": "#B96C52",
+          "materialId": "material-cotton"
+        }
+      },
+      "pattern": null,
+      "prints": []
+    }
+  },
+  "design": {
+    "id": "design-001",
+    "name": "My Terracotta T-Shirt",
+    "revision": 2,
+    "configuration": {
+      "schemaVersion": "1.0",
+      "garmentId": "garment-tshirt-001",
+      "regions": {
+        "body": {
+          "color": "#B96C52",
+          "materialId": "material-cotton"
+        },
+        "collar": {
+          "color": "#153D32",
+          "materialId": "material-cotton"
+        },
+        "sleeves": {
+          "color": "#B96C52",
+          "materialId": "material-cotton"
+        }
+      },
+      "pattern": null,
+      "prints": []
+    }
+  },
+  "asset": {
+    "id": "asset-print-001",
+    "mime": "image/png",
+    "sizeBytes": 1048576
+  },
+  "aiSessionInput": {
+    "designId": "design-001"
+  },
+  "aiSessionResponse": {
+    "id": "session-001"
+  },
+  "aiMessageInput": {
+    "message": "Create a terracotta T-Shirt with a forest green collar",
+    "baseRevision": 1
+  },
+  "proposal": {
+    "id": "proposal-001",
+    "designId": "design-001",
+    "baseRevision": 1,
+    "status": "pending",
+    "actions": [
+      {
+        "type": "set_color",
+        "region": "body",
+        "color": "#B96C52",
+        "requiresConfirmation": true
+      },
+      {
+        "type": "set_color",
+        "region": "collar",
+        "color": "#153D32",
+        "requiresConfirmation": true
+      },
+      {
+        "type": "add_print",
+        "assetId": "asset-print-001",
+        "position": "front_center",
+        "requiresConfirmation": true
+      }
+    ],
+    "requiresConfirmation": true
+  },
+  "generatePrintInput": {
+    "prompt": "minimalist mountain print"
+  },
+  "generatedPrintAsset": {
+    "id": "asset-print-gen-001",
+    "mime": "image/png",
+    "sizeBytes": 262144
+  },
+  "generatePatternInput": {
+    "prompt": "seamless cotton fabric texture",
+    "seamless": true
+  },
+  "generatedPatternAsset": {
+    "id": "asset-pattern-gen-001",
+    "mime": "image/png",
+    "sizeBytes": 524288
+  },
+  "designActions": [
+    { "type": "set_color", "region": "body", "color": "#B96C52", "requiresConfirmation": true },
+    { "type": "reset_color", "region": "all", "requiresConfirmation": true },
+    { "type": "set_material", "region": "body", "materialId": "material-cotton", "requiresConfirmation": true },
+    { "type": "reset_material", "region": "collar", "requiresConfirmation": true },
+    {
+      "type": "set_material_properties",
+      "region": "body",
+      "properties": { "roughness": 0.6, "metalness": 0.0, "normalScale": 1.0, "opacity": 1.0, "transmission": 0.0 },
+      "requiresConfirmation": true
+    },
+    { "type": "set_texture", "region": "body", "textureType": "normal", "assetId": "asset-print-001", "requiresConfirmation": true },
+    { "type": "set_texture_scale", "region": "body", "textureType": "baseColor", "scale": 1.5, "requiresConfirmation": true },
+    { "type": "set_texture_repeat", "region": "sleeves", "textureType": "roughness", "repeat": { "u": 2, "v": 2 }, "requiresConfirmation": true },
+    { "type": "set_normal_scale", "region": "body", "scale": 0.8, "requiresConfirmation": true },
+    { "type": "remove_texture", "region": "body", "textureType": "normal", "requiresConfirmation": true },
+    { "type": "add_print", "assetId": "asset-print-001", "position": "front_center", "scale": 1.0, "rotation": 0, "visible": true, "requiresConfirmation": true },
+    { "type": "replace_print", "printId": "print-001", "assetId": "asset-print-001", "requiresConfirmation": true },
+    { "type": "set_print_position", "printId": "print-001", "position": "back_center", "requiresConfirmation": true },
+    { "type": "set_print_scale", "printId": "print-001", "scale": 1.25, "requiresConfirmation": true },
+    { "type": "set_print_rotation", "printId": "print-001", "rotation": 45, "requiresConfirmation": true },
+    { "type": "set_print_visibility", "printId": "print-001", "visible": false, "requiresConfirmation": true },
+    { "type": "remove_print", "printId": "print-001", "requiresConfirmation": true },
+    { "type": "set_pattern", "assetId": "asset-pattern-001", "repeat": { "u": 2, "v": 2 }, "scale": 1.0, "rotation": 0, "requiresConfirmation": true },
+    { "type": "set_pattern_repeat", "repeat": { "u": 3, "v": 3 }, "requiresConfirmation": true },
+    { "type": "set_pattern_scale", "scale": 1.5, "requiresConfirmation": true },
+    { "type": "set_pattern_rotation", "rotation": 90, "requiresConfirmation": true },
+    { "type": "remove_pattern", "requiresConfirmation": true },
+    { "type": "reset_design", "requiresConfirmation": true },
+    { "type": "reset_region", "region": "sleeves", "requiresConfirmation": true },
+    { "type": "reset_property", "region": "collar", "property": "color", "requiresConfirmation": true }
+  ]
+}

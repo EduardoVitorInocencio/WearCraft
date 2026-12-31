@@ -1,0 +1,82 @@
+{
+  "shell": {
+    "title": "T-shirt studio",
+    "myDesigns": "My designs",
+    "previewStatus": "Layout preview",
+    "toolDock": "Studio tools",
+    "viewport": "Garment viewport",
+    "angle": "Garment view angle",
+    "front": "Front",
+    "back": "Back",
+    "resetView": "Reset view",
+    "rotateLeft": "Rotate left",
+    "rotateRight": "Rotate right",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "garmentLabel": "T-shirt {{angle}} view",
+    "temporary": "Temporary preview",
+    "replacement": "The 3D garment viewport replaces this preview in P06.",
+    "closeInspector": "Close inspector",
+    "dismissInspector": "Dismiss inspector overlay",
+    "sheetPartialLabel": "Contextual inspector",
+    "sheetExpandedLabel": "Expanded inspector",
+    "expandInspector": "Expand inspector panel",
+    "collapseInspector": "Collapse inspector panel",
+    "historyControls": "History controls",
+    "undo": "Undo",
+    "redo": "Redo",
+    "save": "Save",
+    "saveStatus": {
+      "saved": "Design saved",
+      "unsaved": "Unsaved changes",
+      "saving": "Saving...",
+      "error": "Save failed"
+    },
+    "unsavedDialog": {
+      "title": "Unsaved changes",
+      "description": "You have unsaved changes. Return to editing to save or discard your changes to leave.",
+      "keepEditing": "Keep editing",
+      "discard": "Discard changes"
+    },
+    "panels": {
+      "select": {
+        "title": "Select",
+        "summary": "Garment region selection arrives with the rendering and customization phases."
+      },
+      "colors": { "title": "Colors", "summary": "Region color editing arrives in P07." },
+      "materials": {
+        "title": "Materials",
+        "summary": "Fabric and material settings arrive in P07."
+      },
+      "prints": { "title": "Prints", "summary": "Print placement and upload arrive in P07." },
+      "patterns": { "title": "Patterns", "summary": "Pattern settings arrive in P07." },
+      "lighting": {
+        "title": "Lighting",
+        "summary": "Studio lighting controls arrive with the renderer in P06."
+      },
+      "camera": {
+        "title": "Camera",
+        "summary": "Camera controls arrive with the renderer in P06."
+      },
+      "assistant": {
+        "title": "AI assistant",
+        "summary": "The assistant conversation arrives in P08."
+      },
+      "save-export": {
+        "title": "Save and export",
+        "summary": "Save controls arrive in P05-T003; export execution arrives in P08."
+      },
+      "preferences": {
+        "title": "Preferences",
+        "summary": "Preferences controls arrive in P05-T004."
+      }
+    }
+  },
+  "navigation": {
+    "openStudio": "Open studio",
+    "designsTitle": "My designs",
+    "designsPending": "Your design gallery arrives in a later phase.",
+    "backHome": "Back to home",
+    "notFound": "Page not found"
+  }
+}

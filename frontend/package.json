@@ -1,0 +1,49 @@
+{
+  "name": "wearcraft-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test:contracts": "node --test tests/unit/contractValidator.test.ts tests/unit/apiMode.test.ts tests/unit/workspaceStructure.test.ts tests/unit/i18nFoundation.test.ts tests/unit/scaffoldAndInstructions.test.ts tests/unit/designTokens.test.ts tests/unit/devPlaygroundBuild.test.ts tests/unit/colorValidation.test.ts tests/unit/uiArchitectureBoundary.test.ts tests/integration/apiContract.test.ts tests/integration/localDesignStorage.test.ts tests/integration/toolchainFoundation.test.ts"
+  },
+  "dependencies": {
+    "i18next": "^27.2.17",
+    "radix-ui": "^1.10.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-i18next": "^18.0.5",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^6.2.0",
+    "vitest": "^3.2.7"
+  }
+}

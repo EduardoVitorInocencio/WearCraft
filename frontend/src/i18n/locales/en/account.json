@@ -1,0 +1,35 @@
+{
+  "page": {
+    "title": "Profile & Preferences",
+    "subtitle": "Manage appearance, language, and your simulated local session.",
+    "backToStudio": "Back to studio",
+    "backToDesigns": "My designs"
+  },
+  "auth": {
+    "sectionTitle": "Account",
+    "simulatedBadge": "Simulated session",
+    "simulatedNotice": "Frontend mock authentication only. No password is sent or stored; real account sessions arrive in P11.",
+    "signedOutStatus": "Not signed in (local mock mode)",
+    "signedInStatus": "Signed in to local mock account",
+    "nameLabel": "Display name",
+    "emailLabel": "Email address",
+    "emailError": "Enter a valid email address to start a simulated session.",
+    "signInAction": "Sign in (simulated)",
+    "signOutAction": "Sign out"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "description": "Choose how WearCraft appears on this device.",
+    "currentThemeLabel": "Current theme",
+    "light": "Light",
+    "dark": "Dark",
+    "garmentInvariantNote": "Application theme never alters garment colors."
+  },
+  "language": {
+    "title": "Language",
+    "description": "Switch the interface language between Portuguese and English.",
+    "currentLocaleLabel": "Current language",
+    "ptBR": "Português (BR)",
+    "en": "English"
+  }
+}

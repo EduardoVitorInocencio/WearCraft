@@ -1,0 +1,85 @@
+{
+  "shell": {
+    "title": "Estúdio da camiseta",
+    "myDesigns": "Meus designs",
+    "previewStatus": "Prévia do layout",
+    "toolDock": "Ferramentas do estúdio",
+    "viewport": "Visualização da peça",
+    "angle": "Ângulo de visualização da peça",
+    "front": "Frente",
+    "back": "Costas",
+    "resetView": "Redefinir visualização",
+    "rotateLeft": "Girar à esquerda",
+    "rotateRight": "Girar à direita",
+    "zoomIn": "Aproximar",
+    "zoomOut": "Afastar",
+    "garmentLabel": "Camiseta vista de {{angle}}",
+    "temporary": "Prévia temporária",
+    "replacement": "A visualização 3D substituirá esta prévia na P06.",
+    "closeInspector": "Fechar inspetor",
+    "dismissInspector": "Fechar sobreposição do inspetor",
+    "sheetPartialLabel": "Inspetor contextual",
+    "sheetExpandedLabel": "Inspetor expandido",
+    "expandInspector": "Expandir painel do inspetor",
+    "collapseInspector": "Recolher painel do inspetor",
+    "historyControls": "Controles de histórico",
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "save": "Salvar",
+    "saveStatus": {
+      "saved": "Design salvo",
+      "unsaved": "Alterações não salvas",
+      "saving": "Salvando...",
+      "error": "Erro ao salvar"
+    },
+    "unsavedDialog": {
+      "title": "Alterações não salvas",
+      "description": "Você possui alterações não salvas. Volte à edição para salvar ou descarte as alterações para sair.",
+      "keepEditing": "Continuar editando",
+      "discard": "Descartar alterações"
+    },
+    "panels": {
+      "select": {
+        "title": "Selecionar",
+        "summary": "A seleção de regiões da peça chega nas fases de renderização e personalização."
+      },
+      "colors": { "title": "Cores", "summary": "A edição de cores por região chega na P07." },
+      "materials": {
+        "title": "Materiais",
+        "summary": "Os ajustes de tecido e material chegam na P07."
+      },
+      "prints": {
+        "title": "Estampas",
+        "summary": "O posicionamento e envio de estampas chegam na P07."
+      },
+      "patterns": { "title": "Padrões", "summary": "Os ajustes de padrões chegam na P07." },
+      "lighting": {
+        "title": "Iluminação",
+        "summary": "Os controles de luz chegam com o renderizador na P06."
+      },
+      "camera": {
+        "title": "Câmera",
+        "summary": "Os controles de câmera chegam com o renderizador na P06."
+      },
+      "assistant": {
+        "title": "Assistente IA",
+        "summary": "A conversa com o assistente chega na P08."
+      },
+      "save-export": {
+        "title": "Salvar e exportar",
+        "summary": "Os controles de salvar chegam na P05-T003; a exportação chega na P08."
+      },
+      "preferences": {
+        "title": "Preferências",
+        "summary": "Os controles de preferências chegam na P05-T004."
+      }
+    }
+  },
+  "navigation": {
+    "openStudio": "Abrir estúdio",
+    "designsTitle": "Meus designs",
+    "designsPending": "A galeria de designs chega em uma fase posterior.",
+    "backHome": "Voltar ao início",
+    "notFound": "Página não encontrada"
+  }
+}

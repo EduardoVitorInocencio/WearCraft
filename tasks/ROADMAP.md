@@ -1,8 +1,8 @@
 # WearCraft Roadmap
 
-ID: WC-ROADMAP-001 | Version: 0.3.0 | Status: APPROVED | Updated: 2026-12-29
+ID: WC-ROADMAP-001 | Version: 0.3.15 | Status: APPROVED | Updated: 2026-12-31
 
-P00 is IN_REVIEW and the remaining phases are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Tests below are plans; no suite exists yet.
+P00, P01, P02, P03, P04, and P05 are DONE (`P05-T001`–`P05-T004` approved), and the remaining phases (P06–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, UI primitive, locale parity, domain component, and Vitest suites exist for P01–P05; later feature and E2E suites remain planned.
 
 ## Mandatory dependency order
 
@@ -12,29 +12,29 @@ No AI capability is available until its underlying manual customization operatio
 
 ## Backlog summary
 
-Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation (one IN_REVIEW, one BLOCKED, two DONE). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. No implementation task is DONE. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; pending decisions remain blockers.
+Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation. Current completion: **P00** (4/4 DONE), **P01** (4/4 DONE), **P02** (4/4 DONE: `P02-T001`–`P02-T004`), **P03** (4/4 DONE: `P03-T001`–`P03-T004`), **P04** (4/4 DONE: `P04-T001`–`P04-T004`), **P05** (4/4 DONE: `P05-T001`–`P05-T004`). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; remaining phase blockers are tracked in `DEPENDENCIES.md`.
 
-| Phase | Tasks | Phase file |
-| --- | ---: | --- |
-| P00 | 4 | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) |
-| P01 | 4 | [P01](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/README.md) |
-| P02 | 4 | [P02](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/README.md) |
-| P03 | 4 | [P03](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/README.md) |
-| P04 | 4 | [P04](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/README.md) |
-| P05 | 4 | [P05](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/README.md) |
-| P06 | 8 | [P06](phases/P06_3D_RENDERING_ENGINE/README.md) |
-| P07 | 11 | [P07](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/README.md) |
-| P08 | 8 | [P08](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/README.md) |
-| P09 | 4 | [P09](phases/P09_FRONTEND_INTEGRATION_AND_QUALITY/README.md) |
-| P10 | 4 | [P10](phases/P10_BACKEND_FOUNDATION/README.md) |
-| P11 | 4 | [P11](phases/P11_AUTHENTICATION_AND_USER_MANAGEMENT/README.md) |
-| P12 | 4 | [P12](phases/P12_DOMAIN_MODELING_AND_PERSISTENCE/README.md) |
-| P13 | 4 | [P13](phases/P13_REST_API_AND_ASSET_MANAGEMENT/README.md) |
-| P14 | 4 | [P14](phases/P14_LANGCHAIN_AND_AI_DESIGN_INTERPRETER/README.md) |
-| P15 | 4 | [P15](phases/P15_LANGGRAPH_ORCHESTRATION/README.md) |
-| P16 | 4 | [P16](phases/P16_GENERATIVE_IMAGE_ENGINE/README.md) |
-| P17 | 4 | [P17](phases/P17_FRONTEND_AND_BACKEND_INTEGRATION/README.md) |
-| P18 | 4 | [P18](phases/P18_E2E_QUALITY_DOCKER_AND_DEPLOYMENT/README.md) |
+| Phase | Tasks | Status | Phase file |
+| --- | ---: | --- | --- |
+| P00 | 4 | DONE | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) |
+| P01 | 4 | DONE | [P01](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/README.md) |
+| P02 | 4 | DONE | [P02](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/README.md) |
+| P03 | 4 | DONE | [P03](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/README.md) |
+| P04 | 4 | DONE | [P04](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/README.md) |
+| P05 | 4 | DONE | [P05](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/README.md) |
+| P06 | 8 | TODO | [P06](phases/P06_3D_RENDERING_ENGINE/README.md) |
+| P07 | 11 | TODO | [P07](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/README.md) |
+| P08 | 8 | TODO | [P08](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/README.md) |
+| P09 | 4 | TODO | [P09](phases/P09_FRONTEND_INTEGRATION_AND_QUALITY/README.md) |
+| P10 | 4 | TODO | [P10](phases/P10_BACKEND_FOUNDATION/README.md) |
+| P11 | 4 | TODO | [P11](phases/P11_AUTHENTICATION_AND_USER_MANAGEMENT/README.md) |
+| P12 | 4 | TODO | [P12](phases/P12_DOMAIN_MODELING_AND_PERSISTENCE/README.md) |
+| P13 | 4 | TODO | [P13](phases/P13_REST_API_AND_ASSET_MANAGEMENT/README.md) |
+| P14 | 4 | TODO | [P14](phases/P14_LANGCHAIN_AND_AI_DESIGN_INTERPRETER/README.md) |
+| P15 | 4 | TODO | [P15](phases/P15_LANGGRAPH_ORCHESTRATION/README.md) |
+| P16 | 4 | TODO | [P16](phases/P16_GENERATIVE_IMAGE_ENGINE/README.md) |
+| P17 | 4 | TODO | [P17](phases/P17_FRONTEND_AND_BACKEND_INTEGRATION/README.md) |
+| P18 | 4 | TODO | [P18](phases/P18_E2E_QUALITY_DOCKER_AND_DEPLOYMENT/README.md) |
 
 ## P00 — Project Foundation & Specifications
 
@@ -43,8 +43,8 @@ Objective/scope: approved documentation. Prerequisites: brief and repo. Delivera
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
 | [P00-T001](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T001.md) | Review master and detailed specifications | DONE | None | Codex | [#1](https://github.com/EduardoVitorInocencio/WearCraft/issues/1) |
-| [P00-T002](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T002.md) | Resolve reference and architecture decisions | BLOCKED | P00-T001; asset/license and implementation-detail checks | Codex and human developer | [#2](https://github.com/EduardoVitorInocencio/WearCraft/issues/2) |
-| [P00-T003](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T003.md) | Validate scaffold and scoped agent instructions | IN_REVIEW | P00-T001 | Codex | [#3](https://github.com/EduardoVitorInocencio/WearCraft/issues/3) |
+| [P00-T002](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T002.md) | Resolve reference and architecture decisions | DONE | P00-T001; asset/license and implementation-detail checks | Codex and human developer | [#2](https://github.com/EduardoVitorInocencio/WearCraft/issues/2) |
+| [P00-T003](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T003.md) | Validate scaffold and scoped agent instructions | DONE | P00-T001 | Codex | [#3](https://github.com/EduardoVitorInocencio/WearCraft/issues/3) |
 | [P00-T004](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/P00-T004.md) | Reconcile frontend planning and AI capability traceability | DONE | P00-T003 review evidence | Codex | [#95](https://github.com/EduardoVitorInocencio/WearCraft/issues/95) |
 
 ## P01 — API Contracts & Mock Architecture
@@ -53,10 +53,10 @@ Objective/scope: versioned contract and mocks. Prerequisites: P00 approval. Deli
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P01-T001](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T001.md) | Define versioned design, garment, material and action schemas | BLOCKED | P00-T003 | Codex | [#4](https://github.com/EduardoVitorInocencio/WearCraft/issues/4) |
-| [P01-T002](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T002.md) | Complete authentication, asset, AI and error contracts | TODO | P01-T001 | Codex | [#5](https://github.com/EduardoVitorInocencio/WearCraft/issues/5) |
-| [P01-T003](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T003.md) | Establish typed client and MSW contract architecture | TODO | P01-T002 | Codex | [#6](https://github.com/EduardoVitorInocencio/WearCraft/issues/6) |
-| [P01-T004](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T004.md) | Specify IndexedDB and mock mode behavior | TODO | P01-T003 | Codex | [#7](https://github.com/EduardoVitorInocencio/WearCraft/issues/7) |
+| [P01-T001](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T001.md) | Define versioned design, garment, material and action schemas | DONE | P00-T003 | Codex | [#4](https://github.com/EduardoVitorInocencio/WearCraft/issues/4) |
+| [P01-T002](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T002.md) | Complete authentication, asset, AI and error contracts | DONE | P01-T001 | Codex | [#5](https://github.com/EduardoVitorInocencio/WearCraft/issues/5) |
+| [P01-T003](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T003.md) | Establish typed client and MSW contract architecture | DONE | P01-T002 | Codex | [#6](https://github.com/EduardoVitorInocencio/WearCraft/issues/6) |
+| [P01-T004](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T004.md) | Specify IndexedDB and mock mode behavior | DONE | P01-T003 | Codex | [#7](https://github.com/EduardoVitorInocencio/WearCraft/issues/7) |
 
 ## P02 — Frontend Setup & Dependencies
 
@@ -64,10 +64,10 @@ Objective/scope: initialize Vite, React, TypeScript, Tailwind CSS, Radix UI, i18
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P02-T001](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T001.md) | Initialize Vite, React, TypeScript, and dependencies | TODO | P01-T004 | Antigravity | [#8](https://github.com/EduardoVitorInocencio/WearCraft/issues/8) |
-| [P02-T002](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T002.md) | Configure Tailwind CSS, Radix UI, and i18n foundation | TODO | P02-T001 | Antigravity | [#76](https://github.com/EduardoVitorInocencio/WearCraft/issues/76) |
-| [P02-T003](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T003.md) | Configure lint, typecheck, test, and build tooling | TODO | P02-T001 | Antigravity | [#77](https://github.com/EduardoVitorInocencio/WearCraft/issues/77) |
-| [P02-T004](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T004.md) | Validate scaffold and scoped agent instructions | TODO | P02-T003 | Antigravity | [#78](https://github.com/EduardoVitorInocencio/WearCraft/issues/78) |
+| [P02-T001](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T001.md) | Initialize Vite, React, TypeScript, and dependencies | DONE | P01-T004 | Antigravity | [#8](https://github.com/EduardoVitorInocencio/WearCraft/issues/8) |
+| [P02-T002](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T002.md) | Configure Tailwind CSS, Radix UI, and i18n foundation | DONE | P02-T001 | Antigravity | [#76](https://github.com/EduardoVitorInocencio/WearCraft/issues/76) |
+| [P02-T003](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T003.md) | Configure lint, typecheck, test, and build tooling | DONE | P02-T001 | Antigravity | [#77](https://github.com/EduardoVitorInocencio/WearCraft/issues/77) |
+| [P02-T004](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T004.md) | Validate scaffold and scoped agent instructions | DONE | P02-T003 | Antigravity | [#78](https://github.com/EduardoVitorInocencio/WearCraft/issues/78) |
 
 ## P03 — Design System & Component Playground
 
@@ -75,10 +75,10 @@ Objective/scope: audit Figma, map design tokens, create temporary Component Play
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P03-T001](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T001.md) | Audit Figma and map design tokens | TODO | P02-T004 | Antigravity | [#9](https://github.com/EduardoVitorInocencio/WearCraft/issues/9) |
-| [P03-T002](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T002.md) | Create temporary Component Playground (`/dev/components`) | TODO | P03-T001 | Antigravity | [#79](https://github.com/EduardoVitorInocencio/WearCraft/issues/79) |
-| P03-T003 | Build accessible shared controls | TODO | P03-T002 | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
-| P03-T004 | Establish locale and component documentation | TODO | P03-T003 | Antigravity | [#11](https://github.com/EduardoVitorInocencio/WearCraft/issues/11) |
+| [P03-T001](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T001.md) | Audit Figma and map design tokens | DONE | P02-T004 | Antigravity | [#9](https://github.com/EduardoVitorInocencio/WearCraft/issues/9) |
+| [P03-T002](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T002.md) | Create temporary Component Playground (`/dev/components`) | DONE | P03-T001 | Antigravity | [#79](https://github.com/EduardoVitorInocencio/WearCraft/issues/79) |
+| [P03-T003](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T003.md) | Build accessible shared controls | DONE | P03-T002 | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
+| [P03-T004](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T004.md) | Establish locale and component documentation | DONE | P03-T003 | Antigravity | [#11](https://github.com/EduardoVitorInocencio/WearCraft/issues/11) |
 
 ## P04 — Reusable UI & Domain Components
 
@@ -86,10 +86,10 @@ Objective/scope: implement WearCraft-specific UI primitives and domain component
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| P04-T001 | Implement reusable UI primitives | TODO | P03-T004 | Antigravity | [#80](https://github.com/EduardoVitorInocencio/WearCraft/issues/80) |
-| P04-T002 | Implement WearCraft-specific components | TODO | P04-T001 | Antigravity | [#81](https://github.com/EduardoVitorInocencio/WearCraft/issues/81) |
-| P04-T003 | Register components in `/dev/components` page | TODO | P04-T002 | Antigravity | [#82](https://github.com/EduardoVitorInocencio/WearCraft/issues/82) |
-| P04-T004 | Add static garment placeholder for shell building | TODO | P04-T002 | Antigravity | [#83](https://github.com/EduardoVitorInocencio/WearCraft/issues/83) |
+| [P04-T001](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T001.md) | Implement reusable UI primitives | DONE | P03-T004 | Antigravity | [#80](https://github.com/EduardoVitorInocencio/WearCraft/issues/80) |
+| [P04-T002](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T002.md) | Implement WearCraft-specific components | DONE | P04-T001 | Antigravity | [#81](https://github.com/EduardoVitorInocencio/WearCraft/issues/81) |
+| [P04-T003](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T003.md) | Register components in `/dev/components` page | DONE | P04-T002 | Antigravity | [#82](https://github.com/EduardoVitorInocencio/WearCraft/issues/82) |
+| [P04-T004](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T004.md) | Add static garment placeholder for shell building | DONE | P04-T002 | Antigravity | [#83](https://github.com/EduardoVitorInocencio/WearCraft/issues/83) |
 
 ## P05 — Application Shell & Screen Composition
 
@@ -97,10 +97,10 @@ Objective/scope: compose main application screens with routes, responsive shell,
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P05-T001](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T001.md) | Implement routes and responsive shell | TODO | P04-T004 | Antigravity | [#12](https://github.com/EduardoVitorInocencio/WearCraft/issues/12) |
-| [P05-T002](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T002.md) | Build dock and contextual panel navigation | TODO | P05-T001 | Antigravity | [#13](https://github.com/EduardoVitorInocencio/WearCraft/issues/13) |
-| [P05-T003](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T003.md) | Add editor history and save controls | TODO | P05-T002 | Antigravity | [#14](https://github.com/EduardoVitorInocencio/WearCraft/issues/14) |
-| [P05-T004](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T004.md) | Create mock account and preferences surfaces | TODO | P05-T003 | Antigravity | [#15](https://github.com/EduardoVitorInocencio/WearCraft/issues/15) |
+| [P05-T001](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T001.md) | Implement routes and responsive shell | DONE | P04-T004 | Antigravity | [#12](https://github.com/EduardoVitorInocencio/WearCraft/issues/12) |
+| [P05-T002](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T002.md) | Build dock and contextual panel navigation | DONE | P05-T001 | Antigravity | [#13](https://github.com/EduardoVitorInocencio/WearCraft/issues/13) |
+| [P05-T003](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T003.md) | Add editor history and save controls | DONE | P05-T002 | Antigravity | [#14](https://github.com/EduardoVitorInocencio/WearCraft/issues/14) |
+| [P05-T004](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T004.md) | Create mock account and preferences surfaces | DONE | P05-T003 | Antigravity | [#15](https://github.com/EduardoVitorInocencio/WearCraft/issues/15) |
 
 ## P06 — 3D Rendering Engine
 

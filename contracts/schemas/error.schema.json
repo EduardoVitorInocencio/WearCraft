@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wearcraft.local/contracts/schemas/error.schema.json",
+  "title": "WearCraft Error Envelope",
+  "description": "Standardized safe API error envelope returned by all 4xx and 5xx responses.",
+  "type": "object",
+  "required": ["error"],
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "BAD_REQUEST",
+            "UNAUTHORIZED",
+            "FORBIDDEN",
+            "NOT_FOUND",
+            "REVISION_CONFLICT",
+            "CONFLICT",
+            "PAYLOAD_TOO_LARGE",
+            "VALIDATION_ERROR",
+            "INVALID_ACTION_TYPE",
+            "UNSUPPORTED_REGION",
+            "INVALID_MATERIAL_ID",
+            "INVALID_ASSET_ID",
+            "VALUE_OUT_OF_RANGE",
+            "UNSUPPORTED_OPERATION",
+            "AI_INTERPRETATION_FAILED",
+            "RATE_LIMITED",
+            "IMAGE_GENERATION_FAILED",
+            "INTERNAL_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

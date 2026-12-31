@@ -13,7 +13,7 @@
     "test:watch": "vitest",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
-    "test:contracts": "node --test tests/unit/contractValidator.test.ts tests/unit/apiMode.test.ts tests/unit/workspaceStructure.test.ts tests/unit/i18nFoundation.test.ts tests/unit/scaffoldAndInstructions.test.ts tests/unit/designTokens.test.ts tests/integration/apiContract.test.ts tests/integration/localDesignStorage.test.ts tests/integration/toolchainFoundation.test.ts"
+    "test:contracts": "node --test tests/unit/contractValidator.test.ts tests/unit/apiMode.test.ts tests/unit/workspaceStructure.test.ts tests/unit/i18nFoundation.test.ts tests/unit/scaffoldAndInstructions.test.ts tests/unit/designTokens.test.ts tests/unit/devPlaygroundBuild.test.ts tests/integration/apiContract.test.ts tests/integration/localDesignStorage.test.ts tests/integration/toolchainFoundation.test.ts"
   },
   "dependencies": {
     "i18next": "^27.2.17",

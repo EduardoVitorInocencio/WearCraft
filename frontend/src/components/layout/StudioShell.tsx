@@ -8,6 +8,7 @@ import {
   RegionSelectorPanel,
   resolveEffectiveRegionColors,
   resolveEffectiveRegionMaterials,
+  resolveEffectiveRegionPbr,
 } from '../../features/customization/index.ts';
 import {
   applyCameraCommand,
@@ -194,10 +195,15 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
   const saveStatus = useStudioSessionStore((state) => state.saveStatus);
   const colors = useStudioSessionStore((state) => state.colors);
   const materials = useStudioSessionStore((state) => state.materials);
+  const pbrOverrides = useStudioSessionStore((state) => state.pbrOverrides);
   const effectiveRegionColors = useMemo(() => resolveEffectiveRegionColors(colors), [colors]);
   const effectiveRegionMaterials = useMemo(
     () => resolveEffectiveRegionMaterials(materials),
     [materials],
+  );
+  const effectiveRegionPbr = useMemo(
+    () => resolveEffectiveRegionPbr(materials, pbrOverrides),
+    [materials, pbrOverrides],
   );
   const undo = useStudioSessionStore((state) => state.undo);
   const redo = useStudioSessionStore((state) => state.redo);
@@ -480,6 +486,7 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
                 selectedRegion={selectedRegion}
                 regionColors={effectiveRegionColors}
                 regionMaterials={effectiveRegionMaterials}
+                regionPbr={effectiveRegionPbr}
                 onSelectRegion={handleSelectRegion}
                 cameraState={cameraState}
                 onCameraCommand={handleCameraCommand}

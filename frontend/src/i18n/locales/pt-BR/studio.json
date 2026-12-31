@@ -59,8 +59,20 @@
     "materialPanel": {
       "targetGroupLabel": "Alvo de material",
       "catalogGroupLabel": "Catálogo de tecidos",
+      "modeAriaLabel": "Nível de detalhe do material",
+      "basicTab": "Básico",
+      "advancedTab": "Avançado",
       "targets": {
         "base": "Base (Tudo)"
+      },
+      "pbr": {
+        "roughness": "Rugosidade",
+        "metalness": "Metalicidade",
+        "normalScale": "Profundidade da trama",
+        "opacity": "Opacidade",
+        "transmission": "Transmissão",
+        "unsupportedBadge": "Indisponível",
+        "transmissionUnsupported": "Transmissão é desabilitada em tecidos opacos de camiseta."
       },
       "fabrics": {
         "cotton": {

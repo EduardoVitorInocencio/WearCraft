@@ -59,8 +59,20 @@
     "materialPanel": {
       "targetGroupLabel": "Material target",
       "catalogGroupLabel": "Fabric material catalog",
+      "modeAriaLabel": "Material detail level",
+      "basicTab": "Basic",
+      "advancedTab": "Advanced",
       "targets": {
         "base": "Base (All)"
+      },
+      "pbr": {
+        "roughness": "Roughness",
+        "metalness": "Metalness",
+        "normalScale": "Weave depth (Normal scale)",
+        "opacity": "Opacity",
+        "transmission": "Transmission",
+        "unsupportedBadge": "Unavailable",
+        "transmissionUnsupported": "Transmission is disabled on opaque T-shirt fabric materials."
       },
       "fabrics": {
         "cotton": {

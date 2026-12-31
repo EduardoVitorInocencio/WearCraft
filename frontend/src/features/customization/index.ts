@@ -45,4 +45,19 @@ export {
   type MaterialCatalogPanelProps,
   type MaterialEditTarget,
 } from './MaterialCatalogPanel.tsx';
+export {
+  executeSetMaterialPropertiesAction,
+  INITIAL_GARMENT_PBR_OVERRIDES,
+  PBR_PROPERTY_SPECS,
+  resetRegionPbrOverrides,
+  resolveEffectiveRegionPbr,
+  SUPPORTED_PBR_PROPERTY_KEYS,
+  type EffectivePbrProperties,
+  type GarmentPbrOverridesState,
+  type PbrActionErrorCode,
+  type PbrActionExecutionResult,
+  type PbrPropertyKey,
+  type PbrPropertySpec,
+  type RegionPbrOverride,
+} from './pbrCustomization.ts';
 export { RegionSelectorPanel, type RegionSelectorPanelProps } from './RegionSelectorPanel.tsx';

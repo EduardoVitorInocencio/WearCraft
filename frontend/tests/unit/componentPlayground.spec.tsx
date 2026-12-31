@@ -199,6 +199,32 @@ describe('Temporary Component Playground (/dev/components)', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows each grouped component source and finds it by component name', async () => {
+    const user = userEvent.setup();
+    renderWithI18n(<ComponentPlaygroundPage initialPreviewMode="light" initialLocale="en" />);
+    const gallerySection = screen
+      .getByRole('heading', { level: 2, name: 'SavedDesignCard & Design Dialogs' })
+      .closest('section');
+    expect(gallerySection).not.toBeNull();
+    const sourceList = within(gallerySection!).getByRole('list', {
+      name: 'Registered component sources',
+    });
+    expect(within(sourceList).getAllByRole('listitem')).toHaveLength(4);
+    expect(within(sourceList).getByText('DeleteDesignDialog')).toBeInTheDocument();
+    expect(
+      within(sourceList).getAllByText('frontend/src/components/shared/DesignDialogs.tsx'),
+    ).toHaveLength(3);
+
+    const searchInput = screen.getByLabelText('Filter registered components');
+    await user.type(searchInput, 'TooltipProvider');
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'PopoverPanel & Tooltip' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { level: 2, name: 'SavedDesignCard & Design Dialogs' }),
+    ).not.toBeInTheDocument();
+  });
+
   it('isolates failing variant renders inside PlaygroundPreviewBoundary without crashing sibling entries', () => {
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 

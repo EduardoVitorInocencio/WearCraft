@@ -1,0 +1,97 @@
+{
+  "designs": [
+    {
+      "ownerId": "user-001",
+      "design": {
+        "id": "design-001",
+        "name": "My Terracotta T-Shirt",
+        "revision": 2,
+        "configuration": {
+          "schemaVersion": "1.0",
+          "garmentId": "garment-tshirt-001",
+          "regions": {
+            "body": {
+              "color": "#B96C52",
+              "materialId": "material-cotton"
+            },
+            "collar": {
+              "color": "#153D32",
+              "materialId": "material-cotton"
+            },
+            "sleeves": {
+              "color": "#B96C52",
+              "materialId": "material-cotton"
+            }
+          },
+          "pattern": null,
+          "prints": [
+            {
+              "id": "print-001",
+              "assetId": "asset-print-001",
+              "position": "front_center",
+              "scale": 1,
+              "rotation": 0,
+              "visible": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ownerId": "user-001",
+      "design": {
+        "id": "design-002",
+        "name": "Minimal Studio Tee",
+        "revision": 1,
+        "configuration": {
+          "schemaVersion": "1.0",
+          "garmentId": "garment-tshirt-001",
+          "regions": {
+            "body": {
+              "color": "#F5F2EC",
+              "materialId": "material-pique"
+            },
+            "collar": {
+              "color": "#F5F2EC",
+              "materialId": "material-ribbed-knit"
+            },
+            "sleeves": {
+              "color": "#F5F2EC",
+              "materialId": "material-pique"
+            }
+          },
+          "pattern": null,
+          "prints": []
+        }
+      }
+    },
+    {
+      "ownerId": "user-002",
+      "design": {
+        "id": "design-foreign-001",
+        "name": "Other Creator Private Design",
+        "revision": 1,
+        "configuration": {
+          "schemaVersion": "1.0",
+          "garmentId": "garment-tshirt-001",
+          "regions": {
+            "body": {
+              "color": "#1E293B",
+              "materialId": "material-cotton"
+            },
+            "collar": {
+              "color": "#1E293B",
+              "materialId": "material-cotton"
+            },
+            "sleeves": {
+              "color": "#1E293B",
+              "materialId": "material-cotton"
+            }
+          },
+          "pattern": null,
+          "prints": []
+        }
+      }
+    }
+  ]
+}

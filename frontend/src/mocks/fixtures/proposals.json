@@ -1,0 +1,69 @@
+{
+  "sessions": [
+    {
+      "id": "session-001",
+      "ownerId": "user-001",
+      "designId": "design-001"
+    }
+  ],
+  "proposals": [
+    {
+      "ownerId": "user-001",
+      "proposal": {
+        "id": "proposal-001",
+        "designId": "design-001",
+        "baseRevision": 2,
+        "status": "pending",
+        "actions": [
+          {
+            "type": "set_color",
+            "region": "body",
+            "color": "#B96C52",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "set_color",
+            "region": "collar",
+            "color": "#153D32",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "add_print",
+            "assetId": "asset-print-001",
+            "position": "front_center",
+            "requiresConfirmation": true
+          }
+        ],
+        "requiresConfirmation": true
+      }
+    },
+    {
+      "ownerId": "user-002",
+      "proposal": {
+        "id": "proposal-foreign-001",
+        "designId": "design-foreign-001",
+        "baseRevision": 1,
+        "status": "pending",
+        "actions": [
+          {
+            "type": "set_color",
+            "region": "body",
+            "color": "#0F172A",
+            "requiresConfirmation": true
+          }
+        ],
+        "requiresConfirmation": true
+      }
+    }
+  ],
+  "defaultGeneratedPrint": {
+    "mime": "image/png",
+    "sizeBytes": 262144,
+    "sampleBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+  },
+  "defaultGeneratedPattern": {
+    "mime": "image/png",
+    "sizeBytes": 524288,
+    "sampleBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+  }
+}

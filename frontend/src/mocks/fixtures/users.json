@@ -1,0 +1,25 @@
+{
+  "notice": "Development and contract-test mock identities only. Never used in production.",
+  "users": [
+    {
+      "id": "user-001",
+      "email": "creator@example.com",
+      "mockPassword": "securePassword123"
+    },
+    {
+      "id": "user-002",
+      "email": "other@example.com",
+      "mockPassword": "otherPassword123"
+    }
+  ],
+  "defaultSessions": [
+    {
+      "token": "mock-session-user-001",
+      "userId": "user-001"
+    },
+    {
+      "token": "mock-session-user-002",
+      "userId": "user-002"
+    }
+  ]
+}

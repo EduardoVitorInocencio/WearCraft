@@ -41,6 +41,21 @@
         "hem": "Hem"
       }
     },
+    "colorPanel": {
+      "targetGroupLabel": "Color target",
+      "targets": {
+        "base": "Base (All)"
+      },
+      "swatches": {
+        "terracotta": "Terracotta",
+        "forest": "Forest",
+        "ivory": "Ivory",
+        "sand": "Sand",
+        "charcoal": "Charcoal"
+      },
+      "resetRegion": "Reset region color",
+      "resetAll": "Reset all colors"
+    },
     "garmentLabel": "T-shirt {{angle}} view",
     "temporary": "Temporary preview",
     "replacement": "The 3D garment viewport replaces this preview in P06.",
@@ -71,7 +86,10 @@
         "title": "Select",
         "summary": "Select a garment region (Body, Collar, or Sleeves) or click directly on the 3D T-shirt."
       },
-      "colors": { "title": "Colors", "summary": "Region color editing arrives in P07." },
+      "colors": {
+        "title": "Colors",
+        "summary": "Customize base and independent region colors with palette swatches, picker, or HEX/RGB input."
+      },
       "materials": {
         "title": "Materials",
         "summary": "Fabric and material settings arrive in P07."

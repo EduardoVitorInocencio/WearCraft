@@ -41,6 +41,21 @@
         "hem": "Barra"
       }
     },
+    "colorPanel": {
+      "targetGroupLabel": "Alvo de cor",
+      "targets": {
+        "base": "Base (Tudo)"
+      },
+      "swatches": {
+        "terracotta": "Terracota",
+        "forest": "Verde floresta",
+        "ivory": "Marfim",
+        "sand": "Areia",
+        "charcoal": "Carvão"
+      },
+      "resetRegion": "Redefinir cor da região",
+      "resetAll": "Redefinir todas as cores"
+    },
     "garmentLabel": "Camiseta vista de {{angle}}",
     "temporary": "Prévia temporária",
     "replacement": "A visualização 3D substituirá esta prévia na P06.",
@@ -71,7 +86,10 @@
         "title": "Selecionar",
         "summary": "Selecione uma região da peça (Corpo, Gola ou Mangas) ou clique diretamente na camiseta 3D."
       },
-      "colors": { "title": "Cores", "summary": "A edição de cores por região chega na P07." },
+      "colors": {
+        "title": "Cores",
+        "summary": "Personalize a cor base e cores independentes por região com paleta, seletor visual ou HEX/RGB."
+      },
       "materials": {
         "title": "Materiais",
         "summary": "Os ajustes de tecido e material chegam na P07."

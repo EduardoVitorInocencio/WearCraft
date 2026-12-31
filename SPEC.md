@@ -1,8 +1,8 @@
 # WearCraft — Project Specification
 
 **Specification ID:** WC-SPEC-001
-**Version:** 0.2.4
-**Status:** APPROVED — specification baseline (P00 and P01 DONE; P02 IN_PROGRESS)
+**Version:** 0.2.5
+**Status:** APPROVED — specification baseline (P00, P01, and P02 DONE)
 **Last updated:** 2026-12-31
 **Product:** WearCraft — *Imagine. Design. Wear.*
 **Purpose:** Canonical entry point for the project's scope, delivery sequence, architecture constraints, and future detailed specifications.
@@ -15,7 +15,7 @@ The MVP must work on desktop, tablet, and mobile browsers and provide Portuguese
 
 ## 2. Sources and authority
 
-- [Official WearCraft repository](https://github.com/EduardoVitorInocencio/WearCraft): implementation and documentation home. P00 specifications and P01 API/mock contracts are DONE; the `frontend/` workspace is initialized and configured in P02 (`P02-T001`–`P02-T003` DONE, `P02-T004` IN_REVIEW), while `backend/` remains scaffolded until after P09.
+- [Official WearCraft repository](https://github.com/EduardoVitorInocencio/WearCraft): implementation and documentation home. P00 specifications, P01 API/mock contracts, and P02 frontend workspace/toolchain setup (`P02-T001`–`P02-T004`) are DONE, while `backend/` remains scaffolded until after P09.
 - [Official WearCraft Figma](https://www.figma.com/design/sVORBVqngWbcoMSmAMQgQO/WearCraft?node-id=0-1): primary authority for approved visual design and interactions. Read-only inspection found UX flows, low-fidelity wireframes, design foundations, canonical components, medium-fidelity desktop/mobile/tablet screens, a developer handoff, and an explicitly named prototype archive. See `specs/UX_SPEC.md` and `specs/DESIGN_SYSTEM_SPEC.md` for the inspected inventory and remaining visual checks.
 - [Technical reference repository](https://github.com/EduardoVitorInocencio/project_threejs_ai), [tutorial](https://www.youtube.com/watch?v=ZqEa8fTxypQ), and [T-shirt model reference](https://sketchfab.com/3d-models/tshirt-5a21282b2e454d1696547148f617d3d0): references only. The GitHub connector verified the reference repository's README and its stated React/Three.js stack; source code, assets, licenses, and suitability for WearCraft remain unverified. Do not copy source code or assets without a license and compatibility review.
 - The user-provided WearCraft project briefing is the source for this initial specification. Any conflict discovered during reference inspection must be recorded and resolved explicitly.
@@ -46,7 +46,7 @@ Other garment implementations, user-uploaded 3D models, generated 3D geometry, p
 
 1. **P00 — Foundation (DONE):** Inspected references, approved specifications, ADRs, agent guidance, roadmap, tasks, and traceability (`P00-T001`–`P00-T004` DONE).
 2. **P01 — Contracts and mocks (DONE):** Versioned OpenAPI 3.1 contract, JSON Schemas, canonical valid/invalid/error examples, strict TypeScript API types, typed client, MSW route handlers, IndexedDB v2 schema/storage, and production fail-closed API mode guard (`P01-T001`–`P01-T004` DONE).
-3. **P02–P09 — Frontend (P02 IN_PROGRESS):** Build and validate the complete frontend with functional 3D rendering, IndexedDB persistence, simulated authentication and AI proposals, and local export. It must run without Python services. **P09 is a formal approval gate** before backend implementation.
+3. **P02–P09 — Frontend (P02 DONE; P03 next):** Build and validate the complete frontend with functional 3D rendering, IndexedDB persistence, simulated authentication and AI proposals, and local export. It must run without Python services. **P09 is a formal approval gate** before backend implementation.
 4. **P10–P13 — Backend:** Implement a FastAPI modular monolith against the established contracts, including identity, persistence, assets, and design ownership.
 5. **P14–P16 — AI engineering:** Implement validated design interpretation, bounded conversation context, LangGraph orchestration where useful, and print/pattern generation.
 6. **P17–P18 — Integration and release quality:** Switch API mode explicitly from mock to real, retain mock-powered tests, validate end-to-end journeys, and prepare Docker Compose and deployment documentation.
@@ -182,7 +182,7 @@ Related P00 artifacts are indexed from `docs/architecture/README.md`, `docs/adr/
 
 ## 12. Immediate next step
 
-Complete human validation of **P02-T004** to close Phase **P02** (`P02-T001`–`P02-T003` are DONE), then start **P03 — Design System & Component Playground** (`P03-T001`: Figma audit and Tailwind CSS v4 design token mapping). No task advances to DONE without human approval.
+Phase **P02** (`P02-T001`–`P02-T004`) is DONE. After authorized push/merge of P02, start **P03 — Design System & Component Playground** (`P03-T001`: Figma audit and Tailwind CSS v4 design token mapping) on `feature/p03-design-system-and-component-playground`. No task advances to DONE without human approval.
 
 ## 13. Specification governance
 

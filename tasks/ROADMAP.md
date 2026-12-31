@@ -1,8 +1,8 @@
 # WearCraft Roadmap
 
-ID: WC-ROADMAP-001 | Version: 0.3.1 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-ROADMAP-001 | Version: 0.3.2 | Status: APPROVED | Updated: 2026-12-31
 
-P00 and P01 are DONE, P02 is IN_PROGRESS (`P02-T001`–`P02-T003` DONE, `P02-T004` IN_REVIEW), and the remaining phases are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, and Vitest toolchain suites exist for P01–P02; feature and E2E suites remain planned for P03–P18.
+P00, P01, and P02 are DONE, and the remaining phases (P03–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, and Vitest toolchain suites exist for P01–P02; feature and E2E suites remain planned for P03–P18.
 
 ## Mandatory dependency order
 
@@ -12,13 +12,13 @@ No AI capability is available until its underlying manual customization operatio
 
 ## Backlog summary
 
-Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation. Current completion: **P00** (4/4 DONE), **P01** (4/4 DONE), **P02** (3/4 DONE: `P02-T001`–`P02-T003`; 1 `IN_REVIEW`: `P02-T004`). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; remaining phase blockers are tracked in `DEPENDENCIES.md`.
+Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation. Current completion: **P00** (4/4 DONE), **P01** (4/4 DONE), **P02** (4/4 DONE: `P02-T001`–`P02-T004`). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; remaining phase blockers are tracked in `DEPENDENCIES.md`.
 
 | Phase | Tasks | Status | Phase file |
 | --- | ---: | --- | --- |
 | P00 | 4 | DONE | [P00](phases/P00_PROJECT_FOUNDATION_AND_SPECIFICATIONS/README.md) |
 | P01 | 4 | DONE | [P01](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/README.md) |
-| P02 | 4 | IN_PROGRESS | [P02](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/README.md) |
+| P02 | 4 | DONE | [P02](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/README.md) |
 | P03 | 4 | TODO | [P03](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/README.md) |
 | P04 | 4 | TODO | [P04](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/README.md) |
 | P05 | 4 | TODO | [P05](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/README.md) |
@@ -67,7 +67,7 @@ Objective/scope: initialize Vite, React, TypeScript, Tailwind CSS, Radix UI, i18
 | [P02-T001](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T001.md) | Initialize Vite, React, TypeScript, and dependencies | DONE | P01-T004 | Antigravity | [#8](https://github.com/EduardoVitorInocencio/WearCraft/issues/8) |
 | [P02-T002](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T002.md) | Configure Tailwind CSS, Radix UI, and i18n foundation | DONE | P02-T001 | Antigravity | [#76](https://github.com/EduardoVitorInocencio/WearCraft/issues/76) |
 | [P02-T003](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T003.md) | Configure lint, typecheck, test, and build tooling | DONE | P02-T001 | Antigravity | [#77](https://github.com/EduardoVitorInocencio/WearCraft/issues/77) |
-| [P02-T004](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T004.md) | Validate scaffold and scoped agent instructions | IN_REVIEW | P02-T003 | Antigravity | [#78](https://github.com/EduardoVitorInocencio/WearCraft/issues/78) |
+| [P02-T004](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T004.md) | Validate scaffold and scoped agent instructions | DONE | P02-T003 | Antigravity | [#78](https://github.com/EduardoVitorInocencio/WearCraft/issues/78) |
 
 ## P03 — Design System & Component Playground
 

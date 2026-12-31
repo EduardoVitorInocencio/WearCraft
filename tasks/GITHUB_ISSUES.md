@@ -56,7 +56,7 @@ The Issue number in this historical table identifies the original discussion. Sp
 | P02-T001 | #8 | https://github.com/EduardoVitorInocencio/WearCraft/issues/8 | DONE |
 | P02-T002 | #76 | https://github.com/EduardoVitorInocencio/WearCraft/issues/76 | DONE |
 | P02-T003 | #77 | https://github.com/EduardoVitorInocencio/WearCraft/issues/77 | DONE |
-| P02-T004 | #78 | https://github.com/EduardoVitorInocencio/WearCraft/issues/78 | IN_REVIEW |
+| P02-T004 | #78 | https://github.com/EduardoVitorInocencio/WearCraft/issues/78 | DONE |
 | P03-T001 | #9 | https://github.com/EduardoVitorInocencio/WearCraft/issues/9 | TODO |
 | P03-T002 | #79 | https://github.com/EduardoVitorInocencio/WearCraft/issues/79 | TODO |
 | P03-T003 | #10 | https://github.com/EduardoVitorInocencio/WearCraft/issues/10 | TODO |

@@ -1,8 +1,8 @@
 # WearCraft Roadmap
 
-ID: WC-ROADMAP-001 | Version: 0.3.15 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-ROADMAP-001 | Version: 0.3.18 | Status: APPROVED | Updated: 2026-12-31
 
-P00, P01, P02, P03, P04, and P05 are DONE (`P05-T001`–`P05-T004` approved), and the remaining phases (P06–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, UI primitive, locale parity, domain component, and Vitest suites exist for P01–P05; later feature and E2E suites remain planned.
+P00, P01, P02, P03, P04, P05, and P06 are DONE (`P06-T001`–`P06-T008` approved), and the remaining phases (P07–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, UI primitive, locale parity, domain component, garment registry, GLB/scene facade, camera controls, studio lighting, resource disposal, mobile rendering, and Vitest suites exist for P01–P06-T007; later feature and E2E suites remain planned.
 
 ## Mandatory dependency order
 
@@ -22,7 +22,7 @@ Planning preserves three original P00 tasks and adds P00-T004 for Issue/capabili
 | P03 | 4 | DONE | [P03](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/README.md) |
 | P04 | 4 | DONE | [P04](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/README.md) |
 | P05 | 4 | DONE | [P05](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/README.md) |
-| P06 | 8 | TODO | [P06](phases/P06_3D_RENDERING_ENGINE/README.md) |
+| P06 | 8 | DONE | [P06](phases/P06_3D_RENDERING_ENGINE/README.md) |
 | P07 | 11 | TODO | [P07](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/README.md) |
 | P08 | 8 | TODO | [P08](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/README.md) |
 | P09 | 4 | TODO | [P09](phases/P09_FRONTEND_INTEGRATION_AND_QUALITY/README.md) |
@@ -108,14 +108,14 @@ Objective/scope: implement the real-time Three.js rendering engine after the UI 
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P06-T001](phases/P06_3D_RENDERING_ENGINE/P06-T001.md) | Validate licensed T-shirt asset and registry contract | BLOCKED | P05-T004; licensed T-shirt asset | Antigravity | [#16](https://github.com/EduardoVitorInocencio/WearCraft/issues/16) |
-| [P06-T002](phases/P06_3D_RENDERING_ENGINE/P06-T002.md) | Install Three.js, React Three Fiber, and React Three Drei | TODO | P06-T001 | Antigravity | [#85](https://github.com/EduardoVitorInocencio/WearCraft/issues/85) |
-| [P06-T003](phases/P06_3D_RENDERING_ENGINE/P06-T003.md) | Implement scene and GLB loading facade | TODO | P06-T002 | Antigravity | [#17](https://github.com/EduardoVitorInocencio/WearCraft/issues/17) |
-| [P06-T004](phases/P06_3D_RENDERING_ENGINE/P06-T004.md) | Implement camera controls, rotation, zoom, front/back views, reset | TODO | P06-T003 | Antigravity | [#18](https://github.com/EduardoVitorInocencio/WearCraft/issues/18) |
-| [P06-T005](phases/P06_3D_RENDERING_ENGINE/P06-T005.md) | Implement studio lighting and shadows | TODO | P06-T003 | Antigravity | [#84](https://github.com/EduardoVitorInocencio/WearCraft/issues/84) |
-| [P06-T006](phases/P06_3D_RENDERING_ENGINE/P06-T006.md) | Implement loading states, error handling, unsupported WebGL, resource disposal | TODO | P06-T005 | Antigravity | [#19](https://github.com/EduardoVitorInocencio/WearCraft/issues/19) |
-| [P06-T007](phases/P06_3D_RENDERING_ENGINE/P06-T007.md) | Validate mobile rendering behavior | TODO | P06-T006 | Antigravity | [#86](https://github.com/EduardoVitorInocencio/WearCraft/issues/86) |
-| [P06-T008](phases/P06_3D_RENDERING_ENGINE/P06-T008.md) | Connect rendering engine to the studio layout | TODO | P06-T007 | Antigravity | [#87](https://github.com/EduardoVitorInocencio/WearCraft/issues/87) |
+| [P06-T001](phases/P06_3D_RENDERING_ENGINE/P06-T001.md) | Validate licensed T-shirt asset and registry contract | DONE | P05-T004; licensed T-shirt asset | Antigravity | [#16](https://github.com/EduardoVitorInocencio/WearCraft/issues/16) |
+| [P06-T002](phases/P06_3D_RENDERING_ENGINE/P06-T002.md) | Install Three.js, React Three Fiber, and React Three Drei | DONE | P06-T001 | Antigravity | [#85](https://github.com/EduardoVitorInocencio/WearCraft/issues/85) |
+| [P06-T003](phases/P06_3D_RENDERING_ENGINE/P06-T003.md) | Implement scene and GLB loading facade | DONE | P06-T002 | Antigravity | [#17](https://github.com/EduardoVitorInocencio/WearCraft/issues/17) |
+| [P06-T004](phases/P06_3D_RENDERING_ENGINE/P06-T004.md) | Implement camera controls, rotation, zoom, front/back views, reset | DONE | P06-T003 | Antigravity | [#18](https://github.com/EduardoVitorInocencio/WearCraft/issues/18) |
+| [P06-T005](phases/P06_3D_RENDERING_ENGINE/P06-T005.md) | Implement studio lighting and shadows | DONE | P06-T003 | Antigravity | [#84](https://github.com/EduardoVitorInocencio/WearCraft/issues/84) |
+| [P06-T006](phases/P06_3D_RENDERING_ENGINE/P06-T006.md) | Implement loading states, error handling, unsupported WebGL, resource disposal | DONE | P06-T005 | Antigravity | [#19](https://github.com/EduardoVitorInocencio/WearCraft/issues/19) |
+| [P06-T007](phases/P06_3D_RENDERING_ENGINE/P06-T007.md) | Validate mobile rendering behavior | DONE | P06-T006 | Antigravity | [#86](https://github.com/EduardoVitorInocencio/WearCraft/issues/86) |
+| [P06-T008](phases/P06_3D_RENDERING_ENGINE/P06-T008.md) | Connect rendering engine to the studio layout | DONE | P06-T007 | Antigravity | [#87](https://github.com/EduardoVitorInocencio/WearCraft/issues/87) |
 
 ## P07 — Garment Customization Engine & Design Actions
 

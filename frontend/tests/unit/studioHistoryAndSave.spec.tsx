@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -85,7 +85,7 @@ describe('P05-T003 editor history, save controls, and unsaved dialog', () => {
       useStudioSessionStore.getState().markSaveError();
     });
 
-    expect(screen.getByRole('alert')).toHaveTextContent('Save failed');
+    expect(within(screen.getByRole('banner')).getByRole('alert')).toHaveTextContent('Save failed');
     const saveButton = screen.getByRole('button', { name: 'Save' });
     expect(saveButton).toBeEnabled();
 

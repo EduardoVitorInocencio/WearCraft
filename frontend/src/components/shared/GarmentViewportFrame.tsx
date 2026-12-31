@@ -92,7 +92,7 @@ export function GarmentViewportFrame({
         className,
       )}
     >
-      <div className="flex flex-1 items-center justify-center">
+      <div className="relative flex min-h-0 w-full flex-1 flex-col items-center justify-center">
         {status === 'ready' ? (
           (children ?? null)
         ) : status === 'loading' ? (

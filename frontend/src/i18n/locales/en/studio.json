@@ -13,6 +13,20 @@
     "rotateRight": "Rotate right",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
+    "retryViewport": "Try again",
+    "lightingPresets": {
+      "label": "Studio lighting preset",
+      "shadowsLabel": "Studio contact shadows",
+      "studio-neutral": "Studio neutral",
+      "warm-daylight": "Warm daylight",
+      "soft-editorial": "Soft editorial",
+      "high-contrast": "High contrast"
+    },
+    "cameraControls": {
+      "currentView": "Current view: {{view}}",
+      "zoomDistance": "Camera distance: {{distance}}m",
+      "quickActions": "Camera quick actions"
+    },
     "garmentLabel": "T-shirt {{angle}} view",
     "temporary": "Temporary preview",
     "replacement": "The 3D garment viewport replaces this preview in P06.",
@@ -52,11 +66,11 @@
       "patterns": { "title": "Patterns", "summary": "Pattern settings arrive in P07." },
       "lighting": {
         "title": "Lighting",
-        "summary": "Studio lighting controls arrive with the renderer in P06."
+        "summary": "Choose a studio lighting preset or toggle contact shadows without altering design colors."
       },
       "camera": {
         "title": "Camera",
-        "summary": "Camera controls arrive with the renderer in P06."
+        "summary": "Inspect the garment from front or back, rotate, zoom, or reset the camera."
       },
       "assistant": {
         "title": "AI assistant",

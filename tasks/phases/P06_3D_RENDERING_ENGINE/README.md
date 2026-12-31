@@ -1,6 +1,6 @@
 # P06 — 3D Rendering Engine
 
-Status: TODO | Owner: Antigravity | Milestone: P06 proposed; GitHub milestone not verified
+Status: DONE | Owner: Antigravity | Milestone: P06 proposed; GitHub milestone not verified
 
 ## Phase contract
 
@@ -23,11 +23,11 @@ Status: TODO | Owner: Antigravity | Milestone: P06 proposed; GitHub milestone no
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P06-T001](P06-T001.md) | Validate licensed T-shirt asset and registry contract | BLOCKED | [P05-T004](../P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T004.md); licensed T-shirt asset | Antigravity | [#16](https://github.com/EduardoVitorInocencio/WearCraft/issues/16) |
-| [P06-T002](P06-T002.md) | Install Three.js, React Three Fiber, and React Three Drei | TODO | [P06-T001](P06-T001.md) | Antigravity | [#85](https://github.com/EduardoVitorInocencio/WearCraft/issues/85) |
-| [P06-T003](P06-T003.md) | Implement scene and GLB loading facade | TODO | [P06-T002](P06-T002.md) | Antigravity | [#17](https://github.com/EduardoVitorInocencio/WearCraft/issues/17) |
-| [P06-T004](P06-T004.md) | Implement camera controls, rotation, zoom, front/back views, reset | TODO | [P06-T003](P06-T003.md) | Antigravity | [#18](https://github.com/EduardoVitorInocencio/WearCraft/issues/18) |
-| [P06-T005](P06-T005.md) | Implement studio lighting and shadows | TODO | [P06-T003](P06-T003.md) | Antigravity | [#84](https://github.com/EduardoVitorInocencio/WearCraft/issues/84) |
-| [P06-T006](P06-T006.md) | Implement loading states, error handling, unsupported WebGL, resource disposal | TODO | [P06-T005](P06-T005.md) | Antigravity | [#19](https://github.com/EduardoVitorInocencio/WearCraft/issues/19) |
-| [P06-T007](P06-T007.md) | Validate mobile rendering behavior | TODO | [P06-T006](P06-T006.md) | Antigravity | [#86](https://github.com/EduardoVitorInocencio/WearCraft/issues/86) |
-| [P06-T008](P06-T008.md) | Connect rendering engine to the studio layout | TODO | [P06-T007](P06-T007.md) | Antigravity | [#87](https://github.com/EduardoVitorInocencio/WearCraft/issues/87) |
+| [P06-T001](P06-T001.md) | Validate licensed T-shirt asset and registry contract | DONE | [P05-T004](../P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T004.md); licensed T-shirt asset | Antigravity | [#16](https://github.com/EduardoVitorInocencio/WearCraft/issues/16) (closed) |
+| [P06-T002](P06-T002.md) | Install Three.js, React Three Fiber, and React Three Drei | DONE | [P06-T001](P06-T001.md) | Antigravity | [#85](https://github.com/EduardoVitorInocencio/WearCraft/issues/85) (closed) |
+| [P06-T003](P06-T003.md) | Implement scene and GLB loading facade | DONE | [P06-T002](P06-T002.md) | Antigravity | [#17](https://github.com/EduardoVitorInocencio/WearCraft/issues/17) (closed) |
+| [P06-T004](P06-T004.md) | Implement camera controls, rotation, zoom, front/back views, reset | DONE | [P06-T003](P06-T003.md) | Antigravity | [#18](https://github.com/EduardoVitorInocencio/WearCraft/issues/18) (closed) |
+| [P06-T005](P06-T005.md) | Implement studio lighting and shadows | DONE | [P06-T003](P06-T003.md) | Antigravity | [#84](https://github.com/EduardoVitorInocencio/WearCraft/issues/84) (closed) |
+| [P06-T006](P06-T006.md) | Implement loading states, error handling, unsupported WebGL, resource disposal | DONE | [P06-T005](P06-T005.md) | Antigravity | [#19](https://github.com/EduardoVitorInocencio/WearCraft/issues/19) (closed) |
+| [P06-T007](P06-T007.md) | Validate mobile rendering behavior | DONE | [P06-T006](P06-T006.md) | Antigravity | [#86](https://github.com/EduardoVitorInocencio/WearCraft/issues/86) (closed) |
+| [P06-T008](P06-T008.md) | Connect rendering engine to the studio layout | DONE | [P06-T007](P06-T007.md) | Antigravity | [#87](https://github.com/EduardoVitorInocencio/WearCraft/issues/87) (closed) |

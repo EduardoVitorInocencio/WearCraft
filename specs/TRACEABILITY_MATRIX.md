@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-ID: WC-TRACE-001 | Version: 0.4.22 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-TRACE-001 | Version: 0.4.25 | Status: APPROVED | Updated: 2026-12-31
 
 All 20 MVP functional requirements map to planned tasks, candidate acceptance checks and tests. The specification baseline, all 18 ADRs, Phase P00 (`P00-T001`–`P00-T004`), Phase P01 (`P01-T001`–`P01-T004`), Phase P02 (`P02-T001`–`P02-T004`), Phase P03 (`P03-T001`–`P03-T004`), and Phase P04 (`P04-T001`–`P04-T004`) are approved/DONE. Actual commits below reflect local feature-branch history (`feature/p01-api-contracts-and-mock-architecture`, `feature/p02-frontend-setup-and-dependencies`, `feature/p03-design-system-and-component-playground`, and `feature/p04-reusable-ui-and-domain-components`); no PRs have been opened automatically. Phase renumbering mapping is in `../tasks/ROADMAP.md` (P01 unchanged; P02 = Frontend Setup; P03 = Design System & Component Playground; P04 = Reusable UI & Domain Components; P05 = Application Shell; P06 = 3D Rendering; P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G; P08 = Mock AI Assistant, Design Persistence & Export; P09 = Frontend Integration & Quality).
 
@@ -190,5 +190,45 @@ operations not in the approved contract.
 
 - **FR-PREF-001, FR-AUTH-001 -> ADR-012/ADR-016 -> P05-T004 -> Issue [#15](https://github.com/EduardoVitorInocencio/WearCraft/issues/15)**: Added `usePreferencesStore` (`frontend/src/store/preferencesStore.ts`), Figma-aligned `MockAccountCard`, `PreferencesControls`, and `PreferencesPage` (`frontend/src/features/account/`), `/preferences` route, StudioShell preferences inspector integration, and bilingual `account.json` (`en`/`pt-BR`).
 - **Acceptance evidence**: `frontend/tests/unit/accountAndPreferences.spec.tsx` (4/4) verifies `/preferences` routing, clearly labeled simulated login/logout with email validation, persisted light/dark theme that never alters garment placeholder colors, and persisted `pt-BR`/`en` locale with English fallback for missing keys. Lint, format, typecheck, Vitest (66/66), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human developer approved P05-T004 completion and authorized closing Issue #15.
+
+### P06-T001 Licensed T-shirt asset audit and garment registry contract (DONE; human-approved)
+
+- **FR-GARMENT-001 -> ADR-007 -> P06-T001 -> Issue [#16](https://github.com/EduardoVitorInocencio/WearCraft/issues/16)**: Audited `t_shirt.glb` (SHA-256, embedded `CC-BY-4.0` license by `funlab117`, 10 meshes, exact bounds, millimeter-scale UVs, shared material slot 0 cloning requirement) in `design/references/T_SHIRT_MODEL.md` and implemented `frontend/src/rendering/models/` (`TSHIRT_REGISTRY_RECORD`, `validateGarmentRegistryRecord`, `resolveGarmentRegion`).
+- **Acceptance evidence**: `frontend/tests/unit/garmentRegistry.spec.ts` (5/5) validates audited metadata, strict registry region resolution (`body`, `collar`, `sleeves`), disabled-with-explanation handling for absent/missing regions without affecting other regions, and rejection of invalid licenses/transforms/mappings/UVs. Lint, format, typecheck, Vitest (71/71), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human developer approved P06-T001 completion and authorized closing Issue #16.
+
+### P06-T002 Three.js, React Three Fiber, and Drei dependencies (DONE; human-approved)
+
+- **FR-STUDIO-001, FR-EXPORT-001 -> ADR-007 -> P06-T002 -> Issue [#85](https://github.com/EduardoVitorInocencio/WearCraft/issues/85)**: Installed React 19-compatible `three@^0.188.0`, `@react-three/fiber@^9.8.2`, `@react-three/drei@^10.7.9`, and `@types/three@^0.188.0` in `frontend/package.json`.
+- **Acceptance evidence**: `frontend/tests/unit/renderingDependencies.spec.ts` (2/2) verifies package declarations, `THREE.REVISION >= 156`, and clean imports. Lint, format, typecheck, Vitest (73/73), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human developer approved P06-T002 completion and authorized closing Issue #85.
+
+### P06-T003 Scene and GLB loading facade (DONE; human-approved)
+
+- **FR-STUDIO-001, FR-GARMENT-001 -> ADR-007 -> P06-T003 -> Issue [#17](https://github.com/EduardoVitorInocencio/WearCraft/issues/17)**: Staged `frontend/public/models/t_shirt.glb` + `CREDITS.md` (CC-BY-4.0), implemented `glbLoader.ts` (`prepareGarmentScene`, `loadGarmentGlb`, per-region material cloning, normalization, disposal), `rendererCapabilities.ts`, `GarmentSceneContent.tsx`, and `GarmentSceneFacade.tsx`.
+- **Acceptance evidence**: `frontend/tests/unit/glbLoaderAndSceneFacade.spec.tsx` (5/5) verifies asset staging, normalization, region resolution, isolated material cloning, missing-mesh `GarmentLoadError`, WebGL detection, and visible unsupported-WebGL diagnostics. Lint, format, typecheck, Vitest (78/78), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Live browser WebGL smoke testing remains scheduled for `P06-T006`–`P06-T008`. Human developer approved P06-T003 completion and authorized closing Issue #17.
+
+### P06-T004 Camera controls, rotation, zoom, front/back views, and reset (DONE; human-approved)
+
+- **FR-STUDIO-001–002 -> ADR-007 -> P06-T004 -> Issue [#18](https://github.com/EduardoVitorInocencio/WearCraft/issues/18)**: Added `frontend/src/rendering/camera/` (`cameraPresets.ts`, `GarmentCameraRig.tsx`, `index.ts`) and connected orbit, zoom clamping, front/back presets, reset, and keyboard alternatives to `GarmentSceneFacade.tsx`.
+- **Acceptance evidence**: `frontend/tests/unit/cameraControls.spec.tsx` (3/3) verifies rotation, clamped zoom, front/back switching, reset without design-store mutation, rejection of unsupported views, and keyboard command dispatch. Lint, format, typecheck, Vitest (81/81), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human developer approved P06-T004 completion and authorized closing Issue #18.
+
+### P06-T005 Studio lighting and shadows (DONE; human-approved)
+
+- **FR-STUDIO-001–002 -> ADR-007 -> P06-T005 -> Issue [#84](https://github.com/EduardoVitorInocencio/WearCraft/issues/84)**: Added `frontend/src/rendering/lighting/` (`lightingPresets.ts`, `StudioLightingRig.tsx`, `index.ts`) with 4 presets and `ContactShadows`, enabled `castShadow`/`receiveShadow` on prepared garment meshes, and connected presets + keyboard cycling (`l`/`L`/`[`/`]`) to `GarmentSceneFacade.tsx`.
+- **Acceptance evidence**: `frontend/tests/unit/studioLighting.spec.tsx` (3/3) verifies preset configs, shadow enablement on meshes, zero design-store mutation, and keyboard cycling. Lint, format, typecheck, Vitest (84/84), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human developer approved P06-T005 completion and authorized closing Issue #84.
+
+### P06-T006 Loading states, error handling, unsupported WebGL, and resource disposal (DONE; human-approved)
+
+- **FR-STUDIO-001, FR-EXPORT-001 -> ADR-007 -> P06-T006 -> Issue [#19](https://github.com/EduardoVitorInocencio/WearCraft/issues/19)**: Added `frontend/src/rendering/scene/resourceDisposal.ts` (`disposeMaterialWithTextures`, `disposeObject3DResources`, `createResourceDisposalRegistry`, `captureCanvasPngDataUrl`), distinct error kinds (`classifySceneError`), loading progress, retry recovery, `webglcontextlost` handling, and visibility-aware frameloop in `GarmentSceneFacade.tsx`.
+- **Acceptance evidence**: `frontend/tests/unit/renderingLifecycleAndDisposal.spec.tsx` (5/5) verifies error classification, deduplicated geometry/material/texture disposal, zero-leak mount/replace/unmount cycles, and safe PNG capture. Lint, format, typecheck, Vitest (89/89), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human developer approved P06-T006 completion and authorized closing Issue #19.
+
+### P06-T007 Mobile rendering behavior (DONE; human-approved)
+
+- **FR-STUDIO-001, FR-UX-001 -> ADR-007 -> P06-T007 -> Issue [#86](https://github.com/EduardoVitorInocencio/WearCraft/issues/86)**: Added `frontend/src/rendering/scene/mobileRenderingProfile.ts` (`resolveViewportTier`, `resolveMobileRenderingProfile`) capping mobile DPR (`[1, 1.5]` / `[1, 1.25]` low-memory) and shadow maps (`512px`), configured explicit `OrbitControls` touch gestures (`ONE: ROTATE`, `TWO: DOLLY_ROTATE`) and `touch-none` on `GarmentSceneFacade.tsx`.
+- **Acceptance evidence**: `frontend/tests/unit/mobileRendering.spec.tsx` (2/2) verifies mobile/tablet/desktop/low-memory profiles, resize tier transitions (`390px` -> `1440px`), `touch-none`, and gesture-independent keyboard controls. Lint, format, typecheck, Vitest (91/91), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human developer approved P06-T007 completion and authorized closing Issue #86.
+
+### P06-T008 Connect rendering engine to the studio layout (DONE; human-approved — P06 complete)
+
+- **FR-STUDIO-001 -> ADR-007 -> P06-T008 -> Issue [#87](https://github.com/EduardoVitorInocencio/WearCraft/issues/87)**: Replaced `StaticGarmentPlaceholder` in `frontend/src/components/layout/StudioShell.tsx` with `GarmentSceneFacade`, connected `GarmentViewportFrame` camera toolbar controls and the contextual `Lighting` and `Camera` inspector panels to the narrow `rendering/` facade without mutating `useStudioSessionStore`, tuned full-viewport canvas sizing, smoothed `zoomToCursor` / `F4` orbit / default pan / `F` perspective reset, and added bilingual `en`/`pt-BR` studio copy.
+- **Acceptance evidence**: `frontend/tests/integration/studioRenderingIntegration.spec.tsx` (3/3) plus updated `studioShell.spec.tsx`, `accountAndPreferences.spec.tsx`, and `studioHistoryAndSave.spec.tsx` verify placeholder replacement, camera/lighting controls, `F` perspective reset, zero design-store mutation, unsupported-WebGL diagnostics, and `pt-BR` labels. Lint, format, typecheck, Vitest (94/94 across 21 files), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human developer approved P06-T008 completion (and Phase P06 8/8) and authorized closing Issue #87.
 
 Nonfunctional requirements map through `NON_FUNCTIONAL_REQUIREMENTS.md`, `TESTING_SPEC.md` and relevant P09/P18 tasks. Development prerequisites map to P00/P01/P10/P18. The complete task and Issue mapping is in `../tasks/TASK_INDEX.md` and `../tasks/GITHUB_ISSUES.md`; repository-relative paths are not claimed to be published remotely.

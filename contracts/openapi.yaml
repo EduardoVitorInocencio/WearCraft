@@ -956,8 +956,11 @@ components:
   responses:
     BadRequest: {description: Invalid request, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
     Unauthorized: {description: Authentication required, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Forbidden: {description: Access denied, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
     NotFound: {description: Resource not found, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
     Conflict: {description: Revision conflict, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Unprocessable: {description: Semantic validation error, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    TooManyRequests: {description: Rate limit exceeded, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
 paths:
   /health:
     get:
@@ -970,34 +973,94 @@ paths:
     post:
       operationId: register
       summary: Register a user
+      description: |
+        Creates a new user identity. Public endpoint; no authentication
+        required. Linked to FR-AUTH-001 (Account lifecycle).
+        MSW scenario: success (201), validation error (400/422), duplicate
+        email (409).
       security: []
-      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Credentials'}}}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Credentials'}
+            example:
+              email: 'creator@example.com'
+              password: 'securePassword123'
       responses:
-        '201': {description: Registered, content: {application/json: {schema: {$ref: '#/components/schemas/User'}}}}
+        '201':
+          description: Registered
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/User'}
+              example:
+                id: 'user-001'
+                email: 'creator@example.com'
         '400': {$ref: '#/components/responses/BadRequest'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
   /auth/login:
     post:
       operationId: login
       summary: Establish session
+      description: |
+        Creates a server-side session and sets the wearcraft_session cookie.
+        Public endpoint; no authentication required. Linked to FR-AUTH-001.
+        MSW scenario: success (200), invalid credentials (401), account
+        locked (429).
       security: []
-      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Credentials'}}}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Credentials'}
+            example:
+              email: 'creator@example.com'
+              password: 'securePassword123'
       responses:
-        '200': {description: Logged in, content: {application/json: {schema: {$ref: '#/components/schemas/User'}}}}
+        '200':
+          description: Logged in
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/User'}
+              example:
+                id: 'user-001'
+                email: 'creator@example.com'
         '401': {$ref: '#/components/responses/Unauthorized'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
   /auth/logout:
     post:
       operationId: logout
       summary: Revoke session
+      description: |
+        Revokes the current session and clears the session cookie.
+        Authentication required (session cookie). Linked to FR-AUTH-001.
+        MSW scenario: success (204), no session (401).
       responses:
-        '204': {description: Logged out}
+        '204':
+          description: Logged out
         '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
   /auth/me:
     get:
       operationId: getCurrentUser
       summary: Current user
+      description: |
+        Returns the currently authenticated user. Authentication required
+        (session cookie). Linked to FR-AUTH-001.
+        MSW scenario: success (200), no session (401).
       responses:
-        '200': {description: Current user, content: {application/json: {schema: {$ref: '#/components/schemas/User'}}}}
+        '200':
+          description: Current user
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/User'}
+              example:
+                id: 'user-001'
+                email: 'creator@example.com'
         '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
   /garments:
     get:
       operationId: listGarments

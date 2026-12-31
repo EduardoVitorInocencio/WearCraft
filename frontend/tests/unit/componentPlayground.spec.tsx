@@ -40,7 +40,7 @@ describe('Temporary Component Playground (/dev/components)', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'WearCraft Component Playground' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Development Only');
+    expect(screen.getAllByRole('status')[0]).toHaveTextContent('Development Only');
     expect(
       document.querySelector(`[data-playground-marker="${DEV_PLAYGROUND_BUILD_MARKER}"]`),
     ).not.toBeNull();
@@ -125,7 +125,7 @@ describe('Temporary Component Playground (/dev/components)', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Component Playground do WearCraft' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Somente Desenvolvimento');
+    expect(screen.getAllByRole('status')[0]).toHaveTextContent('Somente Desenvolvimento');
 
     const enButton = within(screen.getByRole('group', { name: 'Idioma da interface' })).getByRole(
       'button',
@@ -142,13 +142,15 @@ describe('Temporary Component Playground (/dev/components)', () => {
     const user = userEvent.setup();
     renderWithI18n(<ComponentPlaygroundPage initialPreviewMode="light" initialLocale="en" />);
 
-    // Registered UI Primitives (P03-T003) render when filtered by category
-    await user.click(screen.getByRole('button', { name: /UI Primitives \(6\)/i }));
+    // Registered UI Primitives (P03-T003 & P04-T001) render when filtered by category
+    await user.click(screen.getByRole('button', { name: /UI Primitives \(10\)/i }));
     expect(screen.getByRole('heading', { level: 2, name: 'Button' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'IconButton' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: 'QuickColorPalette & ColorPicker' }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'PanelContainer' })).toBeInTheDocument();
+    expect(screen.getByText('frontend/src/components/ui/PanelContainer.tsx')).toBeInTheDocument();
 
     // Planned empty category shows helpful guidance
     await user.click(screen.getByRole('button', { name: /WearCraft Components \(0\)/i }));

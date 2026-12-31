@@ -56,7 +56,7 @@ Objective/scope: versioned contract and mocks. Prerequisites: P00 approval. Deli
 | [P01-T001](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T001.md) | Define versioned design, garment, material and action schemas | DONE | P00-T003 | Codex | [#4](https://github.com/EduardoVitorInocencio/WearCraft/issues/4) |
 | [P01-T002](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T002.md) | Complete authentication, asset, AI and error contracts | DONE | P01-T001 | Codex | [#5](https://github.com/EduardoVitorInocencio/WearCraft/issues/5) |
 | [P01-T003](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T003.md) | Establish typed client and MSW contract architecture | DONE | P01-T002 | Codex | [#6](https://github.com/EduardoVitorInocencio/WearCraft/issues/6) |
-| [P01-T004](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T004.md) | Specify IndexedDB and mock mode behavior | TODO | P01-T003 | Codex | [#7](https://github.com/EduardoVitorInocencio/WearCraft/issues/7) |
+| [P01-T004](phases/P01_API_CONTRACTS_AND_MOCK_ARCHITECTURE/P01-T004.md) | Specify IndexedDB and mock mode behavior | IN_REVIEW | P01-T003 | Codex | [#7](https://github.com/EduardoVitorInocencio/WearCraft/issues/7) |
 
 ## P02 — Frontend Setup & Dependencies
 

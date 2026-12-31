@@ -2,6 +2,7 @@ import type { PlaygroundEntry } from './playgroundRegistry.ts';
 import {
   ExportConfigurationDemo,
   GalleryAndDialogsDemo,
+  StaticGarmentPlaceholderDemo,
   ToolDockAndInspectorDemo,
   ViewportAndAssistantDemo,
 } from './wearcraftDemoComponents.tsx';
@@ -69,6 +70,31 @@ export const WEARCRAFT_PLAYGROUND_ENTRIES: readonly PlaygroundEntry[] = [
           'pt-BR': 'Estados do viewport e gatilho de IA',
         },
         render: ({ locale }) => <ViewportAndAssistantDemo locale={locale} />,
+      },
+    ],
+  },
+  {
+    id: 'wearcraft-static-garment-placeholder',
+    name: 'StaticGarmentPlaceholder',
+    category: 'wearcraft',
+    status: 'available',
+    taskRef: 'P04-T004',
+    componentSources: [
+      {
+        name: 'StaticGarmentPlaceholder',
+        sourcePath: 'frontend/src/components/shared/StaticGarmentPlaceholder.tsx',
+      },
+    ],
+    description: {
+      en: 'Temporary, noninteractive T-shirt silhouette inside the studio viewport frame for P05 shell composition.',
+      'pt-BR':
+        'Silhueta temporária e não interativa de camiseta no viewport do estúdio para a composição do shell na P05.',
+    },
+    variants: [
+      {
+        id: 'static-front-and-back',
+        label: { en: 'Static front/back preview', 'pt-BR': 'Prévia estática de frente/costas' },
+        render: ({ locale }) => <StaticGarmentPlaceholderDemo locale={locale} />,
       },
     ],
   },

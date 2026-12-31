@@ -10,16 +10,18 @@ import {
   MaterialControls,
   RenameDesignDialog,
   SavedDesignCard,
+  StaticGarmentPlaceholder,
   UnsavedChangesDialog,
   type ExportFormatId,
   type ExportStatus,
   type GarmentViewAngle,
   type GarmentViewportStatus,
+  type GarmentViewportLabels,
   type PbrMaterialValues,
   type StudioToolId,
   type FabricMaterialId,
 } from '../../components/shared/index.ts';
-import { Button, StatusBanner } from '../../components/ui/index.ts';
+import { Button } from '../../components/ui/index.ts';
 import type { PlaygroundLocale } from './playgroundCopy.ts';
 
 type Props = { readonly locale: PlaygroundLocale };
@@ -135,6 +137,68 @@ export function ToolDockAndInspectorDemo({ locale }: Props) {
   );
 }
 
+function viewportLabels(locale: PlaygroundLocale): GarmentViewportLabels {
+  return {
+    viewportLabel: t(locale, 'Garment viewport', 'Viewport da peça'),
+    angleAriaLabel: t(locale, 'Garment view angle', 'Ângulo de visualização'),
+    frontLabel: t(locale, 'Front', 'Frente'),
+    backLabel: t(locale, 'Back', 'Costas'),
+    resetLabel: t(locale, 'Reset view', 'Redefinir vista'),
+    rotateLeftLabel: t(locale, 'Rotate left', 'Girar à esquerda'),
+    rotateRightLabel: t(locale, 'Rotate right', 'Girar à direita'),
+    zoomInLabel: t(locale, 'Zoom in', 'Aproximar'),
+    zoomOutLabel: t(locale, 'Zoom out', 'Afastar'),
+    loadingTitle: t(locale, 'Loading garment', 'Carregando peça'),
+    errorTitle: t(locale, 'Garment could not be displayed', 'Não foi possível exibir a peça'),
+    errorDescription: t(
+      locale,
+      'Your design data is unchanged.',
+      'Os dados do design não foram alterados.',
+    ),
+    retryLabel: t(locale, 'Try again', 'Tentar novamente'),
+    unsupportedTitle: t(locale, 'WebGL is not supported', 'WebGL não é suportado'),
+    unsupportedDescription: t(
+      locale,
+      'Try another browser or device.',
+      'Tente outro navegador ou dispositivo.',
+    ),
+  };
+}
+
+function StaticTshirt({ locale, angle }: Props & { readonly angle: GarmentViewAngle }) {
+  return (
+    <StaticGarmentPlaceholder
+      angle={angle}
+      garmentLabel={t(
+        locale,
+        `Static T-shirt, ${angle} view`,
+        `Camiseta estática, vista ${angle === 'front' ? 'frontal' : 'traseira'}`,
+      )}
+      temporaryLabel={t(locale, 'Static preview', 'Prévia estática')}
+      replacementLabel={t(
+        locale,
+        'Temporary illustration; 3D viewport replaces it in P06.',
+        'Ilustração temporária; o viewport 3D a substitui na P06.',
+      )}
+    />
+  );
+}
+
+export function StaticGarmentPlaceholderDemo({ locale }: Props) {
+  const [angle, setAngle] = useState<GarmentViewAngle>('front');
+
+  return (
+    <GarmentViewportFrame
+      angle={angle}
+      onAngleChange={setAngle}
+      onResetView={() => setAngle('front')}
+      labels={viewportLabels(locale)}
+    >
+      <StaticTshirt locale={locale} angle={angle} />
+    </GarmentViewportFrame>
+  );
+}
+
 export function ViewportAndAssistantDemo({ locale }: Props) {
   const [angle, setAngle] = useState<GarmentViewAngle>('front');
   const [status, setStatus] = useState<GarmentViewportStatus>('ready');
@@ -159,37 +223,9 @@ export function ViewportAndAssistantDemo({ locale }: Props) {
         angle={angle}
         onAngleChange={setAngle}
         onRetry={() => setStatus('ready')}
-        labels={{
-          viewportLabel: t(locale, 'Garment viewport', 'Viewport da peça'),
-          angleAriaLabel: t(locale, 'Garment view angle', 'Ângulo de visualização'),
-          frontLabel: t(locale, 'Front', 'Frente'),
-          backLabel: t(locale, 'Back', 'Costas'),
-          resetLabel: t(locale, 'Reset view', 'Redefinir vista'),
-          rotateLeftLabel: t(locale, 'Rotate left', 'Girar à esquerda'),
-          rotateRightLabel: t(locale, 'Rotate right', 'Girar à direita'),
-          zoomInLabel: t(locale, 'Zoom in', 'Aproximar'),
-          zoomOutLabel: t(locale, 'Zoom out', 'Afastar'),
-          loadingTitle: t(locale, 'Loading garment', 'Carregando peça'),
-          errorTitle: t(locale, 'Garment could not be displayed', 'Não foi possível exibir a peça'),
-          errorDescription: t(
-            locale,
-            'Your design data is unchanged.',
-            'Os dados do design não foram alterados.',
-          ),
-          retryLabel: t(locale, 'Try again', 'Tentar novamente'),
-          unsupportedTitle: t(locale, 'WebGL is not supported', 'WebGL não é suportado'),
-          unsupportedDescription: t(
-            locale,
-            'Try another browser or device.',
-            'Tente outro navegador ou dispositivo.',
-          ),
-        }}
+        labels={viewportLabels(locale)}
       >
-        <StatusBanner
-          tone="info"
-          title={t(locale, 'Static placeholder slot', 'Espaço do placeholder estático')}
-          description={`${t(locale, 'Angle', 'Ângulo')}: ${angle} · P04-T004 / P06-T008`}
-        />
+        <StaticTshirt locale={locale} angle={angle} />
       </GarmentViewportFrame>
       <AIAssistantTrigger
         label={t(locale, 'AI Assistant', 'Assistente de IA')}

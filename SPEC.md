@@ -1,7 +1,7 @@
 # WearCraft — Project Specification
 
 **Specification ID:** WC-SPEC-001
-**Version:** 0.2.0
+**Version:** 0.2.1
 **Status:** IN_REVIEW — awaiting human approval
 **Last updated:** 2026-12-29
 **Product:** WearCraft — *Imagine. Design. Wear.*
@@ -17,7 +17,7 @@ The MVP must work on desktop, tablet, and mobile browsers and provide Portuguese
 
 - [Official WearCraft repository](https://github.com/EduardoVitorInocencio/WearCraft): implementation and documentation home. The local checkout contains the P00 specification package and a tracked monorepo scaffold; product workspaces are not initialized.
 - [Official WearCraft Figma](https://www.figma.com/design/sVORBVqngWbcoMSmAMQgQO/WearCraft?node-id=0-1): primary authority for approved visual design and interactions. Read-only inspection found UX flows, low-fidelity wireframes, design foundations, canonical components, medium-fidelity desktop/mobile/tablet screens, a developer handoff, and an explicitly named prototype archive. See `specs/UX_SPEC.md` and `specs/DESIGN_SYSTEM_SPEC.md` for the inspected inventory and remaining visual checks.
-- [Technical reference repository](https://github.com/EduardoVitorInocencio/project_threejs_ai), [tutorial](https://www.youtube.com/watch?v=ZqEa8fTxypQ), and [T-shirt model reference](https://sketchfab.com/3d-models/tshirt-5a21282b2e454d1696547148f617d3d0): references only. The named repository was inaccessible through the available web reader; code, assets, licenses, and suitability remain unverified. Do not copy source code or assets without a license and compatibility review.
+- [Technical reference repository](https://github.com/EduardoVitorInocencio/project_threejs_ai), [tutorial](https://www.youtube.com/watch?v=ZqEa8fTxypQ), and [T-shirt model reference](https://sketchfab.com/3d-models/tshirt-5a21282b2e454d1696547148f617d3d0): references only. The GitHub connector verified the reference repository's README and its stated React/Three.js stack; source code, assets, licenses, and suitability for WearCraft remain unverified. Do not copy source code or assets without a license and compatibility review.
 - The user-provided WearCraft project briefing is the source for this initial specification. Any conflict discovered during reference inspection must be recorded and resolved explicitly.
 
 The detailed specifications listed in Section 10 will own their subject matter once created. This file remains the entry point and records approved scope and cross-cutting constraints. Architecture Decision Records (ADRs) record decisions and tradeoffs; API contracts define machine-readable integration behavior. Proposed details are not approved merely because they appear here.
@@ -112,14 +112,14 @@ Use permanent `main` and `dev` branches. Create one `feature/<phase-id>-<phase-n
 | --- | --- | --- |
 | P00 | Project foundation and specifications | Review foundation before P01 |
 | P01 | API contracts and frontend mock architecture | Contract approved for frontend work |
-| P02 | Design system and component library | Figma inspection and token decisions |
-| P03 | Application shell and navigation | P02 |
-| P04 | 3D rendering engine | Licensed, prepared T-shirt asset |
-| P05 | Material and texture engine | P04 and region mapping |
-| P06 | Print and pattern editor | P04–P05 and asset handling |
-| P07 | AI assistant mock | Validated action contract |
-| P08 | Designs and export | Persistence and export schemas |
-| P09 | Responsive frontend and quality | Formal frontend approval gate |
+| P02 | Frontend setup and dependencies | P01 contracts accepted |
+| P03 | Design system and Component Playground | P02 setup; Figma inspection and token decisions |
+| P04 | Reusable UI and domain components | P03 primitives and playground |
+| P05 | Application shell and screen composition | P04 components; static garment placeholder allowed |
+| P06 | 3D rendering engine | P05 shell; licensed, prepared T-shirt asset |
+| P07 | Garment customization engine and design actions | P06 interactive T-shirt; manual operations before AI availability |
+| P08 | Mock AI assistant, design persistence and export | P07 validated actions and capability gates |
+| P09 | Frontend integration and quality | Complete mocked frontend; formal frontend approval gate |
 | P10 | Backend foundation | P09 approved |
 | P11 | Authentication and user management | P10 |
 | P12 | Domain modeling and persistence | P10–P11 as needed |
@@ -130,7 +130,7 @@ Use permanent `main` and `dev` branches. Create one `feature/<phase-id>-<phase-n
 | P17 | Frontend/backend integration | P13–P16 as relevant |
 | P18 | End-to-end quality, Docker, deployment | P17 |
 
-Dependencies are preliminary and must be refined in the phase task documents. No phase is marked complete by this file.
+The P02–P09 order and P07-A–P07-G milestones follow the approved `tasks/ROADMAP.md`; task-level dependencies are defined in the phase documents. No phase is marked complete by this file.
 
 ## 10. Detailed specification index
 
@@ -152,6 +152,7 @@ The following documents divide the implementation detail by subject. The root sp
 | `specs/DATABASE_SPEC.md` | Relational schema, migrations and transactions |
 | `specs/API_CONTRACT_SPEC.md` | HTTP conventions, schemas, errors and versioning |
 | `specs/AI_ENGINE_SPEC.md` | Interpreter, action schema, proposal lifecycle and evaluations |
+| `specs/AI_CAPABILITIES_SPEC.md` | Manual operation prerequisites, action registry, AI availability and confirmation boundaries |
 | `specs/LANGGRAPH_SPEC.md` | Graph state, nodes, transitions and approval |
 | `specs/IMAGE_GENERATION_SPEC.md` | Print and pattern generation workflows |
 | `specs/ASSET_STORAGE_SPEC.md` | Uploads, filesystem storage, lifecycle and validation |

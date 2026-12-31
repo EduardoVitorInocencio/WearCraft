@@ -56,6 +56,29 @@
       "resetRegion": "Reset region color",
       "resetAll": "Reset all colors"
     },
+    "materialPanel": {
+      "targetGroupLabel": "Material target",
+      "catalogGroupLabel": "Fabric material catalog",
+      "targets": {
+        "base": "Base (All)"
+      },
+      "fabrics": {
+        "cotton": {
+          "name": "Cotton",
+          "summary": "Soft matte jersey knit for everyday wear."
+        },
+        "ribbed-knit": {
+          "name": "Ribbed knit",
+          "summary": "Structured vertical ribs with tactile depth."
+        },
+        "pique": {
+          "name": "Piqué",
+          "summary": "Breathable honeycomb micro-weave texture."
+        }
+      },
+      "resetRegion": "Reset region material",
+      "resetAll": "Reset all materials"
+    },
     "garmentLabel": "T-shirt {{angle}} view",
     "temporary": "Temporary preview",
     "replacement": "The 3D garment viewport replaces this preview in P06.",
@@ -92,7 +115,7 @@
       },
       "materials": {
         "title": "Materials",
-        "summary": "Fabric and material settings arrive in P07."
+        "summary": "Select a catalog fabric (Cotton, Ribbed knit, or Piqué) for the whole garment or a specific region."
       },
       "prints": { "title": "Prints", "summary": "Print placement and upload arrive in P07." },
       "patterns": { "title": "Patterns", "summary": "Pattern settings arrive in P07." },

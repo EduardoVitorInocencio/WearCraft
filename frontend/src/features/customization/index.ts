@@ -19,4 +19,30 @@ export {
   type ColorCustomizationPanelProps,
   type ColorEditTarget,
 } from './ColorCustomizationPanel.tsx';
+export {
+  applyBaseGarmentMaterial,
+  CATALOG_MATERIAL_IDS,
+  DEFAULT_FABRIC_MATERIAL_ID,
+  executeMaterialAction,
+  FABRIC_MATERIAL_CATALOG,
+  getAvailableMaterials,
+  getCatalogMaterial,
+  INITIAL_GARMENT_MATERIAL_STATE,
+  isCatalogMaterialId,
+  MATERIAL_CUSTOMIZATION_REGIONS,
+  resolveEffectiveRegionMaterials,
+  type CatalogMaterialId,
+  type FabricCatalogEntry,
+  type FabricPbrPreset,
+  type FabricWeaveKind,
+  type GarmentMaterialState,
+  type MaterialAction,
+  type MaterialActionErrorCode,
+  type MaterialActionExecutionResult,
+} from './materialCatalog.ts';
+export {
+  MaterialCatalogPanel,
+  type MaterialCatalogPanelProps,
+  type MaterialEditTarget,
+} from './MaterialCatalogPanel.tsx';
 export { RegionSelectorPanel, type RegionSelectorPanelProps } from './RegionSelectorPanel.tsx';

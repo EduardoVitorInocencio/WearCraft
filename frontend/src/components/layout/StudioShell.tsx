@@ -4,8 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { MockAccountCard, PreferencesControls } from '../../features/account/index.ts';
 import {
   ColorCustomizationPanel,
+  MaterialCatalogPanel,
   RegionSelectorPanel,
   resolveEffectiveRegionColors,
+  resolveEffectiveRegionMaterials,
 } from '../../features/customization/index.ts';
 import {
   applyCameraCommand,
@@ -191,7 +193,12 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
   const isDirty = useStudioSessionStore((state) => state.isDirty);
   const saveStatus = useStudioSessionStore((state) => state.saveStatus);
   const colors = useStudioSessionStore((state) => state.colors);
+  const materials = useStudioSessionStore((state) => state.materials);
   const effectiveRegionColors = useMemo(() => resolveEffectiveRegionColors(colors), [colors]);
+  const effectiveRegionMaterials = useMemo(
+    () => resolveEffectiveRegionMaterials(materials),
+    [materials],
+  );
   const undo = useStudioSessionStore((state) => state.undo);
   const redo = useStudioSessionStore((state) => state.redo);
   const saveDesign = useStudioSessionStore((state) => state.saveDesign);
@@ -472,6 +479,7 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
                 garmentType="tshirt"
                 selectedRegion={selectedRegion}
                 regionColors={effectiveRegionColors}
+                regionMaterials={effectiveRegionMaterials}
                 onSelectRegion={handleSelectRegion}
                 cameraState={cameraState}
                 onCameraCommand={handleCameraCommand}
@@ -537,6 +545,18 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
                   />
                 ) : activePanel === 'colors' ? (
                   <ColorCustomizationPanel
+                    regions={regionCatalog}
+                    selectedRegion={
+                      selectedRegion === 'body' ||
+                      selectedRegion === 'collar' ||
+                      selectedRegion === 'sleeves'
+                        ? selectedRegion
+                        : null
+                    }
+                    onSelectRegion={handleSelectRegion}
+                  />
+                ) : activePanel === 'materials' ? (
+                  <MaterialCatalogPanel
                     regions={regionCatalog}
                     selectedRegion={
                       selectedRegion === 'body' ||

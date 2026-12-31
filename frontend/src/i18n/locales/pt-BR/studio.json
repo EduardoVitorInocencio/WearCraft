@@ -56,6 +56,29 @@
       "resetRegion": "Redefinir cor da região",
       "resetAll": "Redefinir todas as cores"
     },
+    "materialPanel": {
+      "targetGroupLabel": "Alvo de material",
+      "catalogGroupLabel": "Catálogo de tecidos",
+      "targets": {
+        "base": "Base (Tudo)"
+      },
+      "fabrics": {
+        "cotton": {
+          "name": "Algodão",
+          "summary": "Malha fosca e macia para uso diário."
+        },
+        "ribbed-knit": {
+          "name": "Malha canelada",
+          "summary": "Trama vertical estruturada com relevo tátil."
+        },
+        "pique": {
+          "name": "Piquê",
+          "summary": "Textura colmeia respirável de toque clássico."
+        }
+      },
+      "resetRegion": "Redefinir material da região",
+      "resetAll": "Redefinir todos os materiais"
+    },
     "garmentLabel": "Camiseta vista de {{angle}}",
     "temporary": "Prévia temporária",
     "replacement": "A visualização 3D substituirá esta prévia na P06.",
@@ -92,7 +115,7 @@
       },
       "materials": {
         "title": "Materiais",
-        "summary": "Os ajustes de tecido e material chegam na P07."
+        "summary": "Selecione um tecido do catálogo (Algodão, Malha canelada ou Piquê) para a peça inteira ou uma região."
       },
       "prints": {
         "title": "Estampas",

@@ -961,6 +961,7 @@ components:
     Conflict: {description: Revision conflict, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
     Unprocessable: {description: Semantic validation error, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
     TooManyRequests: {description: Rate limit exceeded, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    PayloadTooLarge: {description: Request entity too large, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
 paths:
   /health:
     get:
@@ -1125,67 +1126,287 @@ paths:
     post:
       operationId: uploadAsset
       summary: Upload owned image asset
-      requestBody: {required: true, content: {multipart/form-data: {schema: {type: object, required: [file], properties: {file: {type: string, format: binary}}}}}}
+      description: |
+        Uploads an image file (PNG, JPEG, WebP) and returns an opaque asset
+        ID. Authentication required (session cookie). File type and size are
+        validated; oversize or invalid MIME returns 400/422. Linked to
+        FR-PRINT-001 (Upload and place print) and FR-AI-003 (Generate imagery).
+        MSW scenario: success (201), invalid MIME (400/422), oversize (413),
+        no session (401), quota exceeded (429).
+      security: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  example: 'image.png'
       responses:
-        '201': {description: Created, content: {application/json: {schema: {$ref: '#/components/schemas/Asset'}}}}
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Asset'}
+              example:
+                id: 'asset-print-001'
+                mime: 'image/png'
+                sizeBytes: 1048576
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '413': {description: Payload too large, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
   /assets/{id}:
     parameters:
       - {in: path, name: id, required: true, schema: {$ref: '#/components/schemas/Id'}}
     get:
       operationId: getAsset
       summary: Read owned asset
+      description: |
+        Returns image bytes for an owned asset. Authentication required
+        (session cookie). Foreign IDs return 404 (non-disclosing).
+        Linked to FR-PRINT-001 and FR-AI-003.
+        MSW scenario: success (200), not found (404), no session (401),
+        foreign asset (403).
       responses:
-        '200': {description: Image bytes, content: {image/png: {schema: {type: string, format: binary}}, image/jpeg: {schema: {type: string, format: binary}}, image/webp: {schema: {type: string, format: binary}}}}
+        '200':
+          description: Image bytes
+          content:
+            image/png:
+              schema: {type: string, format: binary}
+            image/jpeg:
+              schema: {type: string, format: binary}
+            image/webp:
+              schema: {type: string, format: binary}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
     delete:
       operationId: deleteAsset
       summary: Delete unreferenced owned asset
+      description: |
+        Deletes an unreferenced owned asset. Returns 409 if the asset is
+        still referenced by a design. Authentication required.
+        Linked to FR-PRINT-001 and FR-AI-003.
+        MSW scenario: success (204), not found (404), conflict (409),
+        no session (401), foreign asset (403).
       responses:
         '204': {description: Deleted}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
         '409': {$ref: '#/components/responses/Conflict'}
   /ai/sessions:
     post:
       operationId: createAiSession
       summary: Create design conversation
-      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [designId], properties: {designId: {$ref: '#/components/schemas/Id'}}}}}}
+      description: |
+        Creates a new AI conversation session for a design. Authentication
+        required. Linked to FR-AI-001 (Request change).
+        MSW scenario: success (201), invalid design ID (404), no session
+        (401), invalid revision (422).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [designId]
+              properties:
+                designId:
+                  $ref: '#/components/schemas/Id'
+            example:
+              designId: 'design-001'
       responses:
-        '201': {description: Created, content: {application/json: {schema: {type: object, properties: {id: {$ref: '#/components/schemas/Id'}}}}}}
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    $ref: '#/components/schemas/Id'
+              example:
+                id: 'session-001'
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
   /ai/sessions/{id}/messages:
     post:
       operationId: sendAiMessage
       summary: Interpret design request
+      description: |
+        Interprets a user design request and returns a structured action
+        proposal. Authentication required. The baseRevision must match the
+        current design revision or the proposal is stale (409). Linked to
+        FR-AI-001 (Request change).
+        MSW scenario: success (200), stale revision (409), parsing failure
+        (422), no session (401), generation failure (5xx).
       parameters: [{in: path, name: id, required: true, schema: {$ref: '#/components/schemas/Id'}}]
-      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [message, baseRevision], properties: {message: {type: string, minLength: 1}, baseRevision: {type: integer, minimum: 1}}}}}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message, baseRevision]
+              properties:
+                message:
+                  type: string
+                  minLength: 1
+                  example: 'Create a terracotta T-Shirt with a forest green collar'
+                baseRevision:
+                  type: integer
+                  minimum: 1
+                  example: 1
+            example:
+              message: 'Create a terracotta T-Shirt with a forest green collar'
+              baseRevision: 1
       responses:
-        '200': {description: Pending proposal, content: {application/json: {schema: {$ref: '#/components/schemas/Proposal'}}}}
+        '200':
+          description: Pending proposal
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Proposal'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
         '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '5xx': {description: Server failure, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
   /ai/proposals/{id}/confirm:
     post:
       operationId: confirmProposal
       summary: Apply approved actions
+      description: |
+        Applies the approved actions from a pending proposal to the design.
+        Authentication required. The baseRevision in the proposal must match
+        the current design revision or confirmation fails (409). Linked to
+        FR-AI-002 (Approve proposal).
+        MSW scenario: success (200), stale revision (409), no session (401),
+        foreign proposal (403).
       parameters: [{in: path, name: id, required: true, schema: {$ref: '#/components/schemas/Id'}}]
       responses:
-        '200': {description: Updated design, content: {application/json: {schema: {$ref: '#/components/schemas/Design'}}}}
+        '200':
+          description: Updated design
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Design'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
         '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
   /ai/proposals/{id}/reject:
     post:
       operationId: rejectProposal
       summary: Reject proposal
+      description: |
+        Rejects a pending proposal; the committed design is unchanged.
+        Authentication required. Linked to FR-AI-002 (Approve proposal).
+        MSW scenario: success (204), no session (401), foreign proposal
+        (403), already resolved (409).
       parameters: [{in: path, name: id, required: true, schema: {$ref: '#/components/schemas/Id'}}]
       responses:
         '204': {description: Rejected}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
   /images/prints:
     post:
       operationId: generatePrint
       summary: Generate localized print asset
-      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [prompt], properties: {prompt: {type: string, minLength: 1}}}}}}
+      description: |
+        Generates a localized print image asset from a text prompt.
+        Authentication required. The asset is produced by the generative
+        image provider (mock during frontend development, real in P16).
+        Linked to FR-AI-003 (Generate imagery).
+        MSW scenario: success (201), invalid prompt (400/422), generation
+        failure (5xx), no session (401), rate limited (429).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties:
+                prompt:
+                  type: string
+                  minLength: 1
+                  example: 'minimalist mountain print'
+            example:
+              prompt: 'minimalist mountain print'
       responses:
-        '201': {description: Generated asset, content: {application/json: {schema: {$ref: '#/components/schemas/Asset'}}}}
+        '201':
+          description: Generated asset
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Asset'}
+              example:
+                id: 'asset-print-gen-001'
+                mime: 'image/png'
+                sizeBytes: 262144
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '5xx': {description: Server failure, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
   /images/patterns:
     post:
       operationId: generatePattern
       summary: Generate surface pattern asset
-      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [prompt], properties: {prompt: {type: string, minLength: 1}, seamless: {type: boolean}}}}}}
+      description: |
+        Generates a repeating full-surface pattern image asset from a text
+        prompt. Authentication required. The asset is produced by the
+        generative image provider (mock during frontend development, real in
+        P16). Linked to FR-AI-003 (Generate imagery).
+        MSW scenario: success (201), invalid prompt (400/422), generation
+        failure (5xx), no session (401), rate limited (429).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties:
+                prompt:
+                  type: string
+                  minLength: 1
+                  example: 'seamless cotton fabric texture'
+                seamless:
+                  type: boolean
+                  example: true
+            example:
+              prompt: 'seamless cotton fabric texture'
+              seamless: true
       responses:
-        '201': {description: Generated asset, content: {application/json: {schema: {$ref: '#/components/schemas/Asset'}}}}
+        '201':
+          description: Generated asset
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Asset'}
+              example:
+                id: 'asset-pattern-gen-001'
+                mime: 'image/png'
+                sizeBytes: 524288
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '5xx': {description: Server failure, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}

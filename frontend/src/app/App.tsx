@@ -2,8 +2,9 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { StudioShell } from '../components/layout/StudioShell.tsx';
+import { PreferencesPage } from '../features/account/index.ts';
 import { DEV_PLAYGROUND_PATH, shouldRenderDevPlayground } from './devRoute.ts';
-import { DESIGNS_PATH, resolveAppRoute, STUDIO_PATH } from './routes.ts';
+import { DESIGNS_PATH, PREFERENCES_PATH, resolveAppRoute, STUDIO_PATH } from './routes.ts';
 
 const LazyComponentPlayground = import.meta.env.DEV
   ? lazy(() => import('../features/devPlayground/ComponentPlaygroundPage.tsx'))
@@ -71,6 +72,15 @@ export function App({ initialPathname, isDevBuild = import.meta.env.DEV }: AppPr
 
   if (route === 'studio') {
     return <StudioShell onBackToDesigns={() => navigateTo(DESIGNS_PATH)} />;
+  }
+
+  if (route === 'preferences') {
+    return (
+      <PreferencesPage
+        onBackToStudio={() => navigateTo(STUDIO_PATH)}
+        onBackToDesigns={() => navigateTo(DESIGNS_PATH)}
+      />
+    );
   }
 
   if (route === 'designs' || route === 'not-found') {
@@ -144,6 +154,16 @@ export function App({ initialPathname, isDevBuild = import.meta.env.DEV }: AppPr
           className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-sm font-semibold text-primary focus-visible:ring-2 focus-visible:ring-ring"
         >
           {studioT('navigation.designsTitle')}
+        </a>
+        <a
+          href={PREFERENCES_PATH}
+          onClick={(event) => {
+            event.preventDefault();
+            navigateTo(PREFERENCES_PATH);
+          }}
+          className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-sm font-semibold text-primary focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {studioT('shell.panels.preferences.title')}
         </a>
       </nav>
       {import.meta.env.DEV && isDevBuild ? (

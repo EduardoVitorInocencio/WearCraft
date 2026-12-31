@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { MockAccountCard, PreferencesControls } from '../../features/account/index.ts';
 import { useStudioSessionStore } from '../../store/index.ts';
 import {
   AIAssistantTrigger,
@@ -443,9 +444,16 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
                 closeLabel={t('shell.closeInspector')}
                 className={isMobile ? 'max-w-none' : undefined}
               >
-                <p className="text-sm text-foreground-muted">
-                  {t(`shell.panels.${activePanel}.summary`)}
-                </p>
+                {activePanel === 'preferences' ? (
+                  <div className="flex flex-col gap-3">
+                    <MockAccountCard compact />
+                    <PreferencesControls compact />
+                  </div>
+                ) : (
+                  <p className="text-sm text-foreground-muted">
+                    {t(`shell.panels.${activePanel}.summary`)}
+                  </p>
+                )}
               </ContextualInspector>
             </div>
           ) : null}

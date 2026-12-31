@@ -46,6 +46,7 @@ export interface GarmentSceneFacadeProps {
   readonly assetUrlOverride?: string;
   readonly selectedRegion?: GarmentRegionId | null;
   readonly regionColors?: Readonly<Partial<Record<GarmentRegionId, string>>>;
+  readonly regionMaterials?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly onSelectRegion?: (region: GarmentRegionId) => void;
   readonly cameraState?: CameraViewState;
   readonly onCameraCommand?: (command: CameraCommand) => void;
@@ -99,6 +100,7 @@ export function GarmentSceneFacade({
   assetUrlOverride,
   selectedRegion = null,
   regionColors,
+  regionMaterials,
   onSelectRegion,
   cameraState = DEFAULT_CAMERA_STATE,
   onCameraCommand,
@@ -265,6 +267,9 @@ export function GarmentSceneFacade({
       data-body-color={regionColors?.body}
       data-collar-color={regionColors?.collar}
       data-sleeves-color={regionColors?.sleeves}
+      data-body-material={regionMaterials?.body}
+      data-collar-material={regionMaterials?.collar}
+      data-sleeves-material={regionMaterials?.sleeves}
       data-camera-view={cameraState.view}
       data-lighting-preset={lightingPreset}
       className={
@@ -317,6 +322,7 @@ export function GarmentSceneFacade({
                 assetUrl={assetUrl}
                 selectedRegion={selectedRegion}
                 regionColors={regionColors}
+                regionMaterials={regionMaterials}
                 onSelectRegion={onSelectRegion}
                 loader={loader}
                 onProgress={handleProgress}

@@ -98,7 +98,11 @@ describe('Temporary Component Playground (/dev/components)', () => {
     );
 
     // Theme-independent garment swatch hex values stay identical across Light and Dark surfaces
-    const oliveHexMatches = screen.getAllByText('#586646');
+    const swatchSection = screen
+      .getByRole('heading', { level: 2, name: 'Garment Swatch Tokens (Theme-Invariant)' })
+      .closest('section');
+    expect(swatchSection).not.toBeNull();
+    const oliveHexMatches = within(swatchSection!).getAllByText('#586646');
     expect(oliveHexMatches.length).toBe(2);
   });
 
@@ -138,8 +142,16 @@ describe('Temporary Component Playground (/dev/components)', () => {
     const user = userEvent.setup();
     renderWithI18n(<ComponentPlaygroundPage initialPreviewMode="light" initialLocale="en" />);
 
+    // Registered UI Primitives (P03-T003) render when filtered by category
+    await user.click(screen.getByRole('button', { name: /UI Primitives \(6\)/i }));
+    expect(screen.getByRole('heading', { level: 2, name: 'Button' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'IconButton' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'QuickColorPalette & ColorPicker' }),
+    ).toBeInTheDocument();
+
     // Planned empty category shows helpful guidance
-    await user.click(screen.getByRole('button', { name: /UI Primitives \(0\)/i }));
+    await user.click(screen.getByRole('button', { name: /WearCraft Components \(0\)/i }));
     expect(
       screen.getByRole('heading', {
         level: 2,

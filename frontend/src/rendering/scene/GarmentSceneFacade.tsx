@@ -258,58 +258,60 @@ export function GarmentSceneFacade({
       data-lighting-preset={lightingPreset}
       className={
         className ??
-        'relative h-full min-h-[320px] w-full touch-none overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-[420px]'
+        'relative flex h-full min-h-[320px] w-full flex-1 touch-none overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-[420px]'
       }
     >
       {webglReport.supported && diagnostic.status !== 'error' ? (
-        <CanvasErrorBoundary key={reloadNonce} onRenderError={handleRenderError}>
-          <Canvas
-            frameloop={isDocumentVisible ? 'demand' : 'never'}
-            shadows={shadowsEnabled}
-            dpr={[mobileProfile.dprRange[0], mobileProfile.dprRange[1]]}
-            camera={{ position: [0, 0, cameraState.distance], fov: 35, near: 0.1, far: 50 }}
-            gl={{
-              antialias: mobileProfile.antialias,
-              preserveDrawingBuffer: true,
-              powerPreference: mobileProfile.powerPreference,
-            }}
-            onCreated={({ gl }) => {
-              const domElement = gl.domElement;
-              canvasElementRef.current = domElement;
-              onCaptureReady?.(() => captureCanvasPngDataUrl(canvasElementRef.current));
+        <div className="absolute inset-0 h-full w-full">
+          <CanvasErrorBoundary key={reloadNonce} onRenderError={handleRenderError}>
+            <Canvas
+              frameloop={isDocumentVisible ? 'demand' : 'never'}
+              shadows={shadowsEnabled}
+              dpr={[mobileProfile.dprRange[0], mobileProfile.dprRange[1]]}
+              camera={{ position: [0, 0, cameraState.distance], fov: 35, near: 0.1, far: 50 }}
+              gl={{
+                antialias: mobileProfile.antialias,
+                preserveDrawingBuffer: true,
+                powerPreference: mobileProfile.powerPreference,
+              }}
+              onCreated={({ gl }) => {
+                const domElement = gl.domElement;
+                canvasElementRef.current = domElement;
+                onCaptureReady?.(() => captureCanvasPngDataUrl(canvasElementRef.current));
 
-              contextLossCleanupRef.current?.();
-              const onContextLost = (event: Event) => {
-                event.preventDefault();
-                setDiagnostic({
-                  status: 'error',
-                  code: 'WEBGL_CONTEXT_LOST',
-                  errorKind: 'render-failure',
-                  message: 'WebGL rendering context was lost. Try reloading the viewport.',
-                });
-              };
-              domElement.addEventListener('webglcontextlost', onContextLost);
-              contextLossCleanupRef.current = () => {
-                domElement.removeEventListener('webglcontextlost', onContextLost);
-              };
-            }}
-          >
-            <GarmentCameraRig cameraState={cameraState} />
-            <StudioLightingRig
-              presetId={lightingPreset}
-              shadowsEnabled={shadowsEnabled}
-              shadowMapSizeOverride={mobileProfile.shadowMapSize}
-            />
-            <GarmentSceneContent
-              record={record}
-              assetUrl={assetUrl}
-              loader={loader}
-              onProgress={handleProgress}
-              onLoaded={handleLoaded}
-              onError={handleLoadError}
-            />
-          </Canvas>
-        </CanvasErrorBoundary>
+                contextLossCleanupRef.current?.();
+                const onContextLost = (event: Event) => {
+                  event.preventDefault();
+                  setDiagnostic({
+                    status: 'error',
+                    code: 'WEBGL_CONTEXT_LOST',
+                    errorKind: 'render-failure',
+                    message: 'WebGL rendering context was lost. Try reloading the viewport.',
+                  });
+                };
+                domElement.addEventListener('webglcontextlost', onContextLost);
+                contextLossCleanupRef.current = () => {
+                  domElement.removeEventListener('webglcontextlost', onContextLost);
+                };
+              }}
+            >
+              <GarmentCameraRig cameraState={cameraState} />
+              <StudioLightingRig
+                presetId={lightingPreset}
+                shadowsEnabled={shadowsEnabled}
+                shadowMapSizeOverride={mobileProfile.shadowMapSize}
+              />
+              <GarmentSceneContent
+                record={record}
+                assetUrl={assetUrl}
+                loader={loader}
+                onProgress={handleProgress}
+                onLoaded={handleLoaded}
+                onError={handleLoadError}
+              />
+            </Canvas>
+          </CanvasErrorBoundary>
+        </div>
       ) : null}
 
       {diagnostic.status !== 'ready' ? (

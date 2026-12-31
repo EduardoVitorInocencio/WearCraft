@@ -1,6 +1,6 @@
 import type { GarmentRegistryRecord, GarmentViewSide, Vec3Tuple } from '../models/index.ts';
 
-export const MIN_CAMERA_DISTANCE = 1.5;
+export const MIN_CAMERA_DISTANCE = 0.65;
 export const MAX_CAMERA_DISTANCE = 4.2;
 export const DEFAULT_CAMERA_DISTANCE = 2.6;
 export const MIN_POLAR_RAD = Math.PI / 4;
@@ -150,6 +150,8 @@ export function mapCameraKeyToCommand(key: string): CameraCommand | null {
     case '0':
     case 'r':
     case 'R':
+    case 'f':
+    case 'F':
       return { type: 'reset' };
     default:
       return null;

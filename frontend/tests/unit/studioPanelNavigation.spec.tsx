@@ -99,8 +99,10 @@ describe('P05-T002 contextual panel navigation', () => {
     await user.click(screen.getByRole('button', { name: 'Cores' }));
     expect(screen.getByRole('region', { name: 'Cores' })).toHaveTextContent('Base (Tudo)');
     await user.click(screen.getByRole('button', { name: 'Materiais' }));
-    expect(screen.getByRole('region', { name: 'Materiais' })).toHaveTextContent(
-      'Os ajustes de tecido e material chegam na P07.',
+    expect(screen.getByRole('region', { name: 'Materiais' })).toHaveTextContent('Algodão');
+    await user.click(screen.getByRole('button', { name: 'Estampas' }));
+    expect(screen.getByRole('region', { name: 'Estampas' })).toHaveTextContent(
+      'O posicionamento e envio de estampas chegam na P07.',
     );
   });
 

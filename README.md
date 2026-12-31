@@ -65,7 +65,7 @@ WearCraft is built incrementally in human-validated phases (full tracker in [tas
 | **P04** | Reusable UI Primitives & WearCraft Domain Components | `DONE` |
 | **P05** | Responsive Studio Shell, Navigation, History, Save & Mock Preferences | `DONE` |
 | **P06** | Real-Time 3D Rendering Engine, Camera, Lighting, Disposal & Mobile Guardrails | `DONE` |
-| **P07** | **Garment Customization Engine & Design Actions** (`P07-T001`–`T003` DONE; PBR properties, Textures, Prints, Patterns, Action Executor & Validation next) | `IN_PROGRESS` |
+| **P07** | **Garment Customization Engine & Design Actions** (`P07-T001`–`T004` DONE; Textures, Prints, Patterns, Action Executor & Validation next) | `IN_PROGRESS` |
 | **P08** | Mock AI Assistant, Local Persistence, My Designs Gallery & PNG/JSON/ZIP Export | `TODO` |
 | **P09** | Complete Mocked Frontend Integration, Accessibility & Performance Gate | `TODO` |
 | **P10–P16** | FastAPI Backend Foundation, Auth, Domain/DB, REST API, LangChain, LangGraph & Image Gen | `TODO` |

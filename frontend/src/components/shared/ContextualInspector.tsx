@@ -6,10 +6,10 @@ import {
   type PanelPresentation,
   type PanelSheetState,
 } from '../ui/index.ts';
-import type { StudioToolId } from './domainTypes.ts';
+import type { StudioPanelId } from './domainTypes.ts';
 
 export interface ContextualInspectorProps {
-  readonly activeTool: StudioToolId | null;
+  readonly activeTool: StudioPanelId | null;
   readonly title: string;
   readonly subtitle?: string;
   readonly targetRegionLabel?: string;

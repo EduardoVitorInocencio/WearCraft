@@ -7,8 +7,10 @@ import {
   GarmentViewportFrame,
   StaticGarmentPlaceholder,
   type GarmentViewAngle,
+  type StudioPanelId,
 } from '../shared/index.ts';
 import { Button } from '../ui/index.ts';
+import { isDockPanel, SHELL_DOCK_TOOLS } from './studioPanelNavigation.ts';
 
 const MOBILE_BREAKPOINT = 768;
 
@@ -23,15 +25,25 @@ function isMobileViewport(): boolean {
 export function StudioShell({ onBackToDesigns }: StudioShellProps) {
   const { t } = useTranslation('studio');
   const [angle, setAngle] = useState<GarmentViewAngle>('front');
-  const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [activePanel, setActivePanel] = useState<StudioPanelId | null>(null);
   const [isMobile, setIsMobile] = useState(isMobileViewport);
   const dockRef = useRef<HTMLDivElement>(null);
   const inspectorRef = useRef<HTMLDivElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   const closeInspector = useCallback(() => {
-    setInspectorOpen(false);
-    dockRef.current?.querySelector('button')?.focus();
+    setActivePanel(null);
+    (lastTriggerRef.current ?? dockRef.current?.querySelector('button'))?.focus();
   }, []);
+
+  function selectPanel(id: StudioPanelId): void {
+    lastTriggerRef.current = document.activeElement as HTMLElement | null;
+    if (activePanel === id) {
+      closeInspector();
+    } else {
+      setActivePanel(id);
+    }
+  }
 
   useEffect(() => {
     const handleResize = () => setIsMobile(isMobileViewport());
@@ -40,19 +52,19 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
   }, []);
 
   useEffect(() => {
-    if (!inspectorOpen) return;
+    if (!activePanel) return;
     inspectorRef.current?.querySelector('button')?.focus();
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeInspector();
     };
     window.addEventListener('keydown', handleEscape);
     return () => window.removeEventListener('keydown', handleEscape);
-  }, [closeInspector, inspectorOpen]);
+  }, [activePanel, closeInspector]);
 
   return (
     <main className="min-h-screen bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] text-foreground md:px-studio-edge md:py-studio-edge">
       <div className="mx-auto flex min-h-[calc(100vh-2rem)] max-w-[1440px] flex-col gap-4 md:min-h-[calc(100vh-3rem)]">
-        <header className="flex min-h-touch-target items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-2 py-1 shadow-sm md:px-4">
+        <header className="flex min-h-touch-target flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-2 py-1 shadow-sm md:px-4">
           <button
             type="button"
             onClick={onBackToDesigns}
@@ -65,19 +77,60 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
           <h1 className="truncate font-display text-base font-bold text-primary md:text-lg">
             {t('shell.title')}
           </h1>
-          <span className="hidden text-xs text-foreground-muted sm:inline">
-            {t('shell.previewStatus')}
-          </span>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-pressed={activePanel === 'save-export'}
+              onClick={() => selectPanel('save-export')}
+            >
+              {t('shell.panels.save-export.title')}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-pressed={activePanel === 'preferences'}
+              onClick={() => selectPanel('preferences')}
+            >
+              {t('shell.panels.preferences.title')}
+            </Button>
+          </div>
         </header>
 
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs text-foreground-muted">{t('shell.previewStatus')}</span>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              aria-pressed={activePanel === 'camera'}
+              onClick={() => selectPanel('camera')}
+            >
+              {t('shell.panels.camera.title')}
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              aria-pressed={activePanel === 'assistant'}
+              onClick={() => selectPanel('assistant')}
+            >
+              {t('shell.panels.assistant.title')}
+            </Button>
+          </div>
+        </div>
+
         <div className="relative flex min-h-0 flex-1 flex-col gap-3 md:flex-row md:items-stretch">
-          <div ref={dockRef} className="order-2 flex justify-center md:order-1 md:items-center">
+          <div
+            ref={dockRef}
+            className="relative z-30 order-2 flex w-full min-w-0 justify-center md:order-1 md:w-auto md:items-center"
+          >
             <FloatingToolDock
-              tools={[{ id: 'select', label: t('shell.inspectTool') }]}
-              activeTool={inspectorOpen ? 'select' : null}
-              onSelectTool={() => setInspectorOpen((open) => !open)}
+              tools={SHELL_DOCK_TOOLS.map((id) => ({ id, label: t(`shell.panels.${id}.title`) }))}
+              activeTool={isDockPanel(activePanel) ? activePanel : null}
+              onSelectTool={selectPanel}
               orientation={isMobile ? 'horizontal' : 'vertical'}
               ariaLabel={t('shell.toolDock')}
+              className="max-w-full"
             />
           </div>
 
@@ -106,7 +159,7 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
             />
           </GarmentViewportFrame>
 
-          {inspectorOpen && isMobile ? (
+          {activePanel && isMobile ? (
             <button
               type="button"
               aria-label={t('shell.dismissInspector')}
@@ -114,7 +167,7 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
               onClick={closeInspector}
             />
           ) : null}
-          {inspectorOpen ? (
+          {activePanel ? (
             <div
               ref={inspectorRef}
               className={
@@ -124,14 +177,16 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
               }
             >
               <ContextualInspector
-                activeTool="select"
-                title={t('shell.inspectorTitle')}
+                activeTool={activePanel}
+                title={t(`shell.panels.${activePanel}.title`)}
                 presentation={isMobile ? 'sheet' : 'floating'}
                 onClose={closeInspector}
                 closeLabel={t('shell.closeInspector')}
                 className={isMobile ? 'max-w-none' : undefined}
               >
-                <p className="text-sm text-foreground-muted">{t('shell.inspectorPending')}</p>
+                <p className="text-sm text-foreground-muted">
+                  {t(`shell.panels.${activePanel}.summary`)}
+                </p>
               </ContextualInspector>
             </div>
           ) : null}

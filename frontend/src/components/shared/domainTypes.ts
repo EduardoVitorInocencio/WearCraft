@@ -15,6 +15,9 @@ export const STUDIO_TOOL_IDS = [
 
 export type StudioToolId = (typeof STUDIO_TOOL_IDS)[number];
 
+/** Shell-only panel destinations beyond the garment editing dock. */
+export type StudioPanelId = StudioToolId | 'camera' | 'assistant' | 'save-export' | 'preferences';
+
 export const MVP_FABRIC_IDS = ['cotton', 'ribbed', 'pique'] as const;
 
 export type FabricMaterialId = (typeof MVP_FABRIC_IDS)[number];

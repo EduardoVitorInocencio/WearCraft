@@ -51,5 +51,6 @@ export type {
   ExportFormatId,
   FabricMaterialId,
   GarmentViewAngle,
+  StudioPanelId,
   StudioToolId,
 } from './domainTypes.ts';

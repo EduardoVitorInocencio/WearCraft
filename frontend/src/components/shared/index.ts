@@ -31,6 +31,8 @@ export type {
   PbrMaterialValues,
 } from './MaterialControls.tsx';
 export { SavedDesignCard } from './SavedDesignCard.tsx';
+export { StaticGarmentPlaceholder } from './StaticGarmentPlaceholder.tsx';
+export type { StaticGarmentPlaceholderProps } from './StaticGarmentPlaceholder.tsx';
 export type {
   SavedDesignCardLabels,
   SavedDesignCardProps,

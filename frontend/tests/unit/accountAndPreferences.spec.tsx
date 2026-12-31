@@ -105,12 +105,14 @@ describe('P05-T004 mock account and preferences surfaces', () => {
     expect(screen.getByRole('button', { name: 'Sign in (simulated)' })).toBeInTheDocument();
   });
 
-  it('persists light/dark theme without altering garment placeholder colors', async () => {
+  it('persists light/dark theme without altering garment scene state', async () => {
     const user = userEvent.setup();
     renderAppAt('/studio');
 
-    const garmentBefore = screen.getByRole('img', { name: 'T-shirt Front view' });
-    const markupBefore = garmentBefore.innerHTML;
+    const sceneBefore = document.querySelector('[data-garment-id="tshirt-classic-v1"]');
+    expect(sceneBefore).toBeInTheDocument();
+    const viewBefore = sceneBefore?.getAttribute('data-camera-view');
+    const lightingBefore = sceneBefore?.getAttribute('data-lighting-preset');
 
     await user.click(screen.getByRole('button', { name: 'Preferences' }));
     await user.click(screen.getByRole('button', { name: 'Dark' }));
@@ -119,8 +121,9 @@ describe('P05-T004 mock account and preferences surfaces', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(true);
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
 
-    const garmentAfter = screen.getByRole('img', { name: 'T-shirt Front view' });
-    expect(garmentAfter.innerHTML).toBe(markupBefore);
+    const sceneAfter = document.querySelector('[data-garment-id="tshirt-classic-v1"]');
+    expect(sceneAfter?.getAttribute('data-camera-view')).toBe(viewBefore);
+    expect(sceneAfter?.getAttribute('data-lighting-preset')).toBe(lightingBefore);
 
     await user.click(screen.getByRole('button', { name: 'Light' }));
     expect(document.documentElement.dataset.theme).toBe('light');

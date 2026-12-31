@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -54,18 +54,20 @@ describe('P05-T001 studio routing and shell', () => {
     const user = userEvent.setup();
     renderApp('/studio');
     const viewport = screen.getByRole('region', { name: 'Garment viewport' });
-    expect(within(viewport).getByRole('img', { name: 'T-shirt Front view' })).toBeInTheDocument();
+    const scene = viewport.querySelector('[data-garment-id="tshirt-classic-v1"]');
+    expect(scene).toBeInTheDocument();
+    expect(scene).toHaveAttribute('data-camera-view', 'front');
     expect(screen.getByRole('toolbar', { name: 'Studio tools' })).toHaveAttribute(
       'aria-orientation',
       width < 768 ? 'horizontal' : 'vertical',
     );
     expect(screen.getAllByRole('button', { name: 'My designs' }).length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: 'Rotate left' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Zoom in' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Rotate left' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Zoom in' })).toBeEnabled();
     await user.click(screen.getByRole('tab', { name: 'Back' }));
-    expect(within(viewport).getByRole('img', { name: 'T-shirt Back view' })).toBeInTheDocument();
+    expect(scene).toHaveAttribute('data-camera-view', 'back');
     await user.click(screen.getByRole('button', { name: 'Reset view' }));
-    expect(within(viewport).getByRole('img', { name: 'T-shirt Front view' })).toBeInTheDocument();
+    expect(scene).toHaveAttribute('data-camera-view', 'front');
   });
 
   it('opens a dismissible mobile sheet and updates its presentation after resize', async () => {
@@ -97,10 +99,11 @@ describe('P05-T001 studio routing and shell', () => {
     expect(screen.queryByRole('region', { name: 'Select' })).not.toBeInTheDocument();
   });
 
-  it('renders Portuguese navigation and a temporary garment label', () => {
+  it('renders Portuguese navigation and the 3D scene facade in the studio', () => {
     renderApp('/studio', 'pt-BR');
     expect(screen.getByRole('heading', { name: 'Estúdio da camiseta' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Camiseta vista de Frente' })).toBeInTheDocument();
-    expect(screen.getByText('Prévia temporária')).toBeInTheDocument();
+    const viewport = screen.getByRole('region', { name: 'Visualização da peça' });
+    expect(viewport.querySelector('[data-garment-id="tshirt-classic-v1"]')).toBeInTheDocument();
+    expect(screen.queryByText('Prévia temporária')).not.toBeInTheDocument();
   });
 });

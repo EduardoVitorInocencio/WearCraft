@@ -27,6 +27,20 @@
       "zoomDistance": "Distância da câmera: {{distance}}m",
       "quickActions": "Ações rápidas da câmera"
     },
+    "regionSelector": {
+      "groupLabel": "Regiões da peça",
+      "selectedBadge": "Selecionada",
+      "unavailableBadge": "Indisponível",
+      "unavailableFallback": "Esta região não está disponível no modelo atual da peça.",
+      "clearSelection": "Limpar seleção de região",
+      "regions": {
+        "body": "Corpo",
+        "collar": "Gola",
+        "sleeves": "Mangas",
+        "pocket": "Bolso",
+        "hem": "Barra"
+      }
+    },
     "garmentLabel": "Camiseta vista de {{angle}}",
     "temporary": "Prévia temporária",
     "replacement": "A visualização 3D substituirá esta prévia na P06.",
@@ -55,7 +69,7 @@
     "panels": {
       "select": {
         "title": "Selecionar",
-        "summary": "A seleção de regiões da peça chega nas fases de renderização e personalização."
+        "summary": "Selecione uma região da peça (Corpo, Gola ou Mangas) ou clique diretamente na camiseta 3D."
       },
       "colors": { "title": "Cores", "summary": "A edição de cores por região chega na P07." },
       "materials": {

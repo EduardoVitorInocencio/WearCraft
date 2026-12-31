@@ -1,16 +1,20 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MockAccountCard, PreferencesControls } from '../../features/account/index.ts';
+import { RegionSelectorPanel } from '../../features/customization/index.ts';
 import {
   applyCameraCommand,
+  buildGarmentRegionCatalog,
   DEFAULT_CAMERA_STATE,
   DEFAULT_LIGHTING_PRESET_ID,
   GarmentSceneFacade,
   getActiveGarmentRecord,
   LIGHTING_PRESET_IDS,
+  selectGarmentRegion,
   type CameraCommand,
   type CameraViewState,
+  type GarmentRegionId,
   type GarmentSceneFacadeProps,
   type LightingPresetId,
 } from '../../rendering/index.ts';
@@ -146,6 +150,8 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
   const { t } = useTranslation('studio');
   const inspectorRegionId = useId();
   const garmentRecord = getActiveGarmentRecord('tshirt');
+  const regionCatalog = useMemo(() => buildGarmentRegionCatalog(garmentRecord), [garmentRecord]);
+  const [selectedRegion, setSelectedRegion] = useState<GarmentRegionId | null>(null);
   const [cameraState, setCameraState] = useState<CameraViewState>(DEFAULT_CAMERA_STATE);
   const [lightingPreset, setLightingPreset] = useState<LightingPresetId>(
     DEFAULT_LIGHTING_PRESET_ID,
@@ -164,6 +170,16 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
       setCameraState((current) => applyCameraCommand(current, command, garmentRecord).state);
     },
     [garmentRecord],
+  );
+
+  const handleSelectRegion = useCallback(
+    (region: GarmentRegionId | null) => {
+      setSelectedRegion((current) => {
+        const result = selectGarmentRegion(regionCatalog, region, current);
+        return result.ok ? result.selectedRegion : current;
+      });
+    },
+    [regionCatalog],
   );
 
   const undoCount = useStudioSessionStore((state) => state.undoCount);
@@ -448,6 +464,8 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
             >
               <GarmentSceneFacade
                 garmentType="tshirt"
+                selectedRegion={selectedRegion}
+                onSelectRegion={handleSelectRegion}
                 cameraState={cameraState}
                 onCameraCommand={handleCameraCommand}
                 lightingPreset={lightingPreset}
@@ -504,7 +522,13 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
                 closeLabel={t('shell.closeInspector')}
                 className={isMobile ? 'max-w-none' : undefined}
               >
-                {activePanel === 'preferences' ? (
+                {activePanel === 'select' ? (
+                  <RegionSelectorPanel
+                    regions={regionCatalog}
+                    selectedRegion={selectedRegion}
+                    onSelectRegion={handleSelectRegion}
+                  />
+                ) : activePanel === 'preferences' ? (
                   <div className="flex flex-col gap-3">
                     <MockAccountCard compact />
                     <PreferencesControls compact />

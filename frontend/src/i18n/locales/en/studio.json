@@ -27,6 +27,20 @@
       "zoomDistance": "Camera distance: {{distance}}m",
       "quickActions": "Camera quick actions"
     },
+    "regionSelector": {
+      "groupLabel": "Garment regions",
+      "selectedBadge": "Selected",
+      "unavailableBadge": "Unavailable",
+      "unavailableFallback": "This region is not available on the current garment model.",
+      "clearSelection": "Clear region selection",
+      "regions": {
+        "body": "Body",
+        "collar": "Collar",
+        "sleeves": "Sleeves",
+        "pocket": "Pocket",
+        "hem": "Hem"
+      }
+    },
     "garmentLabel": "T-shirt {{angle}} view",
     "temporary": "Temporary preview",
     "replacement": "The 3D garment viewport replaces this preview in P06.",
@@ -55,7 +69,7 @@
     "panels": {
       "select": {
         "title": "Select",
-        "summary": "Garment region selection arrives with the rendering and customization phases."
+        "summary": "Select a garment region (Body, Collar, or Sleeves) or click directly on the 3D T-shirt."
       },
       "colors": { "title": "Colors", "summary": "Region color editing arrives in P07." },
       "materials": {

@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-ID: WC-TRACE-001 | Version: 0.4.17 | Status: APPROVED | Updated: 2026-12-31
+ID: WC-TRACE-001 | Version: 0.4.18 | Status: APPROVED | Updated: 2026-12-31
 
 All 20 MVP functional requirements map to planned tasks, candidate acceptance checks and tests. The specification baseline, all 18 ADRs, Phase P00 (`P00-T001`–`P00-T004`), Phase P01 (`P01-T001`–`P01-T004`), Phase P02 (`P02-T001`–`P02-T004`), Phase P03 (`P03-T001`–`P03-T004`), and `P04-T001`–`P04-T003` are approved/DONE. Actual commits below reflect local feature-branch history (`feature/p01-api-contracts-and-mock-architecture`, `feature/p02-frontend-setup-and-dependencies`, `feature/p03-design-system-and-component-playground`, and `feature/p04-reusable-ui-and-domain-components`); no PRs have been opened automatically. Phase renumbering mapping is in `../tasks/ROADMAP.md` (P01 unchanged; P02 = Frontend Setup; P03 = Design System & Component Playground; P04 = Reusable UI & Domain Components; P05 = Application Shell; P06 = 3D Rendering; P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G; P08 = Mock AI Assistant, Design Persistence & Export; P09 = Frontend Integration & Quality).
 
@@ -165,5 +165,10 @@ operations not in the approved contract.
 
 - **FR-UX-001 -> ADR-002/ADR-017 -> P04-T003 -> Issue [#82](https://github.com/EduardoVitorInocencio/WearCraft/issues/82)**: the development-only `/dev/components` registry displays a name and real source path for each of the 19 P04-T001/T002 components within eight interactive groups. Search indexes the individual names and paths. The existing production route guard keeps the Playground out of release bundles.
 - **Acceptance evidence**: `frontend/tests/unit/playgroundRegistration.spec.ts` (2/2) checks exact coverage, source existence, variants, and invalid inventories. `frontend/tests/unit/componentPlayground.spec.tsx` (9/9) checks rendered inventory, search, route guard, themes, locales, and the development-only marker. Frontend lint, formatting, typecheck, Vitest (36/36), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. The human developer approved P04-T003 on 2026-12-31 and Issue #82 was closed as completed.
+
+### P04-T004 Static T-shirt placeholder (IN_PROGRESS; awaiting human validation)
+
+- **FR-STUDIO-001 -> ADR-002/ADR-007 -> P04-T004 -> Issue [#83](https://github.com/EduardoVitorInocencio/WearCraft/issues/83)**: `StaticGarmentPlaceholder` provides a responsive, accessible 2D front/back silhouette with fixed garment swatch colors and a temporary label. It is composed inside `GarmentViewportFrame` in the development Playground and is ready for P05 shell composition. P06-T008 replaces it with the functional Three.js viewport; no customization operation is exposed.
+- **Acceptance evidence**: `frontend/tests/unit/staticGarmentPlaceholder.spec.tsx` (4/4) verifies composition, semantics, fixed swatch values, front/back view, locale text, and error-state behavior. `componentPlayground.spec.tsx` (9/9) includes the dedicated registry entry. Frontend lint, formatting, typecheck, Vitest (40/40), build, contracts (63/63), and agent instruction synchronization passed on 2026-12-31. Human review remains open.
 
 Nonfunctional requirements map through `NON_FUNCTIONAL_REQUIREMENTS.md`, `TESTING_SPEC.md` and relevant P09/P18 tasks. Development prerequisites map to P00/P01/P10/P18. The complete task and Issue mapping is in `../tasks/TASK_INDEX.md` and `../tasks/GITHUB_ISSUES.md`; repository-relative paths are not claimed to be published remotely.

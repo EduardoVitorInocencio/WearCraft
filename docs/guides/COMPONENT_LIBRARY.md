@@ -73,6 +73,8 @@ The components in `frontend/src/components/shared/` compose the UI controls abov
 
 The development examples provide English and Portuguese labels and light/dark/split surfaces. Product routes should supply translated strings from the relevant i18next namespace when composed in later phases. The static T-shirt illustration belongs to P04-T004; the viewport frame accepts it through `children`.
 
+P04-T004 supplies `StaticGarmentPlaceholder` as a temporary, noninteractive SVG child of `GarmentViewportFrame`. It shows a T-shirt front or back, accepts localized image and status labels, and uses fixed garment swatch tokens so app theme changes do not recolor the shirt. The development Playground has a dedicated P04-T004 entry. P05 may compose this same child in the studio shell; P06-T008 replaces it with the real viewport. The illustration is not a model preview or customization control.
+
 ## 3. Canonical Figma Component Contracts (`3:5`, `3:8`, `3:11`)
 
 The table below documents exact audited dimensions, composition, variants, and prop contracts from canonical Figma symbols to guide `P04` and `P05` implementation without deviating from approved design or MVP scope.

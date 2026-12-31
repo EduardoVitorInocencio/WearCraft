@@ -1,6 +1,6 @@
 # P03 — Design System & Component Playground
 
-Status: IN_PROGRESS | Owner: Antigravity | Milestone: P03 proposed; GitHub milestone not verified
+Status: DONE | Owner: Antigravity | Milestone: P03 proposed; GitHub milestone not verified
 
 ## Phase contract
 
@@ -26,4 +26,4 @@ Status: IN_PROGRESS | Owner: Antigravity | Milestone: P03 proposed; GitHub miles
 | [P03-T001](P03-T001.md) | Audit Figma and map design tokens | DONE | [P02-T004](../P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T004.md) | Antigravity | [#9](https://github.com/EduardoVitorInocencio/WearCraft/issues/9) |
 | [P03-T002](P03-T002.md) | Create temporary Component Playground (`/dev/components`) | DONE | [P03-T001](P03-T001.md) | Antigravity | [#79](https://github.com/EduardoVitorInocencio/WearCraft/issues/79) |
 | [P03-T003](P03-T003.md) | Build accessible shared controls | DONE | [P03-T002](P03-T002.md) | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
-| [P03-T004](P03-T004.md) | Establish locale and component documentation | IN_REVIEW | [P03-T003](P03-T003.md) | Antigravity | [#11](https://github.com/EduardoVitorInocencio/WearCraft/issues/11) |
+| [P03-T004](P03-T004.md) | Establish locale and component documentation | DONE | [P03-T003](P03-T003.md) | Antigravity | [#11](https://github.com/EduardoVitorInocencio/WearCraft/issues/11) |

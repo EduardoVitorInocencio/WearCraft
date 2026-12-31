@@ -9,18 +9,21 @@ import {
 export interface StudioLightingRigProps {
   readonly presetId?: LightingPresetId;
   readonly shadowsEnabled?: boolean;
+  readonly shadowMapSizeOverride?: number;
 }
 
 /**
- * R3F studio 3-point lighting rig + soft contact shadows (P06-T005, FR-STUDIO-001–002).
+ * R3F studio 3-point lighting rig + soft contact shadows (P06-T005 / P06-T007).
  * Preset changes alter viewport illumination only — never mutating garment or saved design state.
  */
 export function StudioLightingRig({
   presetId = DEFAULT_LIGHTING_PRESET_ID,
   shadowsEnabled = true,
+  shadowMapSizeOverride,
 }: StudioLightingRigProps) {
   const preset = getLightingPreset(presetId);
   const renderShadows = shadowsEnabled && preset.shadow.enabled;
+  const shadowMapSize = shadowMapSizeOverride ?? preset.shadow.mapSize;
 
   return (
     <>
@@ -33,8 +36,8 @@ export function StudioLightingRig({
         intensity={preset.keyLight.intensity}
         color={preset.keyLight.color}
         castShadow={renderShadows && Boolean(preset.keyLight.castShadow)}
-        shadow-mapSize-width={preset.shadow.mapSize}
-        shadow-mapSize-height={preset.shadow.mapSize}
+        shadow-mapSize-width={shadowMapSize}
+        shadow-mapSize-height={shadowMapSize}
         shadow-bias={preset.shadow.bias}
         shadow-camera-near={0.5}
         shadow-camera-far={12}

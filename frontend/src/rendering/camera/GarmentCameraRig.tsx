@@ -1,6 +1,7 @@
 import { OrbitControls } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import { useEffect, useRef, type ComponentRef } from 'react';
+import * as THREE from 'three';
 
 import {
   cameraStateToPosition,
@@ -50,6 +51,7 @@ export function GarmentCameraRig({ cameraState }: GarmentCameraRigProps) {
       maxDistance={MAX_CAMERA_DISTANCE}
       minPolarAngle={MIN_POLAR_RAD}
       maxPolarAngle={MAX_POLAR_RAD}
+      touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE }}
     />
   );
 }

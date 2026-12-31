@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wearcraft.local/contracts/schemas/design-configuration.schema.json",
+  "title": "DesignConfiguration",
+  "description": "Versioned serializable garment design configuration (schemaVersion 1.0).",
+  "type": "object",
+  "required": ["schemaVersion", "garmentId", "regions", "prints"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "garmentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regions": {
+      "type": "object",
+      "propertyNames": {
+        "enum": ["body", "collar", "sleeves"]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "materialId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "pattern": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "prints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  }
+}

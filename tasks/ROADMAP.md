@@ -2,7 +2,7 @@
 
 ID: WC-ROADMAP-001 | Version: 0.3.7 | Status: APPROVED | Updated: 2026-12-31
 
-P00, P01, P02, and P03 are DONE, P04 is IN_PROGRESS (`P04-T001` IN_REVIEW awaiting human approval), and the remaining phases (P05–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, UI primitive, locale parity, and Vitest suites exist for P01–P04-T001; domain component, feature, and E2E suites remain planned for P04-T002–P18.
+P00, P01, P02, and P03 are DONE, P04 is IN_PROGRESS (`P04-T001` DONE), and the remaining phases (P05–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, UI primitive, locale parity, and Vitest suites exist for P01–P04-T001; domain component, feature, and E2E suites remain planned for P04-T002–P18.
 
 ## Mandatory dependency order
 
@@ -12,7 +12,7 @@ No AI capability is available until its underlying manual customization operatio
 
 ## Backlog summary
 
-Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation. Current completion: **P00** (4/4 DONE), **P01** (4/4 DONE), **P02** (4/4 DONE: `P02-T001`–`P02-T004`), **P03** (4/4 DONE: `P03-T001`–`P03-T004`), **P04** (IN_PROGRESS: `P04-T001` IN_REVIEW). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; remaining phase blockers are tracked in `DEPENDENCIES.md`.
+Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation. Current completion: **P00** (4/4 DONE), **P01** (4/4 DONE), **P02** (4/4 DONE: `P02-T001`–`P02-T004`), **P03** (4/4 DONE: `P03-T001`–`P03-T004`), **P04** (IN_PROGRESS: `P04-T001` DONE). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; remaining phase blockers are tracked in `DEPENDENCIES.md`.
 
 | Phase | Tasks | Status | Phase file |
 | --- | ---: | --- | --- |
@@ -86,7 +86,7 @@ Objective/scope: implement WearCraft-specific UI primitives and domain component
 
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| [P04-T001](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T001.md) | Implement reusable UI primitives | IN_REVIEW | P03-T004 | Antigravity | [#80](https://github.com/EduardoVitorInocencio/WearCraft/issues/80) |
+| [P04-T001](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/P04-T001.md) | Implement reusable UI primitives | DONE | P03-T004 | Antigravity | [#80](https://github.com/EduardoVitorInocencio/WearCraft/issues/80) |
 | P04-T002 | Implement WearCraft-specific components | TODO | P04-T001 | Antigravity | [#81](https://github.com/EduardoVitorInocencio/WearCraft/issues/81) |
 | P04-T003 | Register components in `/dev/components` page | TODO | P04-T002 | Antigravity | [#82](https://github.com/EduardoVitorInocencio/WearCraft/issues/82) |
 | P04-T004 | Add static garment placeholder for shell building | TODO | P04-T002 | Antigravity | [#83](https://github.com/EduardoVitorInocencio/WearCraft/issues/83) |

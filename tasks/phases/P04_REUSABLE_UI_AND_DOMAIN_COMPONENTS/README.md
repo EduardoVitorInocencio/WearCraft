@@ -24,6 +24,6 @@ Status: IN_PROGRESS | Owner: Antigravity | Milestone: P04 proposed; GitHub miles
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
 | [P04-T001](P04-T001.md) | Implement reusable UI primitives | DONE | [P03-T004](../P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/P03-T004.md) | Antigravity | [#80](https://github.com/EduardoVitorInocencio/WearCraft/issues/80) |
-| [P04-T002](P04-T002.md) | Implement WearCraft-specific components | IN_PROGRESS | [P04-T001](P04-T001.md) | Antigravity | [#81](https://github.com/EduardoVitorInocencio/WearCraft/issues/81) |
+| [P04-T002](P04-T002.md) | Implement WearCraft-specific components | DONE | [P04-T001](P04-T001.md) | Antigravity | [#81](https://github.com/EduardoVitorInocencio/WearCraft/issues/81) (closed) |
 | [P04-T003](P04-T003.md) | Register components in `/dev/components` page | TODO | [P04-T002](P04-T002.md) | Antigravity | [#82](https://github.com/EduardoVitorInocencio/WearCraft/issues/82) |
 | [P04-T004](P04-T004.md) | Add static garment placeholder for shell building | TODO | [P04-T002](P04-T002.md) | Antigravity | [#83](https://github.com/EduardoVitorInocencio/WearCraft/issues/83) |

@@ -3,8 +3,10 @@ import { useTranslation } from 'react-i18next';
 
 import { MockAccountCard, PreferencesControls } from '../../features/account/index.ts';
 import {
+  CATALOG_PATTERN_ASSETS,
   ColorCustomizationPanel,
   MaterialCatalogPanel,
+  PatternsCustomizationPanel,
   PrintsCustomizationPanel,
   RegionSelectorPanel,
   resolveEffectiveRegionColors,
@@ -204,10 +206,16 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
   const textures = useStudioSessionStore((state) => state.textures);
   const prints = useStudioSessionStore((state) => state.prints);
   const uploadedPrintAssets = useStudioSessionStore((state) => state.uploadedPrintAssets);
+  const pattern = useStudioSessionStore((state) => state.pattern);
+  const uploadedPatternAssets = useStudioSessionStore((state) => state.uploadedPatternAssets);
   const applyPrintAction = useStudioSessionStore((state) => state.applyPrintAction);
   const allPrintAssets = useMemo(
     () => [...STARTER_PRINT_ASSETS, ...uploadedPrintAssets],
     [uploadedPrintAssets],
+  );
+  const allPatternAssets = useMemo(
+    () => [...CATALOG_PATTERN_ASSETS, ...uploadedPatternAssets],
+    [uploadedPatternAssets],
   );
   const activePrintId = useMemo(
     () =>
@@ -538,6 +546,8 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
                 regionMaterials={effectiveRegionMaterials}
                 regionPbr={effectiveRegionPbr}
                 regionTextures={textures}
+                pattern={pattern}
+                patternAssets={allPatternAssets}
                 prints={prints}
                 printAssets={allPrintAssets}
                 printPlacementActive={isPrintPlacementActive}
@@ -637,6 +647,8 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
                     onArmAssetId={setArmedPrintAssetId}
                     onOpenAssistant={() => selectPanel('assistant')}
                   />
+                ) : activePanel === 'patterns' ? (
+                  <PatternsCustomizationPanel onOpenAssistant={() => selectPanel('assistant')} />
                 ) : activePanel === 'preferences' ? (
                   <div className="flex flex-col gap-3">
                     <MockAccountCard compact />

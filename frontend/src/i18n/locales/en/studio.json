@@ -137,6 +137,28 @@
       "visible": "Visible",
       "remove": "Remove"
     },
+    "patternPanel": {
+      "catalogTitle": "Pattern catalog",
+      "catalog": {
+        "stripes": "Stripes",
+        "checker": "Checkerboard",
+        "polka": "Polka dots",
+        "chevron": "Chevron",
+        "botanical": "Botanical"
+      },
+      "uploadLabel": "Upload seamless pattern",
+      "uploadHint": "PNG, JPEG, or WebP up to 10 MB.",
+      "uploadErrorTitle": "Invalid pattern upload",
+      "applyUpload": "Apply pattern",
+      "replacePattern": "Replace pattern",
+      "createWithAi": "Create pattern with AI",
+      "repeatU": "Repeat U",
+      "repeatV": "Repeat V",
+      "scale": "Pattern scale",
+      "rotation": "Pattern rotation",
+      "remove": "Remove pattern",
+      "emptyHint": "Select a catalog pattern or upload an image to tile across the garment surface."
+    },
     "garmentLabel": "T-shirt {{angle}} view",
     "temporary": "Temporary preview",
     "replacement": "The 3D garment viewport replaces this preview in P06.",
@@ -179,7 +201,10 @@
         "title": "Prints",
         "summary": "Stamp a starter emblem, upload your own PNG/JPEG/WebP artwork, or ask the AI assistant to generate one."
       },
-      "patterns": { "title": "Patterns", "summary": "Pattern settings arrive in P07." },
+      "patterns": {
+        "title": "Patterns",
+        "summary": "Apply a seamless full-surface pattern with repeat, scale, and rotation while preserving fabric and decals."
+      },
       "lighting": {
         "title": "Lighting",
         "summary": "Choose a studio lighting preset or toggle contact shadows without altering design colors."

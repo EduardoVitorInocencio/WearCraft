@@ -137,6 +137,28 @@
       "visible": "Visível",
       "remove": "Remover"
     },
+    "patternPanel": {
+      "catalogTitle": "Catálogo de padrões",
+      "catalog": {
+        "stripes": "Listras",
+        "checker": "Xadrez",
+        "polka": "Poá",
+        "chevron": "Chevron",
+        "botanical": "Botânico"
+      },
+      "uploadLabel": "Enviar padrão contínuo",
+      "uploadHint": "PNG, JPEG ou WebP de até 10 MB.",
+      "uploadErrorTitle": "Erro no envio do padrão",
+      "applyUpload": "Aplicar padrão",
+      "replacePattern": "Substituir padrão",
+      "createWithAi": "Criar padrão com IA",
+      "repeatU": "Repetição U",
+      "repeatV": "Repetição V",
+      "scale": "Escala do padrão",
+      "rotation": "Rotação do padrão",
+      "remove": "Remover padrão",
+      "emptyHint": "Escolha um padrão do catálogo ou envie uma imagem para repetir por toda a superfície da peça."
+    },
     "garmentLabel": "Camiseta vista de {{angle}}",
     "temporary": "Prévia temporária",
     "replacement": "A visualização 3D substituirá esta prévia na P06.",
@@ -179,7 +201,10 @@
         "title": "Estampas",
         "summary": "Aplique um ícone pronto, envie sua imagem PNG/JPEG/WebP ou peça ao assistente de IA para criar uma."
       },
-      "patterns": { "title": "Padrões", "summary": "Os ajustes de padrões chegam na P07." },
+      "patterns": {
+        "title": "Padrões",
+        "summary": "Aplique um padrão contínuo em toda a superfície com repetição, escala e rotação preservando tecido e estampas."
+      },
       "lighting": {
         "title": "Iluminação",
         "summary": "Escolha um preset de iluminação de estúdio ou alterne as sombras de contato sem alterar as cores do design."

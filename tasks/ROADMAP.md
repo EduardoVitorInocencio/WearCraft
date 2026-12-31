@@ -2,7 +2,7 @@
 
 ID: WC-ROADMAP-001 | Version: 0.3.15 | Status: APPROVED | Updated: 2026-12-31
 
-P00, P01, P02, P03, and P04 are DONE (`P04-T001`–`P04-T004` approved), P05 is IN_PROGRESS (`P05-T001`–`P05-T003` DONE; `P05-T004` next), and the remaining phases (P06–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, UI primitive, locale parity, domain component, and Vitest suites exist for P01–P05-T003; later feature and E2E suites remain planned.
+P00, P01, P02, P03, P04, and P05 are DONE (`P05-T001`–`P05-T004` approved), and the remaining phases (P06–P18) are TODO. The phase scope is the named deliverable; future features in `SPEC.md` remain excluded. A phase is DONE only after tests, traceability, and human approval. Automated contract, storage, mode, scaffold, design token, playground, UI primitive, locale parity, domain component, and Vitest suites exist for P01–P05; later feature and E2E suites remain planned.
 
 ## Mandatory dependency order
 
@@ -12,7 +12,7 @@ No AI capability is available until its underlying manual customization operatio
 
 ## Backlog summary
 
-Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation. Current completion: **P00** (4/4 DONE), **P01** (4/4 DONE), **P02** (4/4 DONE: `P02-T001`–`P02-T004`), **P03** (4/4 DONE: `P03-T001`–`P03-T004`), **P04** (4/4 DONE: `P04-T001`–`P04-T004`); **P05** is IN_PROGRESS (`P05-T001`–`P05-T003` DONE). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; remaining phase blockers are tracked in `DEPENDENCIES.md`.
+Planning preserves three original P00 tasks and adds P00-T004 for Issue/capability reconciliation. Current completion: **P00** (4/4 DONE), **P01** (4/4 DONE), **P02** (4/4 DONE: `P02-T001`–`P02-T004`), **P03** (4/4 DONE: `P03-T001`–`P03-T004`), **P04** (4/4 DONE: `P04-T001`–`P04-T004`), **P05** (4/4 DONE: `P05-T001`–`P05-T004`). P07 is divided into internal milestones P07-A through P07-G. There are 47 canonical frontend tasks in P02–P09. Issue and milestone counts are tracked in `GITHUB_ISSUES.md`; remaining phase blockers are tracked in `DEPENDENCIES.md`.
 
 | Phase | Tasks | Status | Phase file |
 | --- | ---: | --- | --- |
@@ -21,7 +21,7 @@ Planning preserves three original P00 tasks and adds P00-T004 for Issue/capabili
 | P02 | 4 | DONE | [P02](phases/P02_FRONTEND_SETUP_AND_DEPENDENCIES/README.md) |
 | P03 | 4 | DONE | [P03](phases/P03_DESIGN_SYSTEM_AND_COMPONENT_PLAYGROUND/README.md) |
 | P04 | 4 | DONE | [P04](phases/P04_REUSABLE_UI_AND_DOMAIN_COMPONENTS/README.md) |
-| P05 | 4 | IN_PROGRESS | [P05](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/README.md) |
+| P05 | 4 | DONE | [P05](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/README.md) |
 | P06 | 8 | TODO | [P06](phases/P06_3D_RENDERING_ENGINE/README.md) |
 | P07 | 11 | TODO | [P07](phases/P07_GARMENT_CUSTOMIZATION_ENGINE_AND_DESIGN_ACTIONS/README.md) |
 | P08 | 8 | TODO | [P08](phases/P08_MOCK_AI_ASSISTANT_DESIGN_PERSISTENCE_AND_EXPORT/README.md) |
@@ -100,7 +100,7 @@ Objective/scope: compose main application screens with routes, responsive shell,
 | [P05-T001](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T001.md) | Implement routes and responsive shell | DONE | P04-T004 | Antigravity | [#12](https://github.com/EduardoVitorInocencio/WearCraft/issues/12) |
 | [P05-T002](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T002.md) | Build dock and contextual panel navigation | DONE | P05-T001 | Antigravity | [#13](https://github.com/EduardoVitorInocencio/WearCraft/issues/13) |
 | [P05-T003](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T003.md) | Add editor history and save controls | DONE | P05-T002 | Antigravity | [#14](https://github.com/EduardoVitorInocencio/WearCraft/issues/14) |
-| [P05-T004](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T004.md) | Create mock account and preferences surfaces | TODO | P05-T003 | Antigravity | [#15](https://github.com/EduardoVitorInocencio/WearCraft/issues/15) |
+| [P05-T004](phases/P05_APPLICATION_SHELL_AND_SCREEN_COMPOSITION/P05-T004.md) | Create mock account and preferences surfaces | DONE | P05-T003 | Antigravity | [#15](https://github.com/EduardoVitorInocencio/WearCraft/issues/15) |
 
 ## P06 — 3D Rendering Engine
 

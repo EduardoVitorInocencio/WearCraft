@@ -8,6 +8,7 @@ import {
   type GarmentRegistryRecord,
   type GarmentRegistryValidationResult,
 } from './garmentRegistryTypes.ts';
+import { disposeObject3DResources } from '../scene/resourceDisposal.ts';
 
 export type GarmentLoadErrorCode = 'ASSET_NOT_FOUND' | 'LOAD_FAILED' | 'INVALID_MODEL_STRUCTURE';
 
@@ -50,16 +51,6 @@ function cloneMaterialInstance(
     return material.map((item) => item.clone());
   }
   return material.clone();
-}
-
-function disposeMaterial(material: THREE.Material | THREE.Material[]): void {
-  if (Array.isArray(material)) {
-    for (const item of material) {
-      item.dispose();
-    }
-    return;
-  }
-  material.dispose();
 }
 
 /**
@@ -163,15 +154,8 @@ export function prepareGarmentScene(
   const boundingBox = new THREE.Box3().setFromObject(root);
 
   const dispose = (): void => {
-    for (const mat of ownedMaterials) {
-      disposeMaterial(mat);
-    }
+    disposeObject3DResources(clonedScene);
     ownedMaterials.clear();
-    clonedScene.traverse((node) => {
-      if (node instanceof THREE.Mesh) {
-        node.geometry.dispose();
-      }
-    });
   };
 
   return {

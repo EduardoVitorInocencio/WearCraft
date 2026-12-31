@@ -1,1 +1,46 @@
-{}
+{
+  "app": {
+    "name": "WearCraft",
+    "tagline": "Imagine. Design. Wear.",
+    "bootstrapSummary": "Frontend design system configured. Shared UI controls, design tokens, and bilingual locales are ready for P04–P05."
+  },
+  "actions": {
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "duplicate": "Duplicate",
+    "save": "Save",
+    "reset": "Reset",
+    "back": "Back"
+  },
+  "preferences": {
+    "theme": {
+      "label": "Appearance",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "locale": {
+      "label": "Language",
+      "en": "English (en)",
+      "ptBR": "Português (pt-BR)"
+    }
+  },
+  "dialog": {
+    "closeLabel": "Close dialog"
+  },
+  "colorPicker": {
+    "paletteLabel": "Preset color swatches",
+    "inputLabel": "HEX or RGB color",
+    "inputPlaceholder": "#153D32 or rgb(21, 61, 50)",
+    "nativePickerLabel": "Pick custom color visually",
+    "applyLabel": "Apply",
+    "customColorName": "Custom color",
+    "errors": {
+      "EMPTY": "Enter a HEX (#RRGGBB) or RGB (rgb(r, g, b)) color.",
+      "INVALID_FORMAT": "Use a valid HEX (#RGB / #RRGGBB) or RGB (rgb(r, g, b)) color.",
+      "OUT_OF_RANGE": "RGB channels must be whole numbers between 0 and 255."
+    }
+  }
+}

@@ -31,6 +31,7 @@ import {
   type PreparedGarmentModel,
 } from '../models/index.ts';
 import { GarmentSceneContent, type GarmentLoaderFn } from './GarmentSceneContent.tsx';
+import { resolveMobileRenderingProfile } from './mobileRenderingProfile.ts';
 import {
   classifySceneError,
   detectWebGLSupport,
@@ -111,9 +112,36 @@ export function GarmentSceneFacade({
   const contextLossCleanupRef = useRef<(() => void) | null>(null);
 
   const [reloadNonce, setReloadNonce] = useState(0);
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1280,
+  );
   const [isDocumentVisible, setIsDocumentVisible] = useState(
     () => typeof document === 'undefined' || document.visibilityState !== 'hidden',
   );
+
+  const mobileProfile = useMemo(() => {
+    const coarsePointer =
+      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        ? window.matchMedia('(pointer: coarse)').matches
+        : false;
+    const nav =
+      typeof navigator !== 'undefined'
+        ? (navigator as Navigator & { deviceMemory?: number })
+        : undefined;
+    return resolveMobileRenderingProfile({
+      viewportWidth,
+      coarsePointer,
+      deviceMemoryGb: nav?.deviceMemory,
+      hardwareConcurrency: nav?.hardwareConcurrency,
+    });
+  }, [viewportWidth]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
   const [diagnostic, setDiagnostic] = useState<SceneDiagnosticState>(() =>
     webglReport.supported
       ? { status: 'loading', progress: 0, message: `Loading ${record.modelAssetId}...` }
@@ -224,12 +252,13 @@ export function GarmentSceneFacade({
       onKeyDown={handleKeyDown}
       data-scene-status={diagnostic.status}
       data-scene-error-kind={diagnostic.errorKind}
+      data-viewport-tier={mobileProfile.tier}
       data-garment-id={record.id}
       data-camera-view={cameraState.view}
       data-lighting-preset={lightingPreset}
       className={
         className ??
-        'relative h-full min-h-[360px] w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+        'relative h-full min-h-[320px] w-full touch-none overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-[420px]'
       }
     >
       {webglReport.supported && diagnostic.status !== 'error' ? (
@@ -237,9 +266,13 @@ export function GarmentSceneFacade({
           <Canvas
             frameloop={isDocumentVisible ? 'demand' : 'never'}
             shadows={shadowsEnabled}
-            dpr={[1, 2]}
+            dpr={[mobileProfile.dprRange[0], mobileProfile.dprRange[1]]}
             camera={{ position: [0, 0, cameraState.distance], fov: 35, near: 0.1, far: 50 }}
-            gl={{ antialias: true, preserveDrawingBuffer: true }}
+            gl={{
+              antialias: mobileProfile.antialias,
+              preserveDrawingBuffer: true,
+              powerPreference: mobileProfile.powerPreference,
+            }}
             onCreated={({ gl }) => {
               const domElement = gl.domElement;
               canvasElementRef.current = domElement;
@@ -262,7 +295,11 @@ export function GarmentSceneFacade({
             }}
           >
             <GarmentCameraRig cameraState={cameraState} />
-            <StudioLightingRig presetId={lightingPreset} shadowsEnabled={shadowsEnabled} />
+            <StudioLightingRig
+              presetId={lightingPreset}
+              shadowsEnabled={shadowsEnabled}
+              shadowMapSizeOverride={mobileProfile.shadowMapSize}
+            />
             <GarmentSceneContent
               record={record}
               assetUrl={assetUrl}

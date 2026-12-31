@@ -51,7 +51,11 @@ export function App({ initialPathname, isDevBuild = import.meta.env.DEV }: AppPr
 
   const route = resolveAppRoute(pathname, import.meta.env.DEV && isDevBuild);
 
-  if (import.meta.env.DEV && LazyComponentPlayground && shouldRenderDevPlayground(pathname, isDevBuild)) {
+  if (
+    import.meta.env.DEV &&
+    LazyComponentPlayground &&
+    shouldRenderDevPlayground(pathname, isDevBuild)
+  ) {
     return (
       <Suspense
         fallback={
@@ -73,14 +77,34 @@ export function App({ initialPathname, isDevBuild = import.meta.env.DEV }: AppPr
     return (
       <main className="flex min-h-screen flex-col gap-4 bg-background p-4 text-foreground md:p-studio-edge">
         <h1 className="font-display text-2xl font-bold text-primary">
-          {route === 'designs' ? studioT('navigation.designsTitle') : studioT('navigation.notFound')}
+          {route === 'designs'
+            ? studioT('navigation.designsTitle')
+            : studioT('navigation.notFound')}
         </h1>
         {route === 'designs' ? (
           <p className="text-sm text-foreground-muted">{studioT('navigation.designsPending')}</p>
         ) : null}
         <nav className="flex flex-wrap gap-3" aria-label={t('app.name')}>
-          <a href="/" onClick={(event) => { event.preventDefault(); navigateTo('/'); }} className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-sm focus-visible:ring-2 focus-visible:ring-ring">{studioT('navigation.backHome')}</a>
-          <a href={STUDIO_PATH} onClick={(event) => { event.preventDefault(); navigateTo(STUDIO_PATH); }} className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-sm focus-visible:ring-2 focus-visible:ring-ring">{studioT('navigation.openStudio')}</a>
+          <a
+            href="/"
+            onClick={(event) => {
+              event.preventDefault();
+              navigateTo('/');
+            }}
+            className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-sm focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {studioT('navigation.backHome')}
+          </a>
+          <a
+            href={STUDIO_PATH}
+            onClick={(event) => {
+              event.preventDefault();
+              navigateTo(STUDIO_PATH);
+            }}
+            className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-sm focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {studioT('navigation.openStudio')}
+          </a>
         </nav>
       </main>
     );
@@ -101,8 +125,26 @@ export function App({ initialPathname, isDevBuild = import.meta.env.DEV }: AppPr
         })}
       </p>
       <nav className="flex flex-wrap gap-3" aria-label={t('app.name')}>
-        <a href={STUDIO_PATH} onClick={(event) => { event.preventDefault(); navigateTo(STUDIO_PATH); }} className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-sm font-semibold text-primary focus-visible:ring-2 focus-visible:ring-ring">{studioT('navigation.openStudio')}</a>
-        <a href={DESIGNS_PATH} onClick={(event) => { event.preventDefault(); navigateTo(DESIGNS_PATH); }} className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-sm font-semibold text-primary focus-visible:ring-2 focus-visible:ring-ring">{studioT('navigation.designsTitle')}</a>
+        <a
+          href={STUDIO_PATH}
+          onClick={(event) => {
+            event.preventDefault();
+            navigateTo(STUDIO_PATH);
+          }}
+          className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-sm font-semibold text-primary focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {studioT('navigation.openStudio')}
+        </a>
+        <a
+          href={DESIGNS_PATH}
+          onClick={(event) => {
+            event.preventDefault();
+            navigateTo(DESIGNS_PATH);
+          }}
+          className="inline-flex min-h-touch-target items-center rounded-control border border-border bg-surface px-4 text-sm font-semibold text-primary focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {studioT('navigation.designsTitle')}
+        </a>
       </nav>
       {import.meta.env.DEV && isDevBuild ? (
         <div className="mt-2">

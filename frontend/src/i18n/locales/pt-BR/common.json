@@ -2,7 +2,7 @@
   "app": {
     "name": "WearCraft",
     "tagline": "Imagine. Crie. Vista.",
-    "bootstrapSummary": "Design system do frontend configurado. Controles de UI compartilhados, tokens de design e idiomas bilíngues estão prontos para P04–P05."
+    "bootstrapSummary": "Abra o estúdio para visualizar o layout responsivo e a camiseta temporária."
   },
   "actions": {
     "apply": "Aplicar",

@@ -2,7 +2,7 @@
   "app": {
     "name": "WearCraft",
     "tagline": "Imagine. Design. Wear.",
-    "bootstrapSummary": "Frontend design system configured. Shared UI controls, design tokens, and bilingual locales are ready for P04–P05."
+    "bootstrapSummary": "Open the studio to preview the responsive layout and temporary T-shirt."
   },
   "actions": {
     "apply": "Apply",

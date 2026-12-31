@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -25,6 +25,13 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
   const [angle, setAngle] = useState<GarmentViewAngle>('front');
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(isMobileViewport);
+  const dockRef = useRef<HTMLDivElement>(null);
+  const inspectorRef = useRef<HTMLDivElement>(null);
+
+  const closeInspector = useCallback(() => {
+    setInspectorOpen(false);
+    dockRef.current?.querySelector('button')?.focus();
+  }, []);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(isMobileViewport());
@@ -34,12 +41,13 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
 
   useEffect(() => {
     if (!inspectorOpen) return;
+    inspectorRef.current?.querySelector('button')?.focus();
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setInspectorOpen(false);
+      if (event.key === 'Escape') closeInspector();
     };
     window.addEventListener('keydown', handleEscape);
     return () => window.removeEventListener('keydown', handleEscape);
-  }, [inspectorOpen]);
+  }, [closeInspector, inspectorOpen]);
 
   return (
     <main className="min-h-screen bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] text-foreground md:px-studio-edge md:py-studio-edge">
@@ -63,7 +71,7 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
         </header>
 
         <div className="relative flex min-h-0 flex-1 flex-col gap-3 md:flex-row md:items-stretch">
-          <div className="order-2 flex justify-center md:order-1 md:items-center">
+          <div ref={dockRef} className="order-2 flex justify-center md:order-1 md:items-center">
             <FloatingToolDock
               tools={[{ id: 'select', label: t('shell.inspectTool') }]}
               activeTool={inspectorOpen ? 'select' : null}
@@ -103,11 +111,12 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
               type="button"
               aria-label={t('shell.dismissInspector')}
               className="fixed inset-0 z-10 bg-foreground/30"
-              onClick={() => setInspectorOpen(false)}
+              onClick={closeInspector}
             />
           ) : null}
           {inspectorOpen ? (
             <div
+              ref={inspectorRef}
               className={
                 isMobile
                   ? 'fixed inset-x-0 bottom-0 z-20 px-4 pb-[env(safe-area-inset-bottom)]'
@@ -118,7 +127,7 @@ export function StudioShell({ onBackToDesigns }: StudioShellProps) {
                 activeTool="select"
                 title={t('shell.inspectorTitle')}
                 presentation={isMobile ? 'sheet' : 'floating'}
-                onClose={() => setInspectorOpen(false)}
+                onClose={closeInspector}
                 closeLabel={t('shell.closeInspector')}
                 className={isMobile ? 'max-w-none' : undefined}
               >

@@ -24,6 +24,6 @@ Status: IN_PROGRESS | Owner: Antigravity | Milestone: P03 proposed; GitHub miles
 | Task | Title | Status | Dependency | Responsible | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
 | [P03-T001](P03-T001.md) | Audit Figma and map design tokens | DONE | [P02-T004](../P02_FRONTEND_SETUP_AND_DEPENDENCIES/P02-T004.md) | Antigravity | [#9](https://github.com/EduardoVitorInocencio/WearCraft/issues/9) |
-| [P03-T002](P03-T002.md) | Create temporary Component Playground (`/dev/components`) | TODO | [P03-T001](P03-T001.md) | Antigravity | [#79](https://github.com/EduardoVitorInocencio/WearCraft/issues/79) |
+| [P03-T002](P03-T002.md) | Create temporary Component Playground (`/dev/components`) | IN_PROGRESS | [P03-T001](P03-T001.md) | Antigravity | [#79](https://github.com/EduardoVitorInocencio/WearCraft/issues/79) |
 | [P03-T003](P03-T003.md) | Build accessible shared controls | TODO | [P03-T002](P03-T002.md) | Antigravity | [#10](https://github.com/EduardoVitorInocencio/WearCraft/issues/10) |
 | [P03-T004](P03-T004.md) | Establish locale and component documentation | TODO | [P03-T003](P03-T003.md) | Antigravity | [#11](https://github.com/EduardoVitorInocencio/WearCraft/issues/11) |

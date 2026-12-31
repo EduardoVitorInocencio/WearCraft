@@ -1066,9 +1066,15 @@ paths:
     get:
       operationId: listGarments
       summary: Available garment catalog
+      description: |
+        Returns the list of available garments. Public endpoint; no
+        authentication required. Only the T-shirt is active in the MVP.
+        Linked to FR-GARMENT-001 (Select region).
+        MSW scenario: success (200), rate limited (429).
       security: []
       responses:
         '200': {description: Catalog, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Garment'}}}}}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
   /materials:
     get:
       operationId: listMaterials
@@ -1087,41 +1093,81 @@ paths:
     get:
       operationId: listDesigns
       summary: List owned designs
+      description: |
+        Returns the list of designs owned by the current user.
+        Authentication required. Linked to FR-DESIGN-002 (Manage designs).
+        MSW scenario: success (200), no session (401), rate limited (429).
       parameters:
         - {in: query, name: limit, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
       responses:
         '200': {description: Owned designs, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Design'}}}}}
         '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
     post:
       operationId: createDesign
       summary: Save owned design
+      description: |
+        Creates a new owned design. Authentication required. The
+        expectedRevision field is optional for creation. Linked to
+        FR-DESIGN-002 (Manage designs).
+        MSW scenario: success (201), validation error (400/422), no session
+        (401), rate limited (429).
       requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/DesignInput'}}}}
       responses:
         '201': {description: Created, content: {application/json: {schema: {$ref: '#/components/schemas/Design'}}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
   /designs/{id}:
     parameters:
       - {in: path, name: id, required: true, schema: {$ref: '#/components/schemas/Id'}}
     get:
       operationId: getDesign
       summary: Get owned design
+      description: |
+        Returns an owned design by ID. Authentication required. Foreign IDs
+        return 404 (non-disclosing). Linked to FR-DESIGN-002.
+        MSW scenario: success (200), not found (404), no session (401),
+        foreign design (403).
       responses:
         '200': {description: Design, content: {application/json: {schema: {$ref: '#/components/schemas/Design'}}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
     put:
       operationId: updateDesign
       summary: Update owned design at expected revision
+      description: |
+        Updates an owned design at the expected revision. Authentication
+        required. Revision mismatch returns 409. Linked to FR-DESIGN-002.
+        MSW scenario: success (200), validation error (400/422), not found
+        (404), conflict (409), no session (401), foreign design (403).
       requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/DesignInput'}}}}
       responses:
         '200': {description: Updated, content: {application/json: {schema: {$ref: '#/components/schemas/Design'}}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
         '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
     delete:
       operationId: deleteDesign
       summary: Delete owned design
+      description: |
+        Deletes an owned design. Authentication required. Deletion requires
+        confirmation in the UI. Linked to FR-DESIGN-002.
+        MSW scenario: success (204), not found (404), no session (401),
+        foreign design (403), conflict (409).
       responses:
         '204': {description: Deleted}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
   /assets:
     post:
       operationId: uploadAsset
@@ -1410,3 +1456,22 @@ paths:
         '422': {$ref: '#/components/responses/Unprocessable'}
         '429': {$ref: '#/components/responses/TooManyRequests'}
         '5xx': {description: Server failure, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+# --- Client-only operations (no server endpoints) ---
+#
+# The following operations are handled entirely on the client and do not
+# require server endpoints, per API_CONTRACT_SPEC.md:
+#
+# - Camera controls (rotate, zoom, front/back views, reset): View changes
+#   occur immediately without mutating saved design state. No server round
+#   trip required.
+# - Undo/redo: Operates on the serializable Zustand design store. History
+#   steps are recorded locally; no server endpoint required.
+# - Local PNG capture: Client-side screenshot capture from the Three.js
+#   canvas. No server endpoint required.
+# - Anonymous local save: Design configuration persisted to IndexedDB
+#   locally during frontend development. No server endpoint required;
+#   authenticated save happens via /designs POST/PUT after P11/P13.
+#
+# These operations are intentionally excluded from the OpenAPI contract to
+# maintain a clean boundary between client-only UI state and server-owned
+# resources.

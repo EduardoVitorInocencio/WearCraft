@@ -1,4 +1,5 @@
 export {
+  applyGarmentRegionColors,
   applyRegionSelectionHighlight,
   buildGarmentRegionCatalog,
   MVP_TSHIRT_REGION_IDS,

@@ -2,6 +2,7 @@ import { useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useState } from 'react';
 
 import {
+  applyGarmentRegionColors,
   applyRegionSelectionHighlight,
   GarmentLoadError,
   loadGarmentGlb,
@@ -21,6 +22,7 @@ export interface GarmentSceneContentProps {
   readonly record: GarmentRegistryRecord;
   readonly assetUrl?: string;
   readonly selectedRegion?: GarmentRegionId | null;
+  readonly regionColors?: Readonly<Partial<Record<GarmentRegionId, string>>>;
   readonly onSelectRegion?: (region: GarmentRegionId) => void;
   readonly loader?: GarmentLoaderFn;
   readonly onProgress?: (progress01: number) => void;
@@ -37,6 +39,7 @@ export function GarmentSceneContent({
   record,
   assetUrl,
   selectedRegion = null,
+  regionColors,
   onSelectRegion,
   loader = loadGarmentGlb,
   onProgress,
@@ -90,6 +93,12 @@ export function GarmentSceneContent({
       setModel(null);
     };
   }, [assetUrl, loader, onError, onLoaded, onProgress, record]);
+
+  useEffect(() => {
+    if (!model || !regionColors) return;
+    applyGarmentRegionColors(model, regionColors);
+    invalidate();
+  }, [invalidate, model, regionColors]);
 
   useEffect(() => {
     if (!model) return;

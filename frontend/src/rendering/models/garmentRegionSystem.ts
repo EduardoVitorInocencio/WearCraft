@@ -157,3 +157,39 @@ export function applyRegionSelectionHighlight(
 
   return { highlightedRegion, highlightedMeshCount };
 }
+
+/**
+ * Applies validated HEX colors per garment region to cloned region materials (`P07-T002`, `FR-COLOR-001`).
+ * Preserves unrelated PBR properties (roughness, metalness, maps, emissive) and never silently
+ * mutates another region when a target region is absent from `model.regionMaterials`.
+ */
+export function applyGarmentRegionColors(
+  model: PreparedGarmentModel,
+  regionColors: Readonly<Partial<Record<GarmentRegionId, string>>>,
+): readonly GarmentRegionId[] {
+  const updatedRegions: GarmentRegionId[] = [];
+
+  for (const regionId of MVP_TSHIRT_REGION_IDS) {
+    const hex = regionColors[regionId];
+    if (!hex) continue;
+    const materials = model.regionMaterials[regionId] ?? [];
+    if (materials.length === 0) continue;
+
+    let applied = false;
+    for (const material of materials) {
+      if (
+        material instanceof THREE.MeshStandardMaterial ||
+        material instanceof THREE.MeshPhysicalMaterial
+      ) {
+        material.color.set(hex);
+        material.needsUpdate = true;
+        applied = true;
+      }
+    }
+    if (applied) {
+      updatedRegions.push(regionId);
+    }
+  }
+
+  return updatedRegions;
+}

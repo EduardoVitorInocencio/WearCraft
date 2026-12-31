@@ -1,4 +1,13 @@
 export {
+  GarmentLoadError,
+  loadGarmentGlb,
+  prepareGarmentScene,
+  resolveModelAssetUrl,
+  type GarmentLoadErrorCode,
+  type LoadGarmentGlbOptions,
+  type PreparedGarmentModel,
+} from './glbLoader.ts';
+export {
   getActiveGarmentRecord,
   listActiveGarmentTypes,
   resolveGarmentRegion,

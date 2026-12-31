@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-ID: WC-TRACE-001 | Version: 0.4.0 | Status: APPROVED | Updated: 2026-12-29
+ID: WC-TRACE-001 | Version: 0.4.1 | Status: APPROVED | Updated: 2026-12-31
 
 All 20 MVP functional requirements map to planned tasks, candidate acceptance checks and tests. The specification baseline and all 18 ADRs are approved; five detailed decision documents remain PROPOSED pending their phase contracts or operational details. GitHub issue numbers come from confirmed creation/reuse; actual implementation commits and PRs are empty. Phase renumbering mapping is in `../tasks/ROADMAP.md` (P01 unchanged; P02 = Frontend Setup; P03 = Design System & Component Playground; P04 = Reusable UI & Domain Components; P05 = Application Shell; P06 = 3D Rendering; P07 = Garment Customization Engine & Design Actions with milestones P07-A…P07-G; P08 = Mock AI Assistant, Design Persistence & Export; P09 = Frontend Integration & Quality).
 
@@ -98,5 +98,11 @@ The contract reconciliation was completed in P01-T001:
 All contract examples, bounds, and error codes were added. The pending
 contract decision is resolved; no implementation infers or enables
 operations not in the approved contract.
+
+### P01-T003 typed client and MSW contract architecture (IN_REVIEW)
+
+- **Shared contract artifacts**: JSON Schema 2020-12 definitions in `contracts/schemas/` and canonical valid/invalid/error examples in `contracts/examples/`.
+- **Frontend contract boundary**: strict TypeScript types (`frontend/src/types/api.ts`), runtime contract validators (`frontend/src/mocks/handlers/contractValidator.ts`), JSON fixtures (`frontend/src/mocks/fixtures/`), pure route handlers + MSW v2 adapter bindings (`frontend/src/mocks/handlers/routes.ts`, `mswAdapter.ts`), and typed HTTP client (`frontend/src/services/apiClient.ts`).
+- **Contract verification evidence**: `frontend/tests/unit/contractValidator.test.ts` and `frontend/tests/integration/apiContract.test.ts` verify all 21 OpenAPI operations, all 25 discriminated `DesignAction` variants, ownership (non-disclosing 404), optimistic concurrency (409), upload guards (413/422), AI proposal confirmation/rejection/staleness, and error scenario preservation (18/18 passing via `node --test`; awaiting human approval before DONE).
 
 Nonfunctional requirements map through `NON_FUNCTIONAL_REQUIREMENTS.md`, `TESTING_SPEC.md` and relevant P09/P18 tasks. Development prerequisites map to P00/P01/P10/P18. The complete task and Issue mapping is in `../tasks/TASK_INDEX.md` and `../tasks/GITHUB_ISSUES.md`; repository-relative paths are not claimed to be published remotely.

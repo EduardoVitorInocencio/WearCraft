@@ -159,6 +159,24 @@
       "remove": "Remover padrão",
       "emptyHint": "Escolha um padrão do catálogo ou envie uma imagem para repetir por toda a superfície da peça."
     },
+    "resetPanel": {
+      "regionTargetLabel": "Região alvo",
+      "resetRegionTitle": "Redefinir região",
+      "resetRegionAction": "Redefinir {{region}}",
+      "resetPropertyTitle": "Redefinir propriedade individual",
+      "properties": {
+        "color": "Cor",
+        "material": "Material",
+        "pbr": "Acabamento PBR",
+        "texture": "Textura",
+        "pattern": "Padrão"
+      },
+      "fullResetTitle": "Redefinir design completo",
+      "fullResetAction": "Redefinir design completo",
+      "fullResetConfirmPrompt": "Restaurar todas as cores, materiais, texturas, estampas e padrões para o padrão? Você ainda poderá desfazer esta ação.",
+      "confirmFullReset": "Confirmar redefinição",
+      "cancelFullReset": "Cancelar"
+    },
     "garmentLabel": "Camiseta vista de {{angle}}",
     "temporary": "Prévia temporária",
     "replacement": "A visualização 3D substituirá esta prévia na P06.",
@@ -224,6 +242,10 @@
       "preferences": {
         "title": "Preferências",
         "summary": "Os controles de preferências chegam na P05-T004."
+      },
+      "reset": {
+        "title": "Redefinir",
+        "summary": "Redefina uma propriedade individual, uma região da peça ou o design completo. Todas as redefinições podem ser desfeitas."
       }
     }
   },

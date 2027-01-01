@@ -9,6 +9,7 @@ import {
   PatternsCustomizationPanel,
   PrintsCustomizationPanel,
   RegionSelectorPanel,
+  ResetCustomizationPanel,
   resolveEffectiveRegionColors,
   resolveEffectiveRegionMaterials,
   resolveEffectiveRegionPbr,
@@ -314,9 +315,7 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
   }, []);
 
   useEffect(() => {
-    const handleGlobalPerspectiveShortcut = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.key !== 'f' && event.key !== 'F') return;
+    const handleGlobalShortcuts = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (
         target &&
@@ -327,12 +326,30 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
       ) {
         return;
       }
+
+      if ((event.ctrlKey || event.metaKey) && !event.altKey) {
+        const lowerKey = event.key.toLowerCase();
+        if (lowerKey === 'z' && !event.shiftKey) {
+          event.preventDefault();
+          undo();
+          return;
+        }
+        if ((lowerKey === 'z' && event.shiftKey) || lowerKey === 'y') {
+          event.preventDefault();
+          redo();
+          return;
+        }
+        return;
+      }
+
+      if (event.altKey) return;
+      if (event.key !== 'f' && event.key !== 'F') return;
       event.preventDefault();
       handleCameraCommand({ type: 'reset' });
     };
-    window.addEventListener('keydown', handleGlobalPerspectiveShortcut);
-    return () => window.removeEventListener('keydown', handleGlobalPerspectiveShortcut);
-  }, [handleCameraCommand]);
+    window.addEventListener('keydown', handleGlobalShortcuts);
+    return () => window.removeEventListener('keydown', handleGlobalShortcuts);
+  }, [handleCameraCommand, redo, undo]);
 
   useEffect(() => {
     if (!activePanel) return;
@@ -370,6 +387,15 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
       >
         <span className="font-display text-sm font-bold">↷</span>
       </IconButton>
+      <Button
+        variant="ghost"
+        size="sm"
+        aria-pressed={activePanel === 'reset'}
+        onClick={() => selectPanel('reset')}
+        className="rounded-pill px-2.5 font-display text-xs font-bold"
+      >
+        {t('shell.panels.reset.title')}
+      </Button>
     </div>
   );
 
@@ -649,6 +675,16 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
                   />
                 ) : activePanel === 'patterns' ? (
                   <PatternsCustomizationPanel onOpenAssistant={() => selectPanel('assistant')} />
+                ) : activePanel === 'reset' ? (
+                  <ResetCustomizationPanel
+                    selectedRegion={
+                      selectedRegion === 'body' ||
+                      selectedRegion === 'collar' ||
+                      selectedRegion === 'sleeves'
+                        ? selectedRegion
+                        : null
+                    }
+                  />
                 ) : activePanel === 'preferences' ? (
                   <div className="flex flex-col gap-3">
                     <MockAccountCard compact />

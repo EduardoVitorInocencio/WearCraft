@@ -159,6 +159,24 @@
       "remove": "Remove pattern",
       "emptyHint": "Select a catalog pattern or upload an image to tile across the garment surface."
     },
+    "resetPanel": {
+      "regionTargetLabel": "Target region",
+      "resetRegionTitle": "Reset region",
+      "resetRegionAction": "Reset {{region}}",
+      "resetPropertyTitle": "Reset single property",
+      "properties": {
+        "color": "Color",
+        "material": "Material",
+        "pbr": "PBR finish",
+        "texture": "Texture",
+        "pattern": "Pattern"
+      },
+      "fullResetTitle": "Reset entire design",
+      "fullResetAction": "Reset entire design",
+      "fullResetConfirmPrompt": "Restore all colors, materials, textures, prints, and patterns to default? You can still undo this step.",
+      "confirmFullReset": "Confirm reset",
+      "cancelFullReset": "Cancel"
+    },
     "garmentLabel": "T-shirt {{angle}} view",
     "temporary": "Temporary preview",
     "replacement": "The 3D garment viewport replaces this preview in P06.",
@@ -224,6 +242,10 @@
       "preferences": {
         "title": "Preferences",
         "summary": "Preferences controls arrive in P05-T004."
+      },
+      "reset": {
+        "title": "Reset",
+        "summary": "Reset an individual property, a garment region, or the entire design. All reset actions can be undone."
       }
     }
   },

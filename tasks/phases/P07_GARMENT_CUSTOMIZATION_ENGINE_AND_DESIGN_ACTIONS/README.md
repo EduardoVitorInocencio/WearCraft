@@ -1,6 +1,6 @@
 # P07 — Garment Customization Engine & Design Actions
 
-Status: IN_PROGRESS | Owner: Antigravity | Milestone: P07 proposed; GitHub milestone not verified
+Status: DONE | Owner: Antigravity | Milestone: P07 proposed; GitHub milestone not verified
 
 ## Phase contract
 
@@ -41,7 +41,7 @@ Status: IN_PROGRESS | Owner: Antigravity | Milestone: P07 proposed; GitHub miles
 | [P07-T008](P07-F_DESIGN_ACTION_EXECUTOR_AND_CAPABILITY_CONTRACTS/P07-T008.md) | Implement and validate the centralized design action executor | P07-F | DONE | [P07-T007](P07-E_SURFACE_PATTERNS/P07-T007.md) | Antigravity | [#20](https://github.com/EduardoVitorInocencio/WearCraft/issues/20) (closed) |
 | [P07-T009](P07-F_DESIGN_ACTION_EXECUTOR_AND_CAPABILITY_CONTRACTS/P07-T009.md) | Define the complete design action registry and capability contracts | P07-F | DONE | [P07-T008](P07-F_DESIGN_ACTION_EXECUTOR_AND_CAPABILITY_CONTRACTS/P07-T008.md) | Antigravity | [#90](https://github.com/EduardoVitorInocencio/WearCraft/issues/90) (closed) |
 | [P07-T010](P07-G_UNDO_REDO_AND_VALIDATION/P07-T010.md) | Implement undo, redo, and design reset | P07-G | DONE | [P07-T008](P07-F_DESIGN_ACTION_EXECUTOR_AND_CAPABILITY_CONTRACTS/P07-T008.md) | Antigravity | [#91](https://github.com/EduardoVitorInocencio/WearCraft/issues/91) (closed) |
-| [P07-T011](P07-G_UNDO_REDO_AND_VALIDATION/P07-T011.md) | Implement validation rules and error handling | P07-G | TODO | [P07-T010](P07-G_UNDO_REDO_AND_VALIDATION/P07-T010.md) | Antigravity | [#92](https://github.com/EduardoVitorInocencio/WearCraft/issues/92) |
+| [P07-T011](P07-G_UNDO_REDO_AND_VALIDATION/P07-T011.md) | Implement validation rules and error handling | P07-G | DONE | [P07-T010](P07-G_UNDO_REDO_AND_VALIDATION/P07-T010.md) | Antigravity | [#92](https://github.com/EduardoVitorInocencio/WearCraft/issues/92) (closed) |
 
 ## Capability availability rule
 

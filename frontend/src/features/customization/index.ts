@@ -109,6 +109,10 @@ export {
 } from './PrintsCustomizationPanel.tsx';
 export { RegionSelectorPanel, type RegionSelectorPanelProps } from './RegionSelectorPanel.tsx';
 export {
+  ResetCustomizationPanel,
+  type ResetCustomizationPanelProps,
+} from './ResetCustomizationPanel.tsx';
+export {
   DEFAULT_PHYSICAL_TEXTURE_ASSET_IDS,
   executeTextureAction,
   getPhysicalTextureAsset,

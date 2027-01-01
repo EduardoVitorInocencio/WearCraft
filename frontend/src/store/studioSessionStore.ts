@@ -47,6 +47,7 @@ import {
   type TextureActionExecutionResult,
 } from '../features/customization/textureCustomization.ts';
 import type {
+  ApiErrorEnvelope,
   GarmentRegionId as ApiGarmentRegionId,
   ResettableProperty,
   SetMaterialPropertiesAction,
@@ -99,6 +100,7 @@ export interface StudioSessionState {
   readonly historyPast: readonly DesignHistorySnapshot[];
   readonly historyFuture: readonly DesignHistorySnapshot[];
   readonly lastAction: ExecutedActionAudit | null;
+  readonly lastError: ApiErrorEnvelope | null;
 }
 
 export interface StudioSessionActions {
@@ -172,6 +174,7 @@ export interface StudioSessionActions {
   readonly saveDesign: () => void;
   readonly markSaveError: () => void;
   readonly discardUnsavedChanges: () => void;
+  readonly clearLastError: () => void;
   readonly reset: () => void;
 }
 
@@ -233,6 +236,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
   historyPast: [],
   historyFuture: [],
   lastAction: null,
+  lastError: null,
 
   recordStubEdit: () =>
     set((state) => {
@@ -252,6 +256,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
     const snapshot = captureSnapshot(current);
     const result = executeDesignAction(snapshot, action, buildExecutionContext(current, context));
     if (!result.ok) {
+      set({ lastError: result.errorEnvelope });
       return result;
     }
 
@@ -277,6 +282,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
         source: result.source,
         revision: nextRevision,
       },
+      lastError: null,
     });
     return result;
   },
@@ -290,6 +296,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       buildExecutionContext(current, context),
     );
     if (!result.ok) {
+      set({ lastError: result.errorEnvelope });
       return result;
     }
 
@@ -315,6 +322,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
         source: result.source,
         revision: nextRevision,
       },
+      lastError: null,
     });
     return result;
   },
@@ -627,9 +635,12 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       pattern: INITIAL_GARMENT_PATTERN,
       uploadedPatternAssets: [],
       lastAction: null,
+      lastError: null,
       isDirty: false,
       saveStatus: 'saved',
     })),
+
+  clearLastError: () => set({ lastError: null }),
 
   reset: () => {
     set(store.getInitialState());

@@ -42,6 +42,7 @@ import {
 import {
   PRINT_POSITIONS,
   RESETTABLE_PROPERTIES,
+  type ApiErrorEnvelope,
   type DesignAction,
   type GarmentRegionId,
   type PrintPosition,
@@ -52,6 +53,7 @@ import {
   type SetMaterialPropertiesAction,
 } from '../types/api.ts';
 import { validateActionAgainstRegistry } from './designActionRegistry.ts';
+import { buildApiErrorEnvelope } from './designActionValidation.ts';
 
 export type DesignActionSource = 'manual' | 'ai';
 
@@ -127,6 +129,7 @@ export type DesignActionExecutionResult =
       readonly state: DesignStateSnapshot;
       readonly code: DesignActionErrorCode;
       readonly message: string;
+      readonly errorEnvelope: ApiErrorEnvelope;
       readonly actionType?: string;
       readonly source: DesignActionSource;
       readonly failedIndex?: number;
@@ -146,10 +149,34 @@ export type DesignActionBatchExecutionResult =
       readonly state: DesignStateSnapshot;
       readonly code: DesignActionErrorCode;
       readonly message: string;
+      readonly errorEnvelope: ApiErrorEnvelope;
       readonly actionType?: string;
       readonly source: DesignActionSource;
       readonly failedIndex: number;
     };
+
+function failSingle(
+  state: DesignStateSnapshot,
+  code: DesignActionErrorCode,
+  message: string,
+  source: DesignActionSource,
+  actionType?: string,
+  details?: Record<string, unknown>,
+): Extract<DesignActionExecutionResult, { readonly ok: false }> {
+  return {
+    ok: false,
+    state,
+    code,
+    message,
+    errorEnvelope: buildApiErrorEnvelope(
+      code === 'CONFLICT' ? 'REVISION_CONFLICT' : code,
+      message,
+      { ...(actionType ? { actionType } : {}), source, ...details },
+    ),
+    actionType,
+    source,
+  };
+}
 
 function removeRegionTextures(
   textures: GarmentTexturesState,
@@ -196,36 +223,28 @@ export function executeDesignAction(
     context.currentRevision !== undefined &&
     context.expectedRevision !== context.currentRevision
   ) {
-    return {
-      ok: false,
-      state: snapshot,
-      code: 'CONFLICT',
-      message: `Stale design revision: expected ${context.expectedRevision}, current is ${context.currentRevision}.`,
-      actionType: typeof action?.type === 'string' ? action.type : undefined,
+    return failSingle(
+      snapshot,
+      'CONFLICT',
+      `Stale design revision: expected ${context.expectedRevision}, current is ${context.currentRevision}.`,
       source,
-    };
+      typeof action?.type === 'string' ? action.type : undefined,
+      { expectedRevision: context.expectedRevision, currentRevision: context.currentRevision },
+    );
   }
 
   if (!action || typeof action !== 'object' || typeof action.type !== 'string') {
-    return {
-      ok: false,
-      state: snapshot,
-      code: 'VALIDATION_ERROR',
-      message: 'Design action must be a valid object with a string "type" discriminator.',
+    return failSingle(
+      snapshot,
+      'VALIDATION_ERROR',
+      'Design action must be a valid object with a string "type" discriminator.',
       source,
-    };
+    );
   }
 
   const registryCheck = validateActionAgainstRegistry(action.type, source);
   if (!registryCheck.ok) {
-    return {
-      ok: false,
-      state: snapshot,
-      code: registryCheck.code,
-      message: registryCheck.message,
-      actionType: action.type,
-      source,
-    };
+    return failSingle(snapshot, registryCheck.code, registryCheck.message, source, action.type);
   }
 
   const supportedRegions = context.supportedRegions ?? COLOR_CUSTOMIZATION_REGIONS;
@@ -242,14 +261,7 @@ export function executeDesignAction(
     case 'reset_color': {
       const res = executeColorAction(snapshot.colors, action, supportedRegions);
       if (!res.ok) {
-        return {
-          ok: false,
-          state: snapshot,
-          code: res.code,
-          message: res.message,
-          actionType: action.type,
-          source,
-        };
+        return failSingle(snapshot, res.code, res.message, source, action.type);
       }
       return {
         ok: true,
@@ -265,14 +277,7 @@ export function executeDesignAction(
       const materialRegions = context.supportedRegions ?? MATERIAL_CUSTOMIZATION_REGIONS;
       const res = executeMaterialAction(snapshot.materials, action, materialRegions);
       if (!res.ok) {
-        return {
-          ok: false,
-          state: snapshot,
-          code: res.code,
-          message: res.message,
-          actionType: action.type,
-          source,
-        };
+        return failSingle(snapshot, res.code, res.message, source, action.type);
       }
       const nextPbrOverrides =
         action.type === 'reset_material'
@@ -297,14 +302,7 @@ export function executeDesignAction(
         materialRegions,
       );
       if (!res.ok) {
-        return {
-          ok: false,
-          state: snapshot,
-          code: res.code,
-          message: res.message,
-          actionType: action.type,
-          source,
-        };
+        return failSingle(snapshot, res.code, res.message, source, action.type);
       }
       return {
         ok: true,
@@ -328,14 +326,7 @@ export function executeDesignAction(
         availableTextureAssetIds,
       );
       if (!res.ok) {
-        return {
-          ok: false,
-          state: snapshot,
-          code: res.code,
-          message: res.message,
-          actionType: action.type,
-          source,
-        };
+        return failSingle(snapshot, res.code, res.message, source, action.type);
       }
       return {
         ok: true,
@@ -360,14 +351,7 @@ export function executeDesignAction(
         supportedPrintPositions,
       );
       if (!res.ok) {
-        return {
-          ok: false,
-          state: snapshot,
-          code: res.code,
-          message: res.message,
-          actionType: action.type,
-          source,
-        };
+        return failSingle(snapshot, res.code, res.message, source, action.type);
       }
       return {
         ok: true,
@@ -386,14 +370,7 @@ export function executeDesignAction(
     case 'remove_pattern': {
       const res = executePatternAction(snapshot.pattern, action, availablePatternAssetIds);
       if (!res.ok) {
-        return {
-          ok: false,
-          state: snapshot,
-          code: res.code,
-          message: res.message,
-          actionType: action.type,
-          source,
-        };
+        return failSingle(snapshot, res.code, res.message, source, action.type);
       }
       return {
         ok: true,
@@ -416,14 +393,13 @@ export function executeDesignAction(
 
     case 'reset_region': {
       if (!isSupportedRegion(action.region, supportedRegions)) {
-        return {
-          ok: false,
-          state: snapshot,
-          code: 'UNSUPPORTED_REGION',
-          message: `Region "${String(action.region)}" is not supported on the active garment.`,
-          actionType: 'reset_region',
+        return failSingle(
+          snapshot,
+          'UNSUPPORTED_REGION',
+          `Region "${String(action.region)}" is not supported on the active garment.`,
           source,
-        };
+          'reset_region',
+        );
       }
       const colorRes = executeColorAction(
         snapshot.colors,
@@ -454,24 +430,22 @@ export function executeDesignAction(
 
     case 'reset_property': {
       if (!isSupportedRegion(action.region, supportedRegions)) {
-        return {
-          ok: false,
-          state: snapshot,
-          code: 'UNSUPPORTED_REGION',
-          message: `Region "${String(action.region)}" is not supported on the active garment.`,
-          actionType: 'reset_property',
+        return failSingle(
+          snapshot,
+          'UNSUPPORTED_REGION',
+          `Region "${String(action.region)}" is not supported on the active garment.`,
           source,
-        };
+          'reset_property',
+        );
       }
       if (!isResettableProperty(action.property)) {
-        return {
-          ok: false,
-          state: snapshot,
-          code: 'VALIDATION_ERROR',
-          message: `Property "${String(action.property)}" is not a supported resettable property.`,
-          actionType: 'reset_property',
+        return failSingle(
+          snapshot,
+          'VALIDATION_ERROR',
+          `Property "${String(action.property)}" is not a supported resettable property.`,
           source,
-        };
+          'reset_property',
+        );
       }
 
       if (action.property === 'color') {
@@ -530,6 +504,16 @@ export function executeDesignAction(
         };
       }
 
+      if (action.property === 'print') {
+        return {
+          ok: true,
+          state: { ...snapshot, prints: [] },
+          actionType: 'reset_property',
+          source,
+          changedLayers: ['prints'],
+        };
+      }
+
       // property === 'pattern'
       return {
         ok: true,
@@ -542,14 +526,13 @@ export function executeDesignAction(
 
     default: {
       const unknownType = (action as { readonly type?: unknown }).type;
-      return {
-        ok: false,
-        state: snapshot,
-        code: 'UNSUPPORTED_OPERATION',
-        message: `Action type "${String(unknownType)}" is not a supported design action.`,
-        actionType: typeof unknownType === 'string' ? unknownType : undefined,
+      return failSingle(
+        snapshot,
+        'UNSUPPORTED_OPERATION',
+        `Action type "${String(unknownType)}" is not a supported design action.`,
         source,
-      };
+        typeof unknownType === 'string' ? unknownType : undefined,
+      );
     }
   }
 }
@@ -571,22 +554,30 @@ export function executeDesignActionBatch(
     context.currentRevision !== undefined &&
     context.expectedRevision !== context.currentRevision
   ) {
+    const message = `Stale design revision: expected ${context.expectedRevision}, current is ${context.currentRevision}.`;
     return {
       ok: false,
       state: snapshot,
       code: 'CONFLICT',
-      message: `Stale design revision: expected ${context.expectedRevision}, current is ${context.currentRevision}.`,
+      message,
+      errorEnvelope: buildApiErrorEnvelope('REVISION_CONFLICT', message, {
+        source,
+        expectedRevision: context.expectedRevision,
+        currentRevision: context.currentRevision,
+      }),
       source,
       failedIndex: 0,
     };
   }
 
   if (!Array.isArray(actions) || actions.length === 0) {
+    const message = 'Action batch must contain at least one design action.';
     return {
       ok: false,
       state: snapshot,
       code: 'VALIDATION_ERROR',
-      message: 'Action batch must contain at least one design action.',
+      message,
+      errorEnvelope: buildApiErrorEnvelope('VALIDATION_ERROR', message, { source }),
       source,
       failedIndex: 0,
     };
@@ -611,6 +602,7 @@ export function executeDesignActionBatch(
         state: snapshot,
         code: stepResult.code,
         message: stepResult.message,
+        errorEnvelope: stepResult.errorEnvelope,
         actionType: stepResult.actionType,
         source,
         failedIndex: i,

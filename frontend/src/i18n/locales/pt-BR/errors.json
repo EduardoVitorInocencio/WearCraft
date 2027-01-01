@@ -1,1 +1,24 @@
-{}
+{
+  "dismiss": "Fechar",
+  "actionFailedTitle": "Não foi possível aplicar a ação",
+  "codes": {
+    "BAD_REQUEST": "Não foi possível processar a solicitação.",
+    "UNAUTHORIZED": "Faça login para continuar.",
+    "FORBIDDEN": "Você não tem permissão para esta ação.",
+    "NOT_FOUND": "O item solicitado não foi encontrado.",
+    "REVISION_CONFLICT": "O design foi alterado antes de esta ação ser aplicada.",
+    "CONFLICT": "Um conflito impediu esta atualização.",
+    "PAYLOAD_TOO_LARGE": "O arquivo selecionado excede o tamanho máximo permitido.",
+    "VALIDATION_ERROR": "Um ou mais parâmetros são inválidos. Seu design não foi alterado.",
+    "INVALID_ACTION_TYPE": "O tipo de ação solicitado é inválido.",
+    "UNSUPPORTED_REGION": "Esta região da peça não é suportada na camiseta atual.",
+    "INVALID_MATERIAL_ID": "O material de tecido selecionado não existe no catálogo.",
+    "INVALID_ASSET_ID": "A imagem ou textura referenciada não está disponível.",
+    "VALUE_OUT_OF_RANGE": "Um valor numérico está fora do intervalo permitido.",
+    "UNSUPPORTED_OPERATION": "Esta operação não é suportada neste contexto.",
+    "AI_INTERPRETATION_FAILED": "O assistente não conseguiu interpretar esse pedido.",
+    "RATE_LIMITED": "Muitas solicitações. Aguarde um instante.",
+    "IMAGE_GENERATION_FAILED": "Falha ao gerar imagem. Tente novamente.",
+    "INTERNAL_ERROR": "Ocorreu um erro inesperado."
+  }
+}

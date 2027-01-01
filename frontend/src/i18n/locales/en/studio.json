@@ -169,6 +169,7 @@
         "material": "Material",
         "pbr": "PBR finish",
         "texture": "Texture",
+        "print": "Prints",
         "pattern": "Pattern"
       },
       "fullResetTitle": "Reset entire design",

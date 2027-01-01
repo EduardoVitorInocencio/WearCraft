@@ -31,7 +31,7 @@ import {
   type LightingPresetId,
   type SurfacePrintHit,
 } from '../../rendering/index.ts';
-import { useStudioSessionStore } from '../../store/index.ts';
+import { getErrorTranslationKey, useStudioSessionStore } from '../../store/index.ts';
 import {
   AIAssistantTrigger,
   ContextualInspector,
@@ -40,7 +40,13 @@ import {
   UnsavedChangesDialog,
   type StudioPanelId,
 } from '../shared/index.ts';
-import { Button, IconButton, ToggleSwitch, type PanelSheetState } from '../ui/index.ts';
+import {
+  Button,
+  IconButton,
+  StatusBanner,
+  ToggleSwitch,
+  type PanelSheetState,
+} from '../ui/index.ts';
 import { isDockPanel, SHELL_DOCK_TOOLS } from './studioPanelNavigation.ts';
 
 const MOBILE_BREAKPOINT = 768;
@@ -160,7 +166,7 @@ function PanelHeaderIcon({ id }: { readonly id: StudioPanelId }) {
  * - Mobile 390×844 (`13:707`, `18:9399`, `18:9400`)
  */
 export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProps) {
-  const { t } = useTranslation('studio');
+  const { t } = useTranslation(['studio', 'errors']);
   const inspectorRegionId = useId();
   const garmentRecord = getActiveGarmentRecord('tshirt');
   const regionCatalog = useMemo(() => buildGarmentRegionCatalog(garmentRecord), [garmentRecord]);
@@ -268,6 +274,8 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
   const redo = useStudioSessionStore((state) => state.redo);
   const saveDesign = useStudioSessionStore((state) => state.saveDesign);
   const discardUnsavedChanges = useStudioSessionStore((state) => state.discardUnsavedChanges);
+  const lastError = useStudioSessionStore((state) => state.lastError);
+  const clearLastError = useStudioSessionStore((state) => state.clearLastError);
 
   const canUndo = undoCount > 0;
   const canRedo = redoCount > 0;
@@ -511,6 +519,23 @@ export function StudioShell({ onBackToDesigns, sceneOverrides }: StudioShellProp
               {saveButton}
             </div>
           </div>
+        ) : null}
+
+        {/* Action validation error feedback banner (P07-T011) */}
+        {lastError ? (
+          <StatusBanner
+            tone="error"
+            title={t('actionFailedTitle', { ns: 'errors' })}
+            description={t(getErrorTranslationKey(lastError.error.code), {
+              ns: 'errors',
+              defaultValue: lastError.error.message,
+            })}
+            action={
+              <Button size="sm" variant="ghost" onClick={clearLastError}>
+                {t('dismiss', { ns: 'errors' })}
+              </Button>
+            }
+          />
         ) : null}
 
         {/* Workspace — Figma Desktop 18:11881 / Mobile 18:18683 */}

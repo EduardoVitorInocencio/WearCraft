@@ -169,6 +169,7 @@
         "material": "Material",
         "pbr": "Acabamento PBR",
         "texture": "Textura",
+        "print": "Estampas",
         "pattern": "Padrão"
       },
       "fullResetTitle": "Redefinir design completo",

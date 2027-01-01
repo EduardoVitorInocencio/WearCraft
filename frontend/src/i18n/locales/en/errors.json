@@ -1,1 +1,24 @@
-{}
+{
+  "dismiss": "Dismiss",
+  "actionFailedTitle": "Action could not be applied",
+  "codes": {
+    "BAD_REQUEST": "The request could not be processed.",
+    "UNAUTHORIZED": "Sign in to continue.",
+    "FORBIDDEN": "You do not have permission for this action.",
+    "NOT_FOUND": "The requested item could not be found.",
+    "REVISION_CONFLICT": "The design changed before this action could be applied.",
+    "CONFLICT": "A conflict prevented this update.",
+    "PAYLOAD_TOO_LARGE": "The selected file exceeds the maximum allowed size.",
+    "VALIDATION_ERROR": "One or more parameters are invalid. Your design was not modified.",
+    "INVALID_ACTION_TYPE": "The requested action type is invalid.",
+    "UNSUPPORTED_REGION": "This garment region is not supported on the current T-shirt.",
+    "INVALID_MATERIAL_ID": "The selected fabric material is not in the catalog.",
+    "INVALID_ASSET_ID": "The referenced image or texture asset is not available.",
+    "VALUE_OUT_OF_RANGE": "A numeric value is outside its supported range.",
+    "UNSUPPORTED_OPERATION": "This operation is not supported in this context.",
+    "AI_INTERPRETATION_FAILED": "The assistant could not interpret that request.",
+    "RATE_LIMITED": "Too many requests. Please wait a moment.",
+    "IMAGE_GENERATION_FAILED": "Image generation failed. Please try again.",
+    "INTERNAL_ERROR": "An unexpected error occurred."
+  }
+}

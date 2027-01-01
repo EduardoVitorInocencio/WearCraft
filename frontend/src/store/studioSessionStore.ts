@@ -48,6 +48,7 @@ import {
 } from '../features/customization/textureCustomization.ts';
 import type {
   GarmentRegionId as ApiGarmentRegionId,
+  ResettableProperty,
   SetMaterialPropertiesAction,
 } from '../types/api.ts';
 import {
@@ -62,6 +63,13 @@ import {
 } from './designActionExecutor.ts';
 
 export type StudioSaveStatus = 'saved' | 'unsaved' | 'saving' | 'error';
+
+/**
+ * Bounded undo history depth (`P07-T010`, `FR-DESIGN-001`).
+ * Prevents unbounded memory growth during long editing sessions while keeping recent
+ * manual and approved AI edits deterministically reversible.
+ */
+export const MAX_DESIGN_HISTORY_DEPTH = 50;
 
 export type DesignHistorySnapshot = DesignStateSnapshot;
 
@@ -151,6 +159,15 @@ export interface StudioSessionActions {
   readonly cleanupOrphanPatternAssets: () => readonly string[];
   readonly undo: () => void;
   readonly redo: () => void;
+  /** UI-only full design reset routed through the centralized executor (undoable). */
+  readonly resetDesign: () => DesignActionExecutionResult;
+  /** UI-only single-region reset routed through the centralized executor (undoable). */
+  readonly resetRegion: (region: ApiGarmentRegionId) => DesignActionExecutionResult;
+  /** UI-only single-property reset routed through the centralized executor (undoable). */
+  readonly resetProperty: (
+    region: ApiGarmentRegionId,
+    property: ResettableProperty,
+  ) => DesignActionExecutionResult;
   /** Stub save transition until P08-T006 connects IndexedDB persistence. */
   readonly saveDesign: () => void;
   readonly markSaveError: () => void;
@@ -240,6 +257,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
 
     const nextRevision = current.revision + 1;
     const isDirty = nextRevision !== current.savedRevision;
+    const nextPast = [...current.historyPast, snapshot].slice(-MAX_DESIGN_HISTORY_DEPTH);
     set({
       colors: result.state.colors,
       materials: result.state.materials,
@@ -247,10 +265,10 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       textures: result.state.textures,
       prints: result.state.prints,
       pattern: result.state.pattern,
-      historyPast: [...current.historyPast, snapshot],
+      historyPast: nextPast,
       historyFuture: [],
       revision: nextRevision,
-      undoCount: current.undoCount + 1,
+      undoCount: Math.min(current.undoCount + 1, MAX_DESIGN_HISTORY_DEPTH),
       redoCount: 0,
       isDirty,
       saveStatus: isDirty ? 'unsaved' : 'saved',
@@ -277,6 +295,7 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
 
     const nextRevision = current.revision + 1;
     const isDirty = nextRevision !== current.savedRevision;
+    const nextPast = [...current.historyPast, snapshot].slice(-MAX_DESIGN_HISTORY_DEPTH);
     set({
       colors: result.state.colors,
       materials: result.state.materials,
@@ -284,10 +303,10 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
       textures: result.state.textures,
       prints: result.state.prints,
       pattern: result.state.pattern,
-      historyPast: [...current.historyPast, snapshot],
+      historyPast: nextPast,
       historyFuture: [],
       revision: nextRevision,
-      undoCount: current.undoCount + 1,
+      undoCount: Math.min(current.undoCount + 1, MAX_DESIGN_HISTORY_DEPTH),
       redoCount: 0,
       isDirty,
       saveStatus: isDirty ? 'unsaved' : 'saved',
@@ -571,6 +590,14 @@ export const useStudioSessionStore = create<StudioSessionStore>()((set, get, sto
         saveStatus: isDirty ? 'unsaved' : 'saved',
       };
     }),
+
+  resetDesign: () => get().executeAction({ type: 'reset_design' }, { source: 'manual' }),
+
+  resetRegion: (region) =>
+    get().executeAction({ type: 'reset_region', region }, { source: 'manual' }),
+
+  resetProperty: (region, property) =>
+    get().executeAction({ type: 'reset_property', region, property }, { source: 'manual' }),
 
   saveDesign: () =>
     set((state) => ({

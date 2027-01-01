@@ -25,6 +25,7 @@ export {
   type ExecutableDesignAction,
 } from './designActionExecutor.ts';
 export {
+  MAX_DESIGN_HISTORY_DEPTH,
   useStudioSessionStore,
   type DesignHistorySnapshot,
   type ExecutedActionAudit,

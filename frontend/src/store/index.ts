@@ -1,4 +1,11 @@
 export {
+  buildApiErrorEnvelope,
+  getErrorTranslationKey,
+  validateDesignActionInput,
+  type DesignActionValidationContext,
+  type DesignActionValidationResult,
+} from './designActionValidation.ts';
+export {
   DESIGN_ACTION_CAPABILITY_REGISTRY,
   getCapabilityByAction,
   getCapabilityById,
